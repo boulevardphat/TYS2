@@ -1,0 +1,118 @@
+# Nhật ký thay đổi — 2nd The Ynsight (TYS2) Web App
+
+## Lần 1 — Turn 1 (2026-12-27)
+- Khởi tạo ứng dụng web bám sát đặc tả `Generated_File_December_27__2026_-_9_45PM_40c9224f.markdown`.
+- Cập nhật `metadata.json`: đặt tên `2nd The Ynsight (TYS2)` và mô tả tiếng Việt.
+- Cập nhật `index.html`: `lang="vi"`, title/OG meta `2nd The Ynsight (TYS2)`, nhúng Google Fonts (`Plus Jakarta Sans`, `Be Vietnam Pro`, `JetBrains Mono`).
+- Thiết lập design tokens trong `src/index.css`:
+  - `--bg-deep: #06142e`
+  - `--bg-slate-right: #14243d`
+  - `--glass-rib-dark: rgba(12, 83, 127, 0.28)`
+  - `--glass-rib-light: rgba(48, 142, 192, 0.16)`
+  - `--surface-card: rgba(10, 29, 62, 0.72)`
+  - `--surface-elevated: rgba(16, 44, 88, 0.85)`
+  - `--prism-core: #050e6c`
+  - `--prism-edge: #1a66a4`
+  - `--accent-mint: #6fe7c9`, `--accent-aqua: #70f2f3`, `--accent-ice: #d9f7e9`, `--accent-soft: #96d5cc`
+  - `--text-primary: #edf8f6`, `--text-secondary: #a9c8d6`, `--text-muted: #7f9fb3` (cân chỉnh độ tương phản WCAG AA+)
+  - `--border-hairline: rgba(150, 213, 204, 0.18)`
+- Xây dựng đầy đủ các module:
+  - `src/content/siteContent.ts`: nội dung giới thiệu, kênh liên hệ, cấu trúc vòng thi, câu hỏi V1, dữ liệu lịch phỏng vấn & đề bài V3, timeline Final Night.
+  - `src/types/app.ts`: kiểu dữ liệu chuẩn khớp schema Supabase PostgreSQL (`app_config`, `profiles`, `applications`, `interview_slots`, `interview_bookings`, `teams`, `team_members`, `cases`, `case_unlocks`).
+  - `src/lib/validation.ts`: kiểm tra SĐT VN, URL Google Drive, file PDF ≤ 3 MB, định dạng thời gian/countdown theo `Asia/Ho_Chi_Minh` (UTC+7), phát hiện In-App Browser (FB/Messenger/Instagram/Zalo), tạo file lịch `.ics`.
+  - `src/context/AppStateContext.tsx`: quản lý trạng thái, điều hướng client-side, lưu `localStorage`, logic atomic booking slot V2 và unlock đề V3 đồng bộ cho cả đội, kèm dữ liệu mẫu demo để trải nghiệm ngay.
+  - Layout & UI components: `FlutedGlassBg`, `BrandSlot`, `Header`, `Footer`, `SplitRoundLayout`, `InAppBrowserBanner`, `PhaseGate`, `ToastViewport`, `Button`, `StatusBadge`, `AuthModal`, `PreviewControlDrawer`.
+  - Các trang: `StartingZone` (`/`), `MainPage` (`/main`), `CvAptPage` (`/cv-apt`), `InterviewPage` (`/interview`), `AssessmentPage` (`/assessment`), `FinalPage` (`/final`), `ProfilePage` (`/profile`).
+  - Bổ sung tham chiếu schema SQL `supabase/migrations/001_init.sql` (chỉ để bàn giao triển khai Supabase theo đặc tả).
+- Các tài sản logo chưa được cung cấp (`Wordmark 2nd THE YNSIGHT`, `Logo CLB`, `Logo CSSE`) được hiển thị bằng slot chú thích rõ `alt`/`aria-label`, nền tối, không hộp trắng.
+
+## Lần 2 — Turn 2 (2026-12-27)
+- Tích hợp 4 file tài sản thực do người dùng cung cấp trong `public/assets/aistudio/`:
+  - Wordmark chương trình: `/assets/aistudio/_TYS_2__LOGO_CHUONG_TRINH_ae3c9487.webp` (dùng trên Starting Zone `/`, Header và Footer).
+  - Logo CLB Y+IR (YHR): `/assets/aistudio/_TYS_2__LOGO_YHR_7d397487.webp` (hiển thị nền tối không hộp trắng ở góc trên phải Starting Zone và cột 2 Footer).
+  - Logo CSSE: `/assets/aistudio/_TYS_2__LOGO_CSSE_6bfc5888.webp` (hiển thị nền tối không hộp trắng ở góc trên phải Starting Zone và cột 2 Footer).
+  - Background rèm kính sọc dọc: `/assets/aistudio/_TYS_2__BACKGROUND_fe2d75f0.webp` (gắn cố định xuyên suốt toàn bộ các route trong `FlutedGlassBg.tsx`, cân chỉnh lớp scrim tương phản vừa đủ để giữ rõ hình nền mà vẫn đọc tốt chữ).
+- Giảm độ đặc nền `Header` (`bg-[#06142e]/88 -> /58`) và `Footer` (`bg-[#06142e]/85 -> /62`) kết hợp `backdrop-blur` để background hiện xuyên suốt liền mạch.
+- Bỏ dòng chú thích `[alt: ...]` dưới wordmark ở Starting Zone.
+
+## Lần 3 — Turn 3 (2026-12-27)
+- Sửa lỗi không hiển thị background: đổi `FlutedGlassBg` từ `-z-10` sang `z-0`, đặt `body { background-color: transparent }` và đưa toàn bộ nội dung/header/footer/banner lên `relative z-10`/`z-30` để ảnh nền luôn nằm đúng tầng hiển thị xuyên suốt mọi route.
+- Gom toàn bộ 4 file ảnh vào 1 thư mục duy nhất `public/brand/`:
+  - `/brand/logo-tys2.webp`
+  - `/brand/background.webp`
+  - `/brand/logo-yhr.webp`
+  - `/brand/logo-csse.webp`
+- Đổi toàn bộ `Y+IR` thành `YHR`.
+- Đổi toàn bộ text tiêu đề `2nd The Ynsight` trên `MainPage` và `Footer` thành logo gốc `/brand/logo-tys2.webp`.
+- Thay toàn bộ đoạn mô tả/filler chưa được chỉ định bằng `Lorem ipsum...`.
+- Bỏ hoàn toàn bo tròn (`border-radius: 0 !important`) trên mọi component và tái cấu trúc bố cục theo phong cách architectural hairline / editorial ledger sắc nét:
+  - `MainPage`: dải mở đầu bất đối xứng với logo lớn + spread `YHR & TYS2` kẻ đường mảnh + bảng lộ trình ngang 4 vòng (`01`–`04`) thay thế lưới 4 card bento bo tròn.
+  - `AssessmentPage`: sân khấu 5 khối monolithic vuông sắc cạnh + trang đề bài dạng broadsheet.
+  - `FinalPage`: bố cục poster `Final Night` chia cột bằng đường mảnh `1px`.
+  - `SplitRoundLayout`, `TeammateGrid`, `ProfilePage`, `Header`, `Footer`: góc vuông 0px đồng bộ.
+
+## Lần 4 — Turn 4 (2026-12-27)
+- `MainPage`: đổi phần lộ trình 4 vòng sang kiểu **Zigzag dọc** xen kẽ Trái → Phải → Trái → Phải với khối số lớn (`1`, `2`, `3`, `4`), thanh nối chéo bằng CSS thuần, bỏ toàn bộ chú thích số lượng thí sinh (`Unlimited`, `Top 50`, `Top 30`, `Top 10`). Trên mobile (`< 768px`) chuyển về trục dọc bên trái dễ đọc và dễ bấm.
+- Xóa toàn bộ icon SVG / `lucide-react` trên toàn bộ mã nguồn `src/` (gồm cả sao SVG trong `FlutedGlassBg`).
+- Mở sẵn toàn bộ 4 vòng (`phase_r1..phase_r4 = 'open'`) và đặt `DEFAULT_USER.status = 'passed_r1'`, nâng `STORAGE_KEY` lên `tys2_webapp_state_v2` để dễ kiểm thử ngay.
+- `Header`: căn phải 4 nút điều hướng (`CV + Apt`, `Interview`, `Assess Cent`, `Final`), góc phải khi đăng nhập chỉ hiển thị ô vuông avatar (bỏ email text và icon mũi tên); mobile dùng nút `MENU` / `ĐÓNG`.
+- `CvAptPage`: thêm thanh tiến trình 3 bước (`01 Nộp hồ sơ CV` → `02 Aptitude Test` → `03 Xác nhận hoàn thành`) nằm giữa màn hình phía trên khung nhập liệu kèm thanh % trực quan và tối ưu gọn cho mobile.
+
+## Lần 5 — Turn 5 (2026-12-27)
+- Giới hạn chặt chỉ **2 font** hỗ trợ tiếng Việt đầy đủ (bỏ `Plus Jakarta Sans` và `JetBrains Mono`):
+  - Font chính (`--font-display`): `Bricolage Grotesque` (600, 700, 800).
+  - Subfont / body / số tabular (`--font-body` & `.font-mono-tabular`): `Be Vietnam Pro` (400, 500, 600, 700) kèm `font-variant-numeric: tabular-nums`.
+- Rà soát sạch 0 thẻ `<svg>` và 0 import `lucide-react` trong toàn bộ `src/` và `index.html`.
+- Bổ sung hiệu ứng **Soft Light** (`mix-blend-mode: soft-light` / `screen` chuyển động chậm, idle + responsive pointer glow trên Starting Zone) và **Bling** (14 điểm sao 4 cánh lấp lánh chậm tạo bằng CSS `clip-path` + quầng sáng tỏa nhẹ, không dùng SVG hay canvas, tôn trọng `prefers-reduced-motion`).
+
+## Lần 6 — Turn 6 (2026-12-27)
+- Xóa toàn bộ hiệu ứng **Spark / Bling** (gỡ mảng `STARS`, markup sao trong `FlutedGlassBg.tsx`, các class `.tys2-bling-star`, `.tys2-bling-shape` và `@keyframes tys2-bling-pulse` trong `src/index.css`); giữ nguyên nền kính sọc dọc và ánh sáng Soft Light + idle/pointer glow.
+- Thiết kế & tinh chỉnh lại toàn bộ giao diện **Mobile** đồng bộ với ngôn ngữ góc vuông `0px`, 2 font (`Bricolage Grotesque` + `Be Vietnam Pro`) của desktop:
+  - `src/index.css`: thêm `min-height: 100svh`, `-webkit-tap-highlight-color: transparent`, khóa `font-size: 16px` cho `input, select, textarea` dưới `768px` để tránh iOS Safari tự phóng to.
+  - `Header.tsx`: giảm chiều cao mobile (`h-14 md:h-16`), vùng chạm chuẩn `40–44px`, khóa cuộn trang khi mở drawer, menu toàn chiều cao `100svh` với chỉ mục `01`–`04` và nút tài khoản đặt cuối màn hình trong tầm ngón cái kèm `env(safe-area-inset-bottom)`.
+  - `Footer.tsx`: thu gọn padding dọc mobile, thêm `safe-area-inset-bottom`, căn lưới liên hệ 2 cột rõ ràng.
+  - `SplitRoundLayout.tsx`: tối ưu padding mobile (`px-4 py-6`, `p-5 sm:p-8`).
+  - `StartingZone.tsx`: dùng `min-h-[100svh]` kèm safe-area trên/dưới, cân chỉnh tracking chữ và nút CTA `min-h-[52px]` vừa tay.
+  - `MainPage.tsx`: lộ trình 4 vòng mobile chuyển thành **Zigzag xen kẽ Trái → Phải → Trái → Phải** với ô số lớn `w-[72px]`, vùng chạm `min-h-[108px]` và đường nối gấp khúc bằng CSS thuần.
+  - `CvAptPage.tsx`: thanh tiến trình 3 bước gọn cho mobile (`h-9 w-9`, nhãn 1 dòng), tab chọn `File PDF ≤ 3MB` / `Link Drive` dạng `grid-cols-2` (`min-h-[44px]`), nút nộp full-width `min-h-[50px]`.
+  - `InterviewPage.tsx`: lưới khung giờ mobile `grid-cols-2` (`min-h-[84px]`), tab ngày `min-h-[56px]`, select lọc `min-h-[46px]`, nút xác nhận full-width `min-h-[50px]`.
+  - `AssessmentPage.tsx`: thay dải cuộn ngang mobile bằng thẻ mở đề trung tâm (`03`) nổi bật full-width phía trên lưới `grid-cols-2` cho 4 thành viên còn lại; nút `Xem đề` `min-h-[52px]`.
+  - `FinalPage.tsx`: co giãn tiêu đề poster `clamp(2.4rem, 11vw, 5.5rem)`, timeline căn `grid-cols-[64px_1fr]`, nút Google Maps `min-h-[50px] w-full sm:w-auto`.
+  - `ProfilePage.tsx`: thu gọn padding (`p-5 sm:p-10`), nút `Copy mã` full-width `min-h-[44px]` trên mobile, toàn bộ dòng liên kết tiến độ đạt vùng chạm `>= 40–44px`.
+  - `TeammateGrid.tsx`, `ToastViewport.tsx`, `PreviewControlDrawer.tsx`: nâng vùng chạm copy/đóng thông báo, căn `ToastViewport` theo safe-area + header `h-14`, dùng `h-[100svh]` và safe-area padding trong drawer cấu hình.
+
+## Lần 7 — Turn 7 (2026-12-27)
+- `src/index.css` & `src/components/layout/FlutedGlassBg.tsx` & `src/App.tsx`: thêm `variant="main"` cho trang `/main` kèm hiệu ứng **soft-light dạng idle** (`.tys2-idle-softlight` + `.tys2-idle-softlight-sweep` + `.tys2-idle-glow`) chuyển động chậm, không dùng spark/bling và tôn trọng `prefers-reduced-motion`.
+- `src/pages/MainPage.tsx` & `src/content/siteContent.ts`:
+  - Đưa logo chương trình `WordmarkSlot size="hero"` to ra chính giữa phần mở đầu giống `StartingZone` kèm mô tả và nút CTA căn giữa.
+  - Đổi khu vực giới thiệu `YHR & TYS2` thành `YHR & CSSE`, thay số thứ tự (`01 · ...`, `02 · ...`) bằng logo thật `PartnerLogoSlot` của YHR và CSSE.
+- `src/pages/CvAptPage.tsx`:
+  - Thanh tiến trình Vòng 1 hiển thị số thứ tự `01`, `02`, `03` lớn (`text-[26px] sm:text-5xl`) và đặt label ngay bên cạnh (đồng bộ cả desktop lẫn mobile).
+  - Di chuyển dải `Hạn chót nộp hồ sơ (UTC+7)` và bộ đếm ngược xuống ngay phía dưới thanh tiến trình.
+  - Rút gọn cột trên bên trái chỉ còn **giới thiệu vòng** và **thông tin thí sinh** (avatar vuông, tên, email, Mã thí sinh + nút Copy).
+  - Đưa từng dòng **quy định nộp CV** vào trực tiếp các trường tương ứng trong khung nhập liệu bên phải (`Hình thức nộp CV`, `File PDF`, `Link Google Drive`, `Câu hỏi phụ`).
+
+## Lần 8 — Turn 8 (2026-12-27)
+- `src/index.css` & `src/components/layout/FlutedGlassBg.tsx`:
+  - Tăng tốc độ (`3.8s–6.6s`) và cường độ ánh sáng **idle soft-light** (độ mờ lên tới `0.72–0.88`, biên độ dịch chuyển/scale lớn hơn) áp dụng cho **cả giao diện bắt đầu (`/`) lẫn giao diện chính (`/main`)**.
+  - Bỏ 3 thanh line trang trí thừa (`left-8`, `right-8`, `bottom-12`) trong `FlutedGlassBg.tsx`.
+- `src/index.css` & `src/components/layout/BrandSlot.tsx`:
+  - Thêm hiệu ứng ánh kim **shine sweep** cắt theo đúng silhouette logo bằng CSS `mask-image: url('/brand/logo-tys2.webp')` (`.tys2-logo-shine-wrap` / `.tys2-logo-shine-overlay`, chu kỳ `3.4s`, không lóe khung chữ nhật) cho logo chương trình lớn trên cả `StartingZone` và `MainPage`.
+- `src/components/layout/Footer.tsx`:
+  - Thiết kế lại footer mobile nhỏ gọn tối ưu chiều cao: gộp logo chương trình + cặp logo YHR/CSSE lên cùng 1 hàng, thu gọn danh sách liên hệ 3 dòng rõ ràng, dòng `© 2026 · YHR & CSSE` chừa `pr-20` ở góc phải để không bị nút `CONFIG` đè lên.
+- `src/pages/MainPage.tsx`:
+  - Gỡ bỏ hoàn toàn các thanh line mảnh nối zigzag trên mobile (thay bằng khoảng cách `gap-3` sắc nét) và thu gọn padding dọc mobile cho hợp lý hơn.
+- `src/components/ui/PreviewControlDrawer.tsx`:
+  - Thu gọn kích thước nút `CONFIG` nổi trên mobile (`min-h-[36px]`, `text-[10px]`, sát góc phải dưới hợp lý hơn).
+
+## Lần 9 — Turn 9 (2026-12-27)
+- `src/lib/validation.ts`: thêm `getHmsCountdown` luôn trả về đúng định dạng giờ:phút:giây (`HH:MM:SS`, `00:00:00` khi hết hạn).
+- `src/pages/CvAptPage.tsx`:
+  - Gỡ bỏ khung tiến trình lớn và thanh hạn chót ở phía trên để trả lại không gian gọn gàng, sạch sẽ cho khung nhập liệu Vòng 1.
+  - Chuyển thanh tiến trình thành **dock/pill nổi nhỏ gọn cố định chính giữa cạnh dưới màn hình** (`h-12`, kính mờ `backdrop-blur-xl`, góc vuông `0px` đồng bộ hệ thống thiết kế), chỉ gồm đồng hồ đếm ngược **`HH:MM:SS`** và 3 nút **`01` `02` `03`** (chỉ bước đang active mới hiện nhãn hành động `Nộp CV` / `Apt Test` / `Xác nhận` ngay cạnh số).
+- `src/components/ui/PreviewControlDrawer.tsx`:
+  - Đọc `route` hiện tại; khi ở `/cv-apt` trên mobile, nâng nút `CONFIG` lên trên dock nổi để không bao giờ đè lên thanh tiến trình.
+
+
+
+

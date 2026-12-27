@@ -1,0 +1,236 @@
+import React, { useState } from 'react';
+import { useAppState } from '../context/AppStateContext';
+import { formatSlotDateDisplay, formatVnDateShort } from '../lib/validation';
+
+export const ProfilePage: React.FC = () => {
+  const {
+    isAuthenticated,
+    setAuthModalOpen,
+    user,
+    config,
+    application,
+    booking,
+    interviewSlots,
+    team,
+    caseUnlock,
+    navigate,
+    pushToast,
+  } = useAppState();
+
+  const [copied, setCopied] = useState(false);
+
+  const bookedSlot = interviewSlots.find((s) => s.id === booking?.slot_id) ?? null;
+
+  const handleCopyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(user.candidate_code);
+      setCopied(true);
+      pushToast(`Đã sao chép mã thí sinh ${user.candidate_code}.`, 'success');
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      pushToast('Không thể sao chép tự động.', 'warning');
+    }
+  };
+
+  if (!isAuthenticated) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-20">
+        <div className="glass-plane border border-[var(--border-hairline)] p-6 text-center sm:p-10">
+          <p className="font-mono-tabular text-xs text-[var(--status-warning)]">
+            YÊU CẦU ĐĂNG NHẬP
+          </p>
+          <h1 className="mt-3 font-display text-2xl font-bold text-[var(--text-primary)]">
+            Hồ sơ &amp; Trạng thái
+          </h1>
+          <p className="mt-2 text-sm text-[var(--text-secondary)]">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          </p>
+          <button
+            type="button"
+            onClick={() => setAuthModalOpen(true)}
+            className="tys2-shine mt-6 min-h-[50px] w-full sm:w-auto border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-6 py-3 text-sm font-semibold text-[#041026] cursor-pointer"
+          >
+            Đăng nhập bằng Google
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const isEliminated =
+    user.status === 'eliminated_r1' ||
+    user.status === 'eliminated_r2' ||
+    user.status === 'eliminated_r3';
+  const isPassed =
+    user.status === 'passed_r1' ||
+    user.status === 'passed_r2' ||
+    user.status === 'passed_r3';
+
+  return (
+    <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-16">
+      <section className="glass-plane border border-[var(--border-hairline)]">
+        <div className="flex flex-col gap-5 border-b border-[var(--border-hairline)] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+          <div className="flex items-center gap-4 sm:gap-5 min-w-0">
+            <span className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center border border-[var(--border-strong)] bg-[#1a66a4]/30 font-display text-base sm:text-lg font-bold text-[var(--accent-ice)]">
+              {user.avatar_initials}
+            </span>
+            <div className="min-w-0">
+              <h1 className="font-display text-xl sm:text-2xl font-bold text-[var(--text-primary)] truncate">
+                {user.full_name}
+              </h1>
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] truncate">{user.email}</p>
+            </div>
+          </div>
+
+          <div className="flex flex-col items-stretch sm:items-end gap-2.5 border-t border-[var(--border-hairline)] pt-4 sm:border-t-0 sm:pt-0">
+            <p className="flex items-center justify-between sm:justify-end gap-2 text-xs text-[var(--text-muted)]">
+              <span>Mã thí sinh</span>
+              <span className="font-mono-tabular text-sm font-semibold text-[var(--accent-mint)]">
+                {user.candidate_code}
+              </span>
+            </p>
+            <button
+              type="button"
+              onClick={handleCopyCode}
+              className="min-h-[44px] w-full sm:w-auto sm:min-h-0 border border-[var(--border-strong)] px-4 py-2 sm:px-3.5 sm:py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-mint)] active:bg-[var(--accent-mint)]/10 cursor-pointer"
+            >
+              {copied ? 'Đã copy mã' : 'Copy mã'}
+            </button>
+          </div>
+        </div>
+
+        <div className="p-5 sm:p-10">
+          <h2 className="font-mono-tabular text-xs font-semibold tracking-[0.18em] text-[var(--text-muted)]">
+            TIẾN ĐỘ CUỘC THI
+          </h2>
+
+          <div className="mt-4 sm:mt-5 divide-y divide-[var(--border-hairline)] text-sm">
+            <div className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:py-5">
+              <span className="font-medium text-[var(--text-primary)]">V1 — CV &amp; Apt</span>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm">
+                {application ? (
+                  <>
+                    <span className="text-[var(--accent-mint)]">Đã nộp CV</span>
+                    <button
+                      type="button"
+                      onClick={() => navigate('/cv-apt')}
+                      className="inline-flex min-h-[40px] sm:min-h-0 items-center border-b border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                    >
+                      Xem / Sửa ↗
+                    </button>
+                    <span className="text-[var(--text-muted)]" aria-hidden="true">·</span>
+                    <span
+                      className={
+                        application.apt_self_confirmed
+                          ? 'text-[var(--accent-mint)]'
+                          : 'text-[var(--text-muted)]'
+                      }
+                    >
+                      {application.apt_self_confirmed
+                        ? 'Đã đánh dấu Apt'
+                        : 'Chưa đánh dấu Apt'}
+                    </span>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => navigate('/cv-apt')}
+                    className="inline-flex min-h-[44px] sm:min-h-0 items-center text-[var(--status-warning)] hover:underline cursor-pointer"
+                  >
+                    Chưa nộp hồ sơ Vòng 1 →
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:py-5">
+              <span className="font-medium text-[var(--text-primary)]">V2 — Interview</span>
+              <div className="text-xs sm:text-sm">
+                {bookedSlot ? (
+                  <button
+                    type="button"
+                    onClick={() => navigate('/interview')}
+                    className="inline-flex min-h-[44px] sm:min-h-0 items-center text-left font-mono-tabular text-[var(--accent-mint)] hover:underline cursor-pointer"
+                  >
+                    {bookedSlot.start_time} {formatSlotDateDisplay(bookedSlot.slot_date)} ({bookedSlot.format})
+                  </button>
+                ) : config.phase_r2 === 'open' ? (
+                  <button
+                    type="button"
+                    onClick={() => navigate('/interview')}
+                    className="inline-flex min-h-[44px] sm:min-h-0 items-center text-[var(--status-warning)] hover:underline cursor-pointer"
+                  >
+                    Chưa chọn khung giờ →
+                  </button>
+                ) : (
+                  <span className="font-mono-tabular text-[var(--text-muted)]">
+                    Mở ngày {formatVnDateShort(config.open_date_r2)}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:py-5">
+              <span className="font-medium text-[var(--text-primary)]">V3 — Assess Cent</span>
+              <div className="text-xs sm:text-sm">
+                {config.phase_r3 === 'open' ? (
+                  <button
+                    type="button"
+                    onClick={() => navigate('/assessment')}
+                    className="inline-flex min-h-[44px] sm:min-h-0 items-center text-left text-[var(--text-primary)] hover:text-[var(--accent-mint)] cursor-pointer"
+                  >
+                    Đội {team.team_code} · {caseUnlock ? 'Đã mở đề' : 'Chưa mở đề'}
+                  </button>
+                ) : (
+                  <span className="font-mono-tabular text-[var(--text-muted)]">
+                    Mở ngày {formatVnDateShort(config.open_date_r3)}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:py-5">
+              <span className="font-medium text-[var(--text-primary)]">V4 — Final Night</span>
+              <div className="text-xs sm:text-sm">
+                {config.phase_r4 === 'open' ? (
+                  <button
+                    type="button"
+                    onClick={() => navigate('/final')}
+                    className="inline-flex min-h-[44px] sm:min-h-0 items-center text-[var(--accent-mint)] hover:underline cursor-pointer"
+                  >
+                    Xem thông tin Final Night →
+                  </button>
+                ) : (
+                  <span className="font-mono-tabular text-[var(--text-muted)]">
+                    Mở ngày {formatVnDateShort(config.open_date_r4)}
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {config.show_result_banner && (isPassed || isEliminated) && (
+            <div
+              className={`mt-6 sm:mt-8 border p-5 sm:p-6 ${
+                isPassed
+                  ? 'border-[var(--accent-mint)] bg-[var(--accent-mint)]/10'
+                  : 'border-[var(--border-strong)] bg-[#041026]/65'
+              }`}
+            >
+              <h3
+                className={`font-display text-lg font-bold ${
+                  isPassed ? 'text-[var(--accent-mint)]' : 'text-[var(--text-primary)]'
+                }`}
+              >
+                {isPassed ? 'Chúc mừng' : 'Rất tiếc'}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
+              </p>
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+};

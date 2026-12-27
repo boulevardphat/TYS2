@@ -1,0 +1,6 @@
+{
+  "name": "2nd The Ynsight (TYS2)",
+  "description": "Cổng thông tin và hành trình thi đấu trực tuyến của cuộc thi 2nd The Ynsight (TYS2) — Be the Starter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

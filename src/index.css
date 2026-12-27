@@ -1,0 +1,336 @@
+@import "tailwindcss";
+
+:root {
+  /* Backgrounds & Glass Surfaces */
+  --bg-deep: #041026;
+  --bg-slate-right: #0a1f3d;
+  --surface-card: rgba(4, 16, 38, 0.56);
+  --surface-elevated: rgba(7, 25, 56, 0.78);
+  --prism-core: #050e6c;
+  --prism-edge: #1a66a4;
+
+  /* Brand Accents */
+  --accent-mint: #6fe7c9;
+  --accent-aqua: #70f2f3;
+  --accent-ice: #d9f7e9;
+  --accent-soft: #96d5cc;
+
+  /* Text Hierarchy (WCAG AA+) */
+  --text-primary: #f0faf8;
+  --text-secondary: #b7d3e0;
+  --text-muted: #84a4b8;
+
+  /* Hairlines & Semantic */
+  --border-hairline: rgba(150, 213, 204, 0.22);
+  --border-strong: rgba(150, 213, 204, 0.42);
+  --border-focus: rgba(111, 231, 201, 0.85);
+  --status-open: #6fe7c9;
+  --status-warning: #f4b860;
+  --status-danger: #f27474;
+  --status-locked: #84a4b8;
+
+  /* Strictly 2 Fonts: Display (Bricolage Grotesque) + Subfont (Be Vietnam Pro) */
+  --font-display: 'Bricolage Grotesque', 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: transparent;
+    color: var(--text-primary);
+    letter-spacing: 0.01em;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Prevent iOS Safari zoom when focusing inputs on mobile */
+  @media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  /* Sharp architectural geometry across all interactive and structural UI */
+  button,
+  input,
+  select,
+  textarea,
+  a,
+  article,
+  aside,
+  section,
+  header,
+  footer,
+  div[role='dialog'],
+  div[role='menu'],
+  div[role='tooltip'],
+  div[role='status'],
+  div[role='alert'] {
+    border-radius: 0 !important;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural glass plane directly over the fluted cobalt backdrop */
+.glass-plane {
+  background-color: rgba(4, 16, 38, 0.58);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-plane-strong {
+  background-color: rgba(4, 16, 38, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Intense CSS soft-light atmospheric beams drifting dynamically across fluted glass */
+@keyframes tys2-softlight-drift {
+  0%, 100% {
+    opacity: 0.42;
+    transform: translate3d(-12%, -4%, 0) scale(0.96);
+  }
+  50% {
+    opacity: 0.86;
+    transform: translate3d(12%, 5%, 0) scale(1.14);
+  }
+}
+
+.tys2-softlight-beam {
+  mix-blend-mode: soft-light;
+  animation: tys2-softlight-drift 5.2s ease-in-out infinite;
+}
+
+@keyframes tys2-softlight-drift-alt {
+  0%, 100% {
+    opacity: 0.34;
+    transform: translate3d(10%, 4%, 0) scale(0.94);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translate3d(-10%, -5%, 0) scale(1.12);
+  }
+}
+
+.tys2-softlight-beam-alt {
+  mix-blend-mode: screen;
+  animation: tys2-softlight-drift-alt 6.6s ease-in-out infinite;
+}
+
+/* Intense idle ambient glow */
+@keyframes tys2-idle-breathe {
+  0%, 100% {
+    opacity: 0.44;
+    transform: translate3d(-50%, 0, 0) scale(0.9);
+  }
+  50% {
+    opacity: 0.88;
+    transform: translate3d(-50%, 0, 0) scale(1.16);
+  }
+}
+
+.tys2-idle-glow {
+  mix-blend-mode: screen;
+  animation: tys2-idle-breathe 3.8s ease-in-out infinite;
+}
+
+/* Starting Zone & MainPage fast, vivid idle soft-light wash */
+@keyframes tys2-idle-softlight-pulse {
+  0%, 100% {
+    opacity: 0.36;
+    transform: translate3d(-50%, -6%, 0) scale(0.92);
+  }
+  50% {
+    opacity: 0.86;
+    transform: translate3d(-50%, 5%, 0) scale(1.16);
+  }
+}
+
+.tys2-idle-softlight {
+  mix-blend-mode: soft-light;
+  animation: tys2-idle-softlight-pulse 4.2s ease-in-out infinite;
+}
+
+@keyframes tys2-idle-softlight-sweep {
+  0%, 100% {
+    opacity: 0.28;
+    transform: translate3d(-38%, 0, 0) skewX(-10deg);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translate3d(38%, 0, 0) skewX(-10deg);
+  }
+}
+
+.tys2-idle-softlight-sweep {
+  mix-blend-mode: soft-light;
+  animation: tys2-idle-softlight-sweep 5.6s ease-in-out infinite;
+}
+
+/* Masked metallic chrome shine sweeping strictly inside the hero logo silhouette */
+@keyframes tys2-logo-shine-move {
+  0% {
+    background-position: 160% 0;
+  }
+  62%, 100% {
+    background-position: -80% 0;
+  }
+}
+
+.tys2-logo-shine-wrap {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+
+.tys2-logo-shine-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background-image: linear-gradient(
+    112deg,
+    transparent 34%,
+    rgba(217, 247, 233, 0.2) 44%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(112, 242, 243, 0.55) 55%,
+    transparent 64%
+  );
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  -webkit-mask-image: url('/brand/logo-tys2.webp');
+  mask-image: url('/brand/logo-tys2.webp');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  animation: tys2-logo-shine-move 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Refined metallic shine sweep strictly for primary CTAs & V3 unlock card */
+.tys2-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.tys2-shine::after {
+  content: '';
+  position: absolute;
+  inset: -40% -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(217, 247, 233, 0.3) 49%,
+    rgba(112, 242, 243, 0.2) 52%,
+    transparent 62%
+  );
+  transform: translateX(-68%);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.tys2-shine:hover::after,
+.tys2-shine:focus-visible::after {
+  transform: translateX(68%);
+}
+
+.tys2-shine-idle::after {
+  animation: tys2-shine-sweep 5.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes tys2-shine-sweep {
+  0%, 60% {
+    transform: translateX(-78%);
+  }
+  100% {
+    transform: translateX(78%);
+  }
+}
+
+/* Subtle horizontal light trace along interactive round rows */
+.ledger-row {
+  position: relative;
+  transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ledger-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--accent-mint), var(--accent-aqua), transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.ledger-row:hover::before,
+.ledger-row:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* Hide scrollbars cleanly for horizontal snap cards on mobile */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tys2-softlight-beam,
+  .tys2-softlight-beam-alt,
+  .tys2-idle-glow,
+  .tys2-idle-softlight,
+  .tys2-idle-softlight-sweep,
+  .tys2-logo-shine-overlay,
+  .tys2-shine-idle::after {
+    animation: none !important;
+  }
+  .tys2-shine::after,
+  .ledger-row::before {
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
