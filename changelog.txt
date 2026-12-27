@@ -151,6 +151,19 @@
   - `src/pages/InterviewPage.tsx`, `src/pages/AssessmentPage.tsx`, `src/pages/FinalPage.tsx`: gắn icon `CalendarPlus`, `Download`, `ExternalLink` đồng bộ.
 - Module hóa mục `CONFIG` vào thư mục riêng `src/features/previewConfig/` (`config.ts` với công tắc `ENABLE_PREVIEW_CONFIG`, `PreviewControlDrawer.tsx` với icon `SlidersHorizontal`/`X`, `index.ts` xuất `PreviewConfigModule`), xóa file cũ `src/components/ui/PreviewControlDrawer.tsx` và cập nhật `src/App.tsx` chỉ còn 1 dòng import & render để có thể gỡ bỏ bất cứ lúc nào.
 
+## Lần 15 — Turn 15 (2026-12-27)
+- Lưu ảnh slogan nền trong suốt `Be the Starter` vào `public/brand/tagline-be-the-starter.webp` và khai báo trong `src/content/siteContent.ts` (`BRAND_ASSETS.taglineSrc`).
+- `src/pages/StartingZone.tsx`:
+  - Thay chữ slogan `BE THE STARTER` bằng ảnh `tagline-be-the-starter.webp` (`w-[min(64vw,360px)]`, căn giữa cân đối sát dưới logo chính kèm `drop-shadow` nhẹ).
+  - Đổi nút chính thành `Bắt đầu` và bỏ hoàn toàn nút phụ phía dưới (giao diện bắt đầu chỉ còn đúng 1 nút).
+- `src/components/layout/Header.tsx` & `src/components/layout/Footer.tsx`:
+  - Toàn bộ logo chương trình (header desktop/mobile, logo trong ngăn kéo menu mobile, footer mobile/desktop — trừ logo lớn chính giữa) khi bấm đều điều hướng về giao diện bắt đầu (`/`).
+
+## Lần 16 — Turn 16 (2026-12-27)
+- `src/pages/StartingZone.tsx`:
+  - Thu nhỏ ảnh slogan `Be the Starter` (`w-[min(64vw,360px)] -> w-[min(46vw,250px)]`) và kéo sát lên dưới logo chính (`mt-1 sm:mt-2 -> -mt-4 sm:-mt-7`).
+  - Nút `Bắt đầu`: bỏ mũi tên `→`, thu gọn khung bao sát chữ (`px-6 py-2.5 leading-none`, bỏ `w-full` và `min-h-[52px]` thừa trên cả mobile và desktop).
+
 
 
 

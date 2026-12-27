@@ -10,6 +10,8 @@ import type {
 export const BRAND_ASSETS = {
   wordmarkSrc: '/brand/logo-tys2.webp',
   wordmarkAlt: '2nd THE YNSIGHT',
+  taglineSrc: '/brand/tagline-be-the-starter.webp',
+  taglineAlt: 'Be the Starter',
   clubLogoSrc: '/brand/logo-yhr.webp',
   clubLogoAlt: 'Logo YHR',
   csseLogoSrc: '/brand/logo-csse.webp',

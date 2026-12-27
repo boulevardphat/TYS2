@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
+import { BRAND_ASSETS } from '../content/siteContent';
 import { useAppState } from '../context/AppStateContext';
 import { FlutedGlassBg } from '../components/layout/FlutedGlassBg';
 import { PartnerLogoSlot, WordmarkSlot } from '../components/layout/BrandSlot';
 
 export const StartingZone: React.FC = () => {
-  const { config, navigate, isAuthenticated, setAuthModalOpen } = useAppState();
+  const { config, navigate } = useAppState();
   const [pointerPos, setPointerPos] = useState<{ x: number; y: number } | null>(null);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -29,43 +30,26 @@ export const StartingZone: React.FC = () => {
         <PartnerLogoSlot variant="csse" compact />
       </div>
 
-      {/* Centered focal chrome logo */}
+      {/* Centered focal chrome logo + slogan artwork + single CTA button */}
       <main className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center justify-center px-5 py-8 text-center">
         <WordmarkSlot size="hero" />
 
         {config.show_tagline && (
-          <p className="mt-5 sm:mt-6 font-display text-xs sm:text-base font-semibold tracking-[0.22em] sm:tracking-[0.28em] text-[var(--accent-aqua)]">
-            BE THE STARTER
-          </p>
+          <img
+            src={BRAND_ASSETS.taglineSrc}
+            alt={BRAND_ASSETS.taglineAlt}
+            className="-mt-4 sm:-mt-7 h-auto w-[min(46vw,250px)] max-w-full object-contain select-none drop-shadow-[0_6px_20px_rgba(112,242,243,0.28)]"
+          />
         )}
 
-        <div className="mt-10 sm:mt-12 flex w-full max-w-xs flex-col items-center gap-5 sm:max-w-none">
+        <div className="mt-7 sm:mt-8 flex justify-center">
           <button
             type="button"
             onClick={() => navigate('/main')}
-            className="tys2-shine tys2-shine-idle inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center gap-3 border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-9 py-4 text-sm sm:text-base font-semibold text-[#041026] transition-transform duration-200 hover:translate-x-0.5 cursor-pointer"
+            className="tys2-shine tys2-shine-idle inline-flex items-center justify-center border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-6 py-2.5 text-sm sm:text-base font-semibold leading-none text-[#041026] transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer"
           >
-            <span>Bước vào hành trình</span>
-            <span aria-hidden="true">→</span>
+            Bắt đầu
           </button>
-
-          {!isAuthenticated ? (
-            <button
-              type="button"
-              onClick={() => setAuthModalOpen(true)}
-              className="border-b border-[var(--border-strong)] pb-0.5 text-sm text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-mint)] hover:text-[var(--accent-ice)] cursor-pointer"
-            >
-              Đã có tài khoản? Đăng nhập
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => navigate('/profile')}
-              className="border-b border-[var(--border-strong)] pb-0.5 text-sm text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-mint)] hover:text-[var(--accent-ice)] cursor-pointer"
-            >
-              Xem hồ sơ thí sinh
-            </button>
-          )}
         </div>
       </main>
 

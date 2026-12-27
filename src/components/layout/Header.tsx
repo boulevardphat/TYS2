@@ -49,12 +49,12 @@ export const Header: React.FC = () => {
     <>
       <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[#041026]/68 backdrop-blur-md">
         <div className="mx-auto flex h-14 md:h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-          {/* Logo — ALWAYS returns to /main */}
+          {/* Logo — returns to Starting Zone (/) */}
           <button
             type="button"
-            onClick={() => handleNavClick('/main')}
+            onClick={() => handleNavClick('/')}
             className="flex items-center whitespace-nowrap shrink-0 py-1 transition-opacity hover:opacity-85 cursor-pointer"
-            aria-label="Về trang chính"
+            aria-label="Về giao diện bắt đầu"
           >
             <WordmarkSlot size="compact" />
           </button>
@@ -195,7 +195,14 @@ export const Header: React.FC = () => {
             className="absolute inset-y-0 right-0 flex h-[100svh] w-[82vw] max-w-[320px] flex-col border-l border-[var(--border-strong)] bg-[#041026]/96 backdrop-blur-md"
           >
             <div className="flex h-14 items-center justify-between border-b border-[var(--border-hairline)] px-5">
-              <WordmarkSlot size="compact" />
+              <button
+                type="button"
+                onClick={() => handleNavClick('/')}
+                className="flex items-center py-1 transition-opacity hover:opacity-85 cursor-pointer"
+                aria-label="Về giao diện bắt đầu"
+              >
+                <WordmarkSlot size="compact" />
+              </button>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}

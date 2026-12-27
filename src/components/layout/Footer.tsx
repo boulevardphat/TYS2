@@ -21,9 +21,9 @@ export const Footer: React.FC = () => {
         <div className="flex items-center justify-between gap-4 border-b border-[var(--border-hairline)] pb-3">
           <button
             type="button"
-            onClick={() => navigate('/main')}
+            onClick={() => navigate('/')}
             className="shrink-0 transition-opacity hover:opacity-90 cursor-pointer"
-            aria-label="Về trang chính"
+            aria-label="Về giao diện bắt đầu"
           >
             <WordmarkSlot size="compact" />
           </button>
@@ -75,9 +75,9 @@ export const Footer: React.FC = () => {
         <div className="flex flex-col items-start justify-center px-6 py-9 lg:px-10">
           <button
             type="button"
-            onClick={() => navigate('/main')}
+            onClick={() => navigate('/')}
             className="w-fit transition-opacity hover:opacity-90 cursor-pointer"
-            aria-label="Về trang chính"
+            aria-label="Về giao diện bắt đầu"
           >
             <WordmarkSlot size="footer" />
           </button>
