@@ -10,12 +10,12 @@ export const SplitRoundLayout: React.FC<SplitRoundLayoutProps> = ({
   children,
 }) => {
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-10">
+    <div className="mx-auto w-full max-w-7xl px-3 py-4 sm:px-6 sm:py-10 lg:px-10">
       <div className="glass-plane grid grid-cols-1 border border-[var(--border-hairline)] lg:grid-cols-12">
-        <aside className="border-b border-[var(--border-hairline)] p-5 sm:p-8 lg:col-span-4 lg:border-b-0 lg:border-r lg:sticky lg:top-16 lg:self-start">
+        <aside className="border-b border-[var(--border-hairline)] p-4 sm:p-8 lg:col-span-4 lg:border-b-0 lg:border-r lg:sticky lg:top-16 lg:self-start">
           {infoColumn}
         </aside>
-        <section className="p-5 sm:p-8 lg:col-span-8 lg:p-10">
+        <section className="p-4 sm:p-8 lg:col-span-8 lg:p-10">
           {children}
         </section>
       </div>

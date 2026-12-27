@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { SplitRoundLayout } from '../components/layout/SplitRoundLayout';
 import { useAppState } from '../context/AppStateContext';
 import {
@@ -166,37 +167,54 @@ export const CvAptPage: React.FC = () => {
   ];
 
   const infoColumn = (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-3.5 sm:gap-5">
       <div>
-        <p className="font-mono-tabular text-xs text-[var(--accent-mint)]">VÒNG 01</p>
-        <h1 className="mt-1.5 font-display text-2xl font-bold text-[var(--text-primary)]">
+        <p className="font-mono-tabular text-[11px] sm:text-xs text-[var(--accent-mint)]">VÒNG 01</p>
+        <h1 className="mt-1 font-display text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
           CV Application &amp; Aptitude Test
         </h1>
-        <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+        <p className="mt-1.5 sm:mt-2.5 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
         </p>
       </div>
 
-      <div className="border-t border-[var(--border-hairline)] pt-4">
-        <p className="font-mono-tabular text-[11px] font-semibold tracking-[0.14em] text-[var(--text-muted)]">
+      <div className="border-t border-[var(--border-hairline)] pt-3 sm:pt-4">
+        <p className="font-mono-tabular text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] text-[var(--text-muted)]">
           THÔNG TIN THÍ SINH
         </p>
 
         {isAuthenticated ? (
-          <div className="mt-3 space-y-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-[var(--border-strong)] bg-[#1a66a4]/30 font-display text-sm font-bold text-[var(--accent-ice)]">
-                {user.avatar_initials}
-              </span>
-              <div className="min-w-0">
-                <p className="font-display text-base font-bold text-[var(--text-primary)] truncate">
-                  {user.full_name}
-                </p>
-                <p className="text-xs text-[var(--text-secondary)] truncate">{user.email}</p>
+          <div className="mt-2.5 flex flex-col gap-2.5 sm:mt-3 sm:gap-3">
+            <div className="flex items-center justify-between gap-2.5">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center border border-[var(--border-strong)] bg-[#1a66a4]/30 font-display text-xs sm:text-sm font-bold text-[var(--accent-ice)]">
+                  {user.avatar_initials}
+                </span>
+                <div className="min-w-0">
+                  <p className="font-display text-sm sm:text-base font-bold text-[var(--text-primary)] truncate">
+                    {user.full_name}
+                  </p>
+                  <p className="text-[11px] sm:text-xs text-[var(--text-secondary)] truncate">{user.email}</p>
+                </div>
               </div>
+
+              {/* Compact inline code copy on mobile */}
+              <button
+                type="button"
+                onClick={handleCopyCode}
+                className="flex shrink-0 flex-col items-end border border-[var(--border-hairline)] bg-[#041026]/55 px-2.5 py-1 text-right hover:border-[var(--accent-mint)] sm:hidden cursor-pointer"
+                aria-label="Sao chép mã thí sinh"
+              >
+                <span className="font-mono-tabular text-[11px] font-semibold text-[var(--accent-mint)]">
+                  {user.candidate_code}
+                </span>
+                <span className="text-[10px] text-[var(--text-muted)]">
+                  {copiedCode ? 'Đã copy' : 'Copy mã'}
+                </span>
+              </button>
             </div>
 
-            <div className="flex items-center justify-between gap-2 border border-[var(--border-hairline)] bg-[#041026]/55 px-3 py-2">
+            <div className="hidden items-center justify-between gap-2 border border-[var(--border-hairline)] bg-[#041026]/55 px-3 py-2 sm:flex">
               <div className="min-w-0">
                 <p className="text-[11px] text-[var(--text-muted)]">Mã thí sinh</p>
                 <p className="font-mono-tabular text-sm font-semibold text-[var(--accent-mint)] truncate">
@@ -213,7 +231,7 @@ export const CvAptPage: React.FC = () => {
             </div>
           </div>
         ) : (
-          <p className="mt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+          <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
             Vui lòng đăng nhập để hiển thị thông tin thí sinh và nhận Mã thí sinh.
           </p>
         )}
@@ -245,44 +263,65 @@ export const CvAptPage: React.FC = () => {
             </button>
           </div>
         ) : step === 'cv' ? (
-          <form onSubmit={handleSubmitCv} className="space-y-5" noValidate>
-            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-hairline)] pb-4">
-              <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
+          <form onSubmit={handleSubmitCv} className="space-y-3.5 sm:space-y-5" noValidate>
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-hairline)] pb-3 sm:pb-4">
+              <h2 className="font-display text-lg sm:text-xl font-bold text-[var(--text-primary)]">
                 Điền thông tin &amp; Nộp CV
               </h2>
-              <span className="font-mono-tabular text-xs text-[var(--text-muted)]">
+              <span className="hidden sm:inline font-mono-tabular text-xs text-[var(--text-muted)]">
                 Mã thí sinh: {user.candidate_code}
               </span>
             </div>
 
             {isClosed && (
-              <div className="border border-[#f27474]/40 bg-[#f27474]/10 p-3.5 text-xs text-[#ffd2d2]">
+              <div className="border border-[#f27474]/40 bg-[#f27474]/10 p-3 text-xs text-[#ffd2d2]">
                 Cổng nộp Vòng 1 đã đóng. Bạn chỉ có thể xem lại hồ sơ đã nộp.
               </div>
             )}
 
-            <div>
-              <label
-                htmlFor="cv-email"
-                className="block text-xs font-medium text-[var(--text-secondary)]"
-              >
-                Email Google (khóa sửa)
-              </label>
-              <input
-                id="cv-email"
-                type="email"
-                value={user.email}
-                readOnly
-                disabled
-                className="mt-1.5 w-full border border-[var(--border-hairline)] bg-[#041026]/45 px-3.5 py-2.5 text-sm text-[var(--text-muted)] cursor-not-allowed"
-              />
+            {/* Row 1: Email Google + MSSV side-by-side even on mobile */}
+            <div className="grid grid-cols-[1.35fr_0.65fr] gap-2.5 sm:grid-cols-2 sm:gap-4">
+              <div className="min-w-0">
+                <label
+                  htmlFor="cv-email"
+                  className="block truncate text-[11px] sm:text-xs font-medium text-[var(--text-secondary)]"
+                >
+                  Email Google (khóa sửa)
+                </label>
+                <input
+                  id="cv-email"
+                  type="email"
+                  value={user.email}
+                  readOnly
+                  disabled
+                  className="mt-1 sm:mt-1.5 w-full truncate border border-[var(--border-hairline)] bg-[#041026]/45 px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-[var(--text-muted)] cursor-not-allowed"
+                />
+              </div>
+
+              <div className="min-w-0">
+                <label
+                  htmlFor="cv-studentid"
+                  className="block truncate text-[11px] sm:text-xs font-medium text-[var(--text-secondary)]"
+                >
+                  MSSV (tùy chọn)
+                </label>
+                <input
+                  id="cv-studentid"
+                  type="text"
+                  value={studentId}
+                  onChange={(e) => setStudentId(e.target.value)}
+                  disabled={isClosed}
+                  className="mt-1 sm:mt-1.5 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-2.5 py-2 sm:px-3.5 sm:py-2.5 font-mono-tabular text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
+                />
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
+            {/* Row 2: Full name + Phone side-by-side even on mobile */}
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+              <div className="min-w-0">
                 <label
                   htmlFor="cv-fullname"
-                  className="block text-xs font-medium text-[var(--text-secondary)]"
+                  className="block truncate text-[11px] sm:text-xs font-medium text-[var(--text-secondary)]"
                 >
                   Họ và tên *
                 </label>
@@ -292,17 +331,17 @@ export const CvAptPage: React.FC = () => {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   disabled={isClosed}
-                  className="mt-1.5 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
+                  className="mt-1 sm:mt-1.5 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
                 />
                 {errors.fullName && (
-                  <p className="mt-1 text-xs text-[var(--status-danger)]">{errors.fullName}</p>
+                  <p className="mt-1 text-[11px] text-[var(--status-danger)]">{errors.fullName}</p>
                 )}
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="cv-phone"
-                  className="block text-xs font-medium text-[var(--text-secondary)]"
+                  className="block truncate text-[11px] sm:text-xs font-medium text-[var(--text-secondary)]"
                 >
                   Số điện thoại *
                 </label>
@@ -312,19 +351,20 @@ export const CvAptPage: React.FC = () => {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   disabled={isClosed}
-                  className="mt-1.5 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-3.5 py-2.5 font-mono-tabular text-sm text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
+                  className="mt-1 sm:mt-1.5 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-2.5 py-2 sm:px-3.5 sm:py-2.5 font-mono-tabular text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
                 />
                 {errors.phone && (
-                  <p className="mt-1 text-xs text-[var(--status-danger)]">{errors.phone}</p>
+                  <p className="mt-1 text-[11px] text-[var(--status-danger)]">{errors.phone}</p>
                 )}
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
+            {/* Row 3: University + Major/Year side-by-side even on mobile */}
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+              <div className="min-w-0">
                 <label
                   htmlFor="cv-university"
-                  className="block text-xs font-medium text-[var(--text-secondary)]"
+                  className="block truncate text-[11px] sm:text-xs font-medium text-[var(--text-secondary)]"
                 >
                   Trường / Khoa *
                 </label>
@@ -334,17 +374,17 @@ export const CvAptPage: React.FC = () => {
                   value={university}
                   onChange={(e) => setUniversity(e.target.value)}
                   disabled={isClosed}
-                  className="mt-1.5 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
+                  className="mt-1 sm:mt-1.5 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
                 />
                 {errors.university && (
-                  <p className="mt-1 text-xs text-[var(--status-danger)]">{errors.university}</p>
+                  <p className="mt-1 text-[11px] text-[var(--status-danger)]">{errors.university}</p>
                 )}
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="cv-majoryear"
-                  className="block text-xs font-medium text-[var(--text-secondary)]"
+                  className="block truncate text-[11px] sm:text-xs font-medium text-[var(--text-secondary)]"
                 >
                   Khóa / Năm học *
                 </label>
@@ -354,50 +394,35 @@ export const CvAptPage: React.FC = () => {
                   value={majorYear}
                   onChange={(e) => setMajorYear(e.target.value)}
                   disabled={isClosed}
-                  className="mt-1.5 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
+                  className="mt-1 sm:mt-1.5 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
                 />
                 {errors.majorYear && (
-                  <p className="mt-1 text-xs text-[var(--status-danger)]">{errors.majorYear}</p>
+                  <p className="mt-1 text-[11px] text-[var(--status-danger)]">{errors.majorYear}</p>
                 )}
               </div>
             </div>
 
-            <div>
-              <label
-                htmlFor="cv-studentid"
-                className="block text-xs font-medium text-[var(--text-secondary)]"
-              >
-                MSSV (tùy chọn)
-              </label>
-              <input
-                id="cv-studentid"
-                type="text"
-                value={studentId}
-                onChange={(e) => setStudentId(e.target.value)}
-                disabled={isClosed}
-                className="mt-1.5 w-full sm:max-w-xs border border-[var(--border-hairline)] bg-[#041026]/70 px-3.5 py-2.5 font-mono-tabular text-sm text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
-              />
-            </div>
-
             {/* CV Mode Tabs with field-level rules */}
-            <div className="border-t border-[var(--border-hairline)] pt-5">
-              <span className="block text-xs font-medium text-[var(--text-secondary)]">
-                Hình thức nộp CV *
-              </span>
-              <p className="mt-1 text-xs text-[var(--text-muted)]">
-                PDF ≤ 3 MB / Google Drive link.
-              </p>
+            <div className="border-t border-[var(--border-hairline)] pt-3.5 sm:pt-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                <span className="text-[11px] sm:text-xs font-medium text-[var(--text-secondary)]">
+                  Hình thức nộp CV *
+                </span>
+                <span className="text-[11px] text-[var(--text-muted)]">
+                  PDF ≤ 3 MB / Google Drive link.
+                </span>
+              </div>
               <div
                 role="tablist"
                 aria-label="Chọn cách nộp CV"
-                className="mt-2.5 grid w-full grid-cols-2 border border-[var(--border-hairline)] bg-[#041026]/70 sm:inline-grid sm:w-auto"
+                className="mt-2 grid w-full grid-cols-2 border border-[var(--border-hairline)] bg-[#041026]/70 sm:inline-grid sm:w-auto"
               >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={cvMode === 'upload'}
                   onClick={() => setCvMode('upload')}
-                  className={`min-h-[44px] px-3 sm:px-5 py-2.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`min-h-[40px] sm:min-h-[44px] px-2.5 sm:px-5 py-2 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     cvMode === 'upload'
                       ? 'bg-[#1a66a4]/50 text-[var(--accent-ice)]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -411,7 +436,7 @@ export const CvAptPage: React.FC = () => {
                   role="tab"
                   aria-selected={cvMode === 'drive_link'}
                   onClick={() => setCvMode('drive_link')}
-                  className={`min-h-[44px] border-l border-[var(--border-hairline)] px-3 sm:px-5 py-2.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`min-h-[40px] sm:min-h-[44px] border-l border-[var(--border-hairline)] px-2.5 sm:px-5 py-2 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     cvMode === 'drive_link'
                       ? 'bg-[#1a66a4]/50 text-[var(--accent-ice)]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -423,22 +448,22 @@ export const CvAptPage: React.FC = () => {
               </div>
 
               {cvMode === 'upload' ? (
-                <div className="mt-4">
+                <div className="mt-2.5 sm:mt-4">
                   <label
                     htmlFor="cv-file-input"
-                    className={`flex flex-col items-center justify-center border border-dashed px-5 py-7 text-center transition-colors ${
+                    className={`flex flex-col items-center justify-center border border-dashed px-3 py-4 sm:px-5 sm:py-7 text-center transition-colors ${
                       isClosed
                         ? 'border-[var(--border-hairline)] opacity-60 cursor-not-allowed'
                         : 'border-[var(--border-strong)] bg-[#041026]/45 hover:border-[var(--accent-mint)] cursor-pointer'
                     }`}
                   >
-                    <span className="font-mono-tabular text-xs font-semibold tracking-[0.14em] text-[var(--accent-mint)]">
+                    <span className="font-mono-tabular text-[11px] sm:text-xs font-semibold tracking-[0.14em] text-[var(--accent-mint)]">
                       PDF
                     </span>
-                    <span className="mt-2 text-sm font-medium text-[var(--text-primary)] break-all">
-                      {pdfFileName ? pdfFileName : 'Chọn tệp PDF từ máy tính hoặc điện thoại'}
+                    <span className="mt-1 sm:mt-2 text-xs sm:text-sm font-medium text-[var(--text-primary)] break-all">
+                      {pdfFileName ? pdfFileName : 'Chọn tệp PDF từ thiết bị'}
                     </span>
-                    <span className="mt-1 font-mono-tabular text-xs text-[var(--text-muted)]">
+                    <span className="mt-0.5 sm:mt-1 font-mono-tabular text-[11px] sm:text-xs text-[var(--text-muted)]">
                       {pdfFileSize
                         ? `${(pdfFileSize / (1024 * 1024)).toFixed(2)} MB`
                         : 'PDF ≤ 3.00 MB · Lorem ipsum dolor sit amet, consectetur adipiscing elit.'}
@@ -454,10 +479,10 @@ export const CvAptPage: React.FC = () => {
                   </label>
                 </div>
               ) : (
-                <div className="mt-4">
+                <div className="mt-2.5 sm:mt-4">
                   <label
                     htmlFor="cv-drive-input"
-                    className="block text-xs text-[var(--text-muted)]"
+                    className="block text-[11px] sm:text-xs text-[var(--text-muted)]"
                   >
                     Google Drive link (drive.google.com / docs.google.com) · Lorem ipsum dolor sit amet, consectetur adipiscing elit.
                   </label>
@@ -468,41 +493,43 @@ export const CvAptPage: React.FC = () => {
                     onChange={(e) => setDriveUrl(e.target.value)}
                     disabled={isClosed}
                     placeholder="https://drive.google.com/file/d/..."
-                    className="mt-2 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
+                    className="mt-1.5 sm:mt-2 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
                   />
                 </div>
               )}
               {errors.cv && (
-                <p className="mt-2 text-xs text-[var(--status-danger)]">{errors.cv}</p>
+                <p className="mt-1.5 text-[11px] sm:text-xs text-[var(--status-danger)]">{errors.cv}</p>
               )}
             </div>
 
             <div>
-              <label
-                htmlFor="cv-note"
-                className="block text-xs font-medium text-[var(--text-secondary)]"
-              >
-                Câu hỏi phụ
-              </label>
-              <p className="mt-1 text-xs text-[var(--text-muted)]">
-                Sed do eiusmod tempor incididunt ut labore.
-              </p>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                <label
+                  htmlFor="cv-note"
+                  className="text-[11px] sm:text-xs font-medium text-[var(--text-secondary)]"
+                >
+                  Câu hỏi phụ
+                </label>
+                <span className="text-[11px] text-[var(--text-muted)]">
+                  Sed do eiusmod tempor incididunt ut labore.
+                </span>
+              </div>
               <textarea
                 id="cv-note"
-                rows={3}
+                rows={2}
                 value={motivationNote}
                 onChange={(e) => setMotivationNote(e.target.value)}
                 disabled={isClosed}
                 placeholder="Lorem ipsum dolor sit amet..."
-                className="mt-2 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
+                className="mt-1.5 sm:mt-2 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-2.5 py-2 sm:px-3.5 sm:py-2.5 sm:min-h-[84px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
               />
             </div>
 
-            <div className="flex justify-end pt-2">
+            <div className="flex justify-end pt-1 sm:pt-2">
               <button
                 type="submit"
                 disabled={isClosed}
-                className="tys2-shine min-h-[50px] w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-6 py-3.5 text-sm font-semibold text-[#041026] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                className="tys2-shine min-h-[46px] sm:min-h-[50px] w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-6 py-3 sm:py-3.5 text-sm font-semibold text-[#041026] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
               >
                 <span>{application ? 'Cập nhật CV & Tiếp tục' : 'Lưu CV & Tiếp tục'}</span>
                 <span aria-hidden="true">→</span>
@@ -662,60 +689,64 @@ export const CvAptPage: React.FC = () => {
         )}
       </SplitRoundLayout>
 
-      {/* Sleek floating bottom dock: HH:MM:SS | 01 02 03 (only active step reveals its label) */}
-      <nav
-        aria-label="Tiến trình Vòng 1"
-        className="fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] left-1/2 z-30 flex h-12 max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-stretch border border-[var(--border-strong)] bg-[#041026]/88 backdrop-blur-xl shadow-[0_12px_36px_rgba(2,8,22,0.55)]"
-      >
-        <div
-          className={`flex items-center px-3.5 sm:px-4 font-mono-tabular text-xs sm:text-[13px] font-semibold tracking-[0.06em] whitespace-nowrap ${
-            countdown.isExpired
-              ? 'text-[var(--status-danger)]'
-              : countdown.isUrgent
-              ? 'text-[var(--status-warning)]'
-              : 'text-[var(--accent-mint)]'
-          }`}
-          title={`Hạn chót: ${formatVnDateTime(config.deadline_r1)}`}
-          aria-label={`Thời gian còn lại ${countdown.hms}`}
-        >
-          {countdown.hms}
-        </div>
-
-        <div className="flex items-stretch border-l border-[var(--border-hairline)]">
-          {stepsMeta.map((item) => (
-            <button
-              key={item.key}
-              type="button"
-              onClick={() => {
-                if (!item.accessible) {
-                  pushToast('Vui lòng hoàn thành và lưu CV trước khi chuyển bước.', 'warning');
-                  return;
-                }
-                setStep(item.key);
-              }}
-              aria-current={item.active ? 'step' : undefined}
-              className={`flex h-full items-center gap-2 whitespace-nowrap px-3 sm:px-3.5 transition-colors duration-200 ${
-                item.accessible ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'
-              } ${
-                item.active
-                  ? 'bg-[#6fe7c9]/16 text-[var(--accent-mint)]'
-                  : item.completed
-                  ? 'text-[var(--accent-aqua)] hover:bg-white/[0.04]'
-                  : 'text-[var(--text-muted)] hover:bg-white/[0.04] hover:text-[var(--text-primary)]'
+      {/* Sleek floating bottom dock portaled directly to body so Footer/main stacking context never hides it — ALWAYS visible including step 'done' */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <nav
+            aria-label="Tiến trình Vòng 1"
+            className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 z-[35] flex h-11 sm:h-12 max-w-[calc(100vw-1rem)] -translate-x-1/2 items-stretch border border-[var(--border-strong)] bg-[#041026]/92 backdrop-blur-xl shadow-[0_10px_32px_rgba(2,8,22,0.65)]"
+          >
+            <div
+              className={`flex items-center px-3 sm:px-4 font-mono-tabular text-xs sm:text-[13px] font-semibold tracking-[0.06em] whitespace-nowrap ${
+                countdown.isExpired
+                  ? 'text-[var(--status-danger)]'
+                  : countdown.isUrgent
+                  ? 'text-[var(--status-warning)]'
+                  : 'text-[var(--accent-mint)]'
               }`}
+              title={`Hạn chót: ${formatVnDateTime(config.deadline_r1)}`}
+              aria-label={`Thời gian còn lại ${countdown.hms}`}
             >
-              <span className="font-display text-sm sm:text-base font-extrabold leading-none">
-                {item.num}
-              </span>
-              {item.active && (
-                <span className="text-xs font-semibold text-[var(--text-primary)]">
-                  {item.label}
-                </span>
-              )}
-            </button>
-          ))}
-        </div>
-      </nav>
+              {countdown.hms}
+            </div>
+
+            <div className="flex items-stretch border-l border-[var(--border-hairline)]">
+              {stepsMeta.map((item) => (
+                <button
+                  key={item.key}
+                  type="button"
+                  onClick={() => {
+                    if (!item.accessible) {
+                      pushToast('Vui lòng hoàn thành và lưu CV trước khi chuyển bước.', 'warning');
+                      return;
+                    }
+                    setStep(item.key);
+                  }}
+                  aria-current={item.active ? 'step' : undefined}
+                  className={`flex h-full items-center gap-1.5 sm:gap-2 whitespace-nowrap px-2.5 sm:px-3.5 transition-colors duration-200 ${
+                    item.accessible ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'
+                  } ${
+                    item.active
+                      ? 'bg-[#6fe7c9]/18 text-[var(--accent-mint)]'
+                      : item.completed
+                      ? 'text-[var(--accent-aqua)] hover:bg-white/[0.04]'
+                      : 'text-[var(--text-muted)] hover:bg-white/[0.04] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  <span className="font-display text-sm sm:text-base font-extrabold leading-none">
+                    {item.num}
+                  </span>
+                  {item.active && (
+                    <span className="text-[11px] sm:text-xs font-semibold text-[var(--text-primary)]">
+                      {item.label}
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+          </nav>,
+          document.body
+        )}
     </div>
   );
 };

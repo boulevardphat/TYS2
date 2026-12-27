@@ -55,12 +55,15 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Prevent iOS Safari zoom when focusing inputs on mobile */
-  @media (max-width: 767px) {
+  /* Slightly zoom out entire mobile layout proportionally so screens feel airy, never cramped */
+  @media (max-width: 639px) {
+    html {
+      font-size: 14px;
+    }
     input,
     select,
     textarea {
-      font-size: 16px !important;
+      font-size: 0.92rem;
     }
   }
 
