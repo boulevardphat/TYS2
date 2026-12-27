@@ -167,6 +167,9 @@
 ## Lần 17 — Turn 17 (2026-12-27)
 - `src/pages/StartingZone.tsx`: giãn nhẹ khoảng cách giữa logo chính và ảnh slogan `Be the Starter` (`-mt-4 sm:-mt-7 -> mt-1 sm:mt-0.5`).
 
+## Lần 18 — Turn 18 (2026-12-27)
+- `src/index.css` (`.tys2-logo-shine-overlay` & `@keyframes tys2-logo-shine-move`): làm rõ và kéo dài hiệu ứng ánh kim shine trên logo lớn (dải sáng rộng hơn `24%–76%`, lõi trắng đậm hơn kèm `filter: brightness(1.15)`, `background-size: 260% -> 220%`, chu kỳ `3.4s -> 5.2s ease-in-out` quét xuyên suốt `0%–86%` mỗi chu kỳ).
+
 
 
 
