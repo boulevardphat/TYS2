@@ -181,3 +181,9 @@
 - `src/App.tsx`: bổ sung `AppErrorBoundary` bao quanh `<AppStateProvider>` để hiển thị thông báo lỗi rõ ràng kèm nút tải lại trang thay vì màn hình trắng khi phát sinh lỗi runtime.
 - `src/components/layout/FlutedGlassBg.tsx`: đổi `decoding="async"` sang `loading="eager"` cho ảnh nền `/brand/background.webp` để hiển thị ngay từ lần render đầu.
 - Dọn dẹp & kiểm tra toàn bộ: `compile_applet`, `lint_applet` (`tsc --noEmit`), kiểm tra SSR `App` (`len = 4800`), xác minh 100% tài nguyên `/brand/*` và hash `.vite/deps` đồng nhất (`?v=a23cb064`), sau đó khởi động lại dev server để làm mới bản xem trước.
+
+## Lần 21 — Turn 21 (2026-12-27)
+- `src/pages/MainPage.tsx`:
+  - Gỡ bỏ toàn bộ ký tự/icon mũi tên (`→`, `←`) khỏi nút bắt đầu Vòng 1 và các thẻ lộ trình 4 vòng trên cả desktop lẫn mobile.
+  - Thu gọn khung nút `Tham gia Vòng 1 ngay` ôm sát chữ (`px-6 py-2.5 leading-none`, bỏ `w-full`, `min-h-[50px]`/`[52px]` thừa).
+

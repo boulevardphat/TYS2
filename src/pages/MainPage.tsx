@@ -35,10 +35,9 @@ export const MainPage: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate('/cv-apt')}
-          className="tys2-shine mt-6 sm:mt-8 inline-flex min-h-[50px] sm:min-h-[52px] w-full max-w-xs sm:w-auto sm:max-w-none items-center justify-center gap-3 border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-8 py-3 text-sm font-semibold text-[#041026] transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer"
+          className="tys2-shine mt-6 sm:mt-8 inline-flex items-center justify-center border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-6 py-2.5 text-sm font-semibold leading-none text-[#041026] transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer"
         >
-          <span>Tham gia Vòng 1 ngay</span>
-          <span aria-hidden="true">→</span>
+          Tham gia Vòng 1 ngay
         </button>
       </section>
 
@@ -139,7 +138,7 @@ export const MainPage: React.FC = () => {
                         {round.summary}
                       </p>
                       <div
-                        className={`mt-4 flex items-center gap-4 font-mono-tabular text-[11px] font-semibold tracking-[0.14em] ${
+                        className={`mt-4 flex items-center font-mono-tabular text-[11px] font-semibold tracking-[0.14em] ${
                           isLeft ? 'justify-end' : 'justify-start'
                         }`}
                       >
@@ -150,9 +149,6 @@ export const MainPage: React.FC = () => {
                         ) : (
                           <span className="text-[var(--text-muted)]">MỞ {openDateLabel}</span>
                         )}
-                        <span className="text-[var(--text-primary)] opacity-80 transition-transform duration-200 group-hover:translate-x-1">
-                          →
-                        </span>
                       </div>
                     </div>
 
@@ -205,7 +201,7 @@ export const MainPage: React.FC = () => {
                     {round.summary}
                   </p>
                   <div
-                    className={`mt-2 flex items-center gap-2 font-mono-tabular text-[11px] font-semibold tracking-[0.1em] ${
+                    className={`mt-2 flex items-center font-mono-tabular text-[11px] font-semibold tracking-[0.1em] ${
                       numOnRight ? 'justify-end' : 'justify-start'
                     }`}
                   >
@@ -219,9 +215,6 @@ export const MainPage: React.FC = () => {
                       }
                     >
                       {isOpen ? 'ĐANG MỞ' : isClosed ? 'ĐÃ ĐÓNG' : `MỞ ${openDateLabel}`}
-                    </span>
-                    <span aria-hidden="true" className="text-[var(--text-primary)]/80">
-                      {numOnRight ? '←' : '→'}
                     </span>
                   </div>
                 </div>
