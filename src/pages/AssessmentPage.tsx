@@ -1,4 +1,5 @@
 import React from 'react';
+import { Download } from 'lucide-react';
 import { TeammateGrid } from '../components/ui/TeammateGrid';
 import { useAppState } from '../context/AppStateContext';
 import { formatVnDateTime, triggerTextDownload } from '../lib/validation';
@@ -261,9 +262,10 @@ export const AssessmentPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleDownloadBrief}
-                className="tys2-shine border border-[var(--accent-mint)] bg-[var(--accent-mint)]/12 px-5 py-3 text-xs font-semibold text-[var(--accent-ice)] hover:bg-[var(--accent-mint)] hover:text-[#041026] whitespace-nowrap shrink-0 cursor-pointer"
+                className="tys2-shine inline-flex items-center justify-center gap-2 border border-[var(--accent-mint)] bg-[var(--accent-mint)]/12 px-5 py-3 text-xs font-semibold text-[var(--accent-ice)] hover:bg-[var(--accent-mint)] hover:text-[#041026] whitespace-nowrap shrink-0 cursor-pointer"
               >
-                Tải PDF đề bài (Signed)
+                <Download size={15} strokeWidth={1.75} aria-hidden="true" />
+                <span>Tải PDF đề bài (Signed)</span>
               </button>
             </div>
 

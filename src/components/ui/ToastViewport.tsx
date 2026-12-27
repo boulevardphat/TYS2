@@ -1,4 +1,5 @@
 import React from 'react';
+import { X } from 'lucide-react';
 import { useAppState } from '../../context/AppStateContext';
 
 export const ToastViewport: React.FC = () => {
@@ -31,10 +32,10 @@ export const ToastViewport: React.FC = () => {
             <button
               type="button"
               onClick={() => dismissToast(toast.id)}
-              className="flex h-9 w-9 shrink-0 items-center justify-center font-mono-tabular text-sm opacity-75 hover:opacity-100 cursor-pointer"
+              className="flex h-9 w-9 shrink-0 items-center justify-center opacity-75 transition-opacity hover:opacity-100 cursor-pointer"
               aria-label="Đóng thông báo"
             >
-              ×
+              <X size={16} strokeWidth={1.75} aria-hidden="true" />
             </button>
           </div>
         );

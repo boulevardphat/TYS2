@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { Check, Copy } from 'lucide-react';
 import { SplitRoundLayout } from '../components/layout/SplitRoundLayout';
 import { useAppState } from '../context/AppStateContext';
 import {
@@ -202,15 +203,16 @@ export const CvAptPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleCopyCode}
-                className="flex shrink-0 flex-col items-end border border-[var(--border-hairline)] bg-[#041026]/55 px-2.5 py-1 text-right hover:border-[var(--accent-mint)] sm:hidden cursor-pointer"
+                className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 bg-transparent px-1 font-mono-tabular text-[11px] font-semibold text-[var(--accent-mint)] transition-opacity hover:opacity-80 sm:hidden cursor-pointer"
                 aria-label="Sao chép mã thí sinh"
+                title={copiedCode ? 'Đã sao chép' : 'Sao chép mã thí sinh'}
               >
-                <span className="font-mono-tabular text-[11px] font-semibold text-[var(--accent-mint)]">
-                  {user.candidate_code}
-                </span>
-                <span className="text-[10px] text-[var(--text-muted)]">
-                  {copiedCode ? 'Đã copy' : 'Copy mã'}
-                </span>
+                <span>{user.candidate_code}</span>
+                {copiedCode ? (
+                  <Check size={14} strokeWidth={2} aria-hidden="true" />
+                ) : (
+                  <Copy size={14} strokeWidth={1.75} aria-hidden="true" className="opacity-80" />
+                )}
               </button>
             </div>
 
@@ -224,9 +226,15 @@ export const CvAptPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleCopyCode}
-                className="min-h-[36px] shrink-0 border border-[var(--border-strong)] px-3 py-1 text-[11px] font-semibold text-[var(--text-primary)] hover:border-[var(--accent-mint)] cursor-pointer"
+                className="flex h-9 w-9 shrink-0 items-center justify-center bg-transparent text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-mint)] cursor-pointer"
+                aria-label="Sao chép mã thí sinh"
+                title={copiedCode ? 'Đã sao chép' : 'Sao chép mã thí sinh'}
               >
-                {copiedCode ? 'Đã copy' : 'Copy'}
+                {copiedCode ? (
+                  <Check size={16} strokeWidth={2} aria-hidden="true" className="text-[var(--accent-mint)]" />
+                ) : (
+                  <Copy size={16} strokeWidth={1.75} aria-hidden="true" />
+                )}
               </button>
             </div>
           </div>

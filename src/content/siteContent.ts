@@ -52,7 +52,7 @@ export const ROUNDS_META: RoundMeta[] = [
   {
     id: 'r1',
     index: '01',
-    navLabel: 'CV + Apt',
+    navLabel: 'CV Application & Aptitude Test',
     title: 'CV Application & Aptitude Test',
     route: '/cv-apt',
     quotaLabel: 'Top 50',
@@ -63,7 +63,7 @@ export const ROUNDS_META: RoundMeta[] = [
   {
     id: 'r2',
     index: '02',
-    navLabel: 'Interview',
+    navLabel: 'Individual Interview',
     title: 'Individual Interview',
     route: '/interview',
     quotaLabel: 'Top 30',
@@ -74,7 +74,7 @@ export const ROUNDS_META: RoundMeta[] = [
   {
     id: 'r3',
     index: '03',
-    navLabel: 'Assess Cent',
+    navLabel: 'Assessment Center',
     title: 'Assessment Center',
     route: '/assessment',
     quotaLabel: 'Top 10 · 6 đội × 5',
@@ -85,7 +85,7 @@ export const ROUNDS_META: RoundMeta[] = [
   {
     id: 'r4',
     index: '04',
-    navLabel: 'Final',
+    navLabel: 'Final Night',
     title: 'Final Night',
     route: '/final',
     quotaLabel: 'Top 3',
@@ -116,31 +116,28 @@ export const ABOUT_CONTENT = {
 };
 
 export const FOOTER_CONTENT = {
-  copyright: '© 2027',
   organizerHeading: 'Đơn vị thực hiện',
   organizerCaption:
     'CLB Nguồn Nhân Lực Trẻ (YHR) · Trung tâm Hỗ trợ Người học và Khởi nghiệp (CSSE), ĐH KHXH&NV, ĐHQG-HCM.',
   contactHeading: 'Kênh liên hệ',
   contacts: [
     {
+      id: 'facebook' as const,
       label: 'Fanpage Facebook',
       value: 'CLB Nguồn Nhân Lực Trẻ USSH',
       href: 'https://www.facebook.com/YHR.USSH',
     },
     {
+      id: 'email' as const,
       label: 'Email BTC',
       value: 'nguonnhanluctre@hcmussh.edu.vn',
       href: 'mailto:nguonnhanluctre@hcmussh.edu.vn',
     },
     {
+      id: 'phone' as const,
       label: 'Hotline BTC',
       value: '0915 469 692 (Mai Phương)',
       href: 'tel:+84915469692',
-    },
-    {
-      label: 'Đối ngoại',
-      value: '0905 036 985 (Đình Đức)',
-      href: 'tel:+84905036985',
     },
   ],
 };

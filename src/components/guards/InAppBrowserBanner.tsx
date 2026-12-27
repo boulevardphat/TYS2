@@ -1,4 +1,5 @@
 import React from 'react';
+import { Check, Copy } from 'lucide-react';
 import { useAppState } from '../../context/AppStateContext';
 
 export const InAppBrowserBanner: React.FC = () => {
@@ -34,9 +35,14 @@ export const InAppBrowserBanner: React.FC = () => {
         <button
           type="button"
           onClick={handleCopy}
-          className="border border-[#f4b860]/55 bg-[#041026]/75 px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[#041026] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 border border-[#f4b860]/55 bg-[#041026]/75 px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[#041026] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
-          {copied ? 'Đã sao chép' : 'Copy đường dẫn'}
+          {copied ? (
+            <Check size={14} strokeWidth={2} aria-hidden="true" className="text-[var(--accent-mint)]" />
+          ) : (
+            <Copy size={14} strokeWidth={1.75} aria-hidden="true" />
+          )}
+          <span>{copied ? 'Đã sao chép' : 'Sao chép liên kết'}</span>
         </button>
       </div>
     </div>

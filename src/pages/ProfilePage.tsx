@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Check, Copy } from 'lucide-react';
 import { useAppState } from '../context/AppStateContext';
 import { formatSlotDateDisplay, formatVnDateShort } from '../lib/validation';
 
@@ -82,19 +83,21 @@ export const ProfilePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex flex-col items-stretch sm:items-end gap-2.5 border-t border-[var(--border-hairline)] pt-4 sm:border-t-0 sm:pt-0">
-            <p className="flex items-center justify-between sm:justify-end gap-2 text-xs text-[var(--text-muted)]">
-              <span>Mã thí sinh</span>
-              <span className="font-mono-tabular text-sm font-semibold text-[var(--accent-mint)]">
-                {user.candidate_code}
-              </span>
-            </p>
+          <div className="flex items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-4 sm:flex-col sm:items-end sm:gap-1 sm:border-t-0 sm:pt-0">
+            <span className="text-xs text-[var(--text-muted)]">Mã thí sinh</span>
             <button
               type="button"
               onClick={handleCopyCode}
-              className="min-h-[44px] w-full sm:w-auto sm:min-h-0 border border-[var(--border-strong)] px-4 py-2 sm:px-3.5 sm:py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-mint)] active:bg-[var(--accent-mint)]/10 cursor-pointer"
+              className="inline-flex min-h-[36px] items-center gap-2 font-mono-tabular text-sm font-semibold text-[var(--accent-mint)] transition-opacity hover:opacity-85 cursor-pointer"
+              aria-label="Sao chép mã thí sinh"
+              title={copied ? 'Đã sao chép mã' : 'Sao chép mã thí sinh'}
             >
-              {copied ? 'Đã copy mã' : 'Copy mã'}
+              <span>{user.candidate_code}</span>
+              {copied ? (
+                <Check size={15} strokeWidth={2} aria-hidden="true" />
+              ) : (
+                <Copy size={15} strokeWidth={1.75} aria-hidden="true" className="opacity-80" />
+              )}
             </button>
           </div>
         </div>
@@ -106,7 +109,9 @@ export const ProfilePage: React.FC = () => {
 
           <div className="mt-4 sm:mt-5 divide-y divide-[var(--border-hairline)] text-sm">
             <div className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:py-5">
-              <span className="font-medium text-[var(--text-primary)]">V1 — CV &amp; Apt</span>
+              <span className="font-medium text-[var(--text-primary)]">
+                V1 — CV Application &amp; Aptitude Test
+              </span>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm">
                 {application ? (
                   <>
@@ -144,7 +149,7 @@ export const ProfilePage: React.FC = () => {
             </div>
 
             <div className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:py-5">
-              <span className="font-medium text-[var(--text-primary)]">V2 — Interview</span>
+              <span className="font-medium text-[var(--text-primary)]">V2 — Individual Interview</span>
               <div className="text-xs sm:text-sm">
                 {bookedSlot ? (
                   <button
@@ -171,7 +176,7 @@ export const ProfilePage: React.FC = () => {
             </div>
 
             <div className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:py-5">
-              <span className="font-medium text-[var(--text-primary)]">V3 — Assess Cent</span>
+              <span className="font-medium text-[var(--text-primary)]">V3 — Assessment Center</span>
               <div className="text-xs sm:text-sm">
                 {config.phase_r3 === 'open' ? (
                   <button

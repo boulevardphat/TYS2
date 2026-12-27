@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { SlidersHorizontal, X } from 'lucide-react';
 import { useAppState } from '../../context/AppStateContext';
 import type { ContestantStatus, PhaseState } from '../../types/app';
 
@@ -43,14 +44,16 @@ export const PreviewControlDrawer: React.FC = () => {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`fixed right-3 z-40 min-h-[34px] border border-[var(--border-strong)] bg-[#041026]/92 px-2.5 py-1 font-mono-tabular text-[10px] font-semibold tracking-[0.08em] text-[var(--text-secondary)] backdrop-blur-md transition-colors hover:border-[var(--accent-mint)] hover:text-[var(--text-primary)] sm:bottom-4 sm:right-4 sm:min-h-[40px] sm:px-3.5 sm:py-2 sm:text-[11px] cursor-pointer ${
+        className={`fixed right-3 z-40 inline-flex min-h-[36px] items-center gap-1.5 border border-[var(--border-strong)] bg-[#041026]/92 px-2.5 py-1 font-mono-tabular text-[10px] font-semibold tracking-[0.08em] text-[var(--text-secondary)] backdrop-blur-md transition-colors hover:border-[var(--accent-mint)] hover:text-[var(--text-primary)] sm:bottom-4 sm:right-4 sm:min-h-[40px] sm:px-3.5 sm:py-2 sm:text-[11px] cursor-pointer ${
           route === '/cv-apt'
             ? 'bottom-[max(4.25rem,calc(env(safe-area-inset-bottom)+3.75rem))]'
             : 'bottom-[max(0.75rem,env(safe-area-inset-bottom))]'
         }`}
         aria-label="Mở bảng điều khiển xem trước cấu hình BTC"
+        title="Cấu hình xem trước"
       >
-        CONFIG
+        <SlidersHorizontal size={14} strokeWidth={1.75} aria-hidden="true" />
+        <span className="hidden sm:inline">CONFIG</span>
       </button>
 
       {open && (
@@ -74,10 +77,11 @@ export const PreviewControlDrawer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="min-h-[38px] border border-[var(--border-hairline)] px-3 py-1 font-mono-tabular text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center bg-transparent text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-mint)] cursor-pointer"
                 aria-label="Đóng bảng cấu hình"
+                title="Đóng"
               >
-                ĐÓNG
+                <X size={20} strokeWidth={1.75} aria-hidden="true" />
               </button>
             </div>
 
@@ -111,9 +115,9 @@ export const PreviewControlDrawer: React.FC = () => {
                 </h3>
                 {(
                   [
-                    ['phase_r1', 'V1 · CV + Apt'],
-                    ['phase_r2', 'V2 · Interview'],
-                    ['phase_r3', 'V3 · Assess Cent'],
+                    ['phase_r1', 'V1 · CV Application & Aptitude Test'],
+                    ['phase_r2', 'V2 · Individual Interview'],
+                    ['phase_r3', 'V3 · Assessment Center'],
                     ['phase_r4', 'V4 · Final Night'],
                   ] as const
                 ).map(([key, label]) => {
@@ -121,13 +125,13 @@ export const PreviewControlDrawer: React.FC = () => {
                   return (
                     <div
                       key={key}
-                      className="flex items-center justify-between border-b border-[var(--border-hairline)]/60 pb-2"
+                      className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)]/60 pb-2"
                     >
-                      <span className="text-xs text-[var(--text-primary)]">{label}</span>
+                      <span className="truncate text-xs text-[var(--text-primary)]">{label}</span>
                       <button
                         type="button"
                         onClick={() => updateConfig({ [key]: cyclePhase(val) })}
-                        className={`border px-2.5 py-1 font-mono-tabular text-[11px] font-medium cursor-pointer ${
+                        className={`shrink-0 border px-2.5 py-1 font-mono-tabular text-[11px] font-medium cursor-pointer ${
                           val === 'open'
                             ? 'border-[#6fe7c9]/50 bg-[#6fe7c9]/12 text-[var(--accent-mint)]'
                             : val === 'closed'

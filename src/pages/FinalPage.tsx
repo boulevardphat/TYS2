@@ -1,4 +1,5 @@
 import React from 'react';
+import { ExternalLink } from 'lucide-react';
 import { FINAL_NIGHT_CONTENT } from '../content/siteContent';
 import { TeammateGrid } from '../components/ui/TeammateGrid';
 import { useAppState } from '../context/AppStateContext';
@@ -58,7 +59,7 @@ export const FinalPage: React.FC = () => {
               className="tys2-shine inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-2 border border-[var(--accent-mint)] bg-[var(--accent-mint)]/12 px-6 py-3 text-sm font-semibold text-[var(--accent-ice)] hover:bg-[var(--accent-mint)] hover:text-[#041026]"
             >
               <span>Mở Google Maps</span>
-              <span aria-hidden="true">↗</span>
+              <ExternalLink size={15} strokeWidth={1.75} aria-hidden="true" />
             </a>
           </div>
         </section>

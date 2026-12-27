@@ -11,7 +11,7 @@ import { Footer } from './components/layout/Footer';
 import { InAppBrowserBanner } from './components/guards/InAppBrowserBanner';
 import { AuthModal } from './components/guards/AuthModal';
 import { ToastViewport } from './components/ui/ToastViewport';
-import { PreviewControlDrawer } from './components/ui/PreviewControlDrawer';
+import { PreviewConfigModule } from './features/previewConfig';
 import { StartingZone } from './pages/StartingZone';
 import { MainPage } from './pages/MainPage';
 import { CvAptPage } from './pages/CvAptPage';
@@ -62,7 +62,7 @@ const AppShell: React.FC = () => {
 
       <AuthModal />
       <ToastViewport />
-      <PreviewControlDrawer />
+      <PreviewConfigModule />
     </>
   );
 };

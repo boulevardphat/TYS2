@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { LogOut, Menu, User, X } from 'lucide-react';
 import { ROUNDS_META } from '../../content/siteContent';
 import { useAppState } from '../../context/AppStateContext';
 import { formatVnDateShort } from '../../lib/validation';
@@ -58,11 +59,11 @@ export const Header: React.FC = () => {
             <WordmarkSlot size="compact" />
           </button>
 
-          {/* Right cluster: 4 round buttons aligned right + square avatar at far right */}
-          <div className="flex items-center gap-2.5 md:gap-8 shrink-0">
+          {/* Right cluster: 4 round buttons aligned right + square avatar at far right (desktop only) */}
+          <div className="flex items-center gap-2.5 md:gap-5 lg:gap-7 shrink-0">
             <nav
               aria-label="Điều hướng các vòng thi"
-              className="hidden md:flex items-center gap-7"
+              className="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-7"
             >
               {ROUNDS_META.map((round) => {
                 const phase = getPhaseForRoute(round.route);
@@ -76,7 +77,7 @@ export const Header: React.FC = () => {
                       type="button"
                       onClick={() => handleNavClick(round.route)}
                       aria-disabled={isLocked}
-                      className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                      className={`relative py-2 text-xs lg:text-[13px] xl:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                         isLocked
                           ? 'opacity-45 text-[var(--text-secondary)] hover:opacity-75'
                           : isActive
@@ -85,12 +86,6 @@ export const Header: React.FC = () => {
                       }`}
                     >
                       <span>{round.navLabel}</span>
-                      {isActive && (
-                        <span
-                          className="absolute inset-x-0 -bottom-[17px] h-[2px] bg-[var(--accent-mint)]"
-                          aria-hidden="true"
-                        />
-                      )}
                     </button>
 
                     {isLocked && (
@@ -106,9 +101,9 @@ export const Header: React.FC = () => {
               })}
             </nav>
 
-            {/* Square avatar only at far right */}
+            {/* Square avatar only at far right on desktop (already inside mobile menu on < md) */}
             {isAuthenticated ? (
-              <div className="relative" ref={accountRef}>
+              <div className="relative hidden md:block" ref={accountRef}>
                 <button
                   type="button"
                   onClick={() => setAccountMenuOpen((v) => !v)}
@@ -144,9 +139,10 @@ export const Header: React.FC = () => {
                         setAccountMenuOpen(false);
                         navigate('/profile');
                       }}
-                      className="mt-1 flex w-full items-center px-3 py-2.5 text-left text-sm text-[var(--text-primary)] transition-colors hover:bg-[#1a66a4]/30 cursor-pointer"
+                      className="mt-1 flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-sm text-[var(--text-primary)] transition-colors hover:bg-[#1a66a4]/30 cursor-pointer"
                     >
-                      Hồ sơ &amp; Trạng thái
+                      <User size={15} strokeWidth={1.75} aria-hidden="true" className="opacity-80" />
+                      <span>Hồ sơ &amp; Trạng thái</span>
                     </button>
                     <button
                       type="button"
@@ -155,9 +151,10 @@ export const Header: React.FC = () => {
                         setAccountMenuOpen(false);
                         signOut();
                       }}
-                      className="flex w-full items-center px-3 py-2.5 text-left text-sm text-[var(--status-danger)] transition-colors hover:bg-[#f27474]/12 cursor-pointer"
+                      className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-sm text-[var(--status-danger)] transition-colors hover:bg-[#f27474]/12 cursor-pointer"
                     >
-                      Đăng xuất
+                      <LogOut size={15} strokeWidth={1.75} aria-hidden="true" />
+                      <span>Đăng xuất</span>
                     </button>
                   </div>
                 )}
@@ -172,14 +169,14 @@ export const Header: React.FC = () => {
               </button>
             )}
 
-            {/* Mobile menu trigger */}
+            {/* Frameless 3-bar mobile menu icon */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="inline-flex md:hidden h-10 items-center justify-center border border-[var(--border-hairline)] px-3.5 font-mono-tabular text-[11px] font-semibold tracking-[0.12em] text-[var(--text-primary)] hover:border-[var(--accent-mint)] cursor-pointer"
+              className="inline-flex md:hidden h-10 w-10 items-center justify-end bg-transparent p-0 text-[var(--text-primary)] transition-colors hover:text-[var(--accent-mint)] cursor-pointer"
               aria-label="Mở menu điều hướng"
             >
-              MENU
+              <Menu size={24} strokeWidth={1.75} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -202,10 +199,11 @@ export const Header: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex h-10 items-center justify-center border border-[var(--border-hairline)] px-3 font-mono-tabular text-[11px] font-semibold tracking-[0.1em] text-[var(--text-primary)] cursor-pointer"
+                className="inline-flex h-10 w-10 items-center justify-end bg-transparent p-0 text-[var(--text-primary)] transition-colors hover:text-[var(--accent-mint)] cursor-pointer"
                 aria-label="Đóng menu điều hướng"
+                title="Đóng"
               >
-                ĐÓNG
+                <X size={22} strokeWidth={1.75} aria-hidden="true" />
               </button>
             </div>
 
@@ -258,30 +256,32 @@ export const Header: React.FC = () => {
               </div>
             </nav>
 
-            {/* Bottom thumb-zone account actions */}
-            <div className="border-t border-[var(--border-hairline)] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+            {/* Bottom thumb-zone: single compact row combining avatar, profile info, and icon actions */}
+            <div className="border-t border-[var(--border-hairline)] px-4 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
               {isAuthenticated ? (
-                <div className="space-y-3">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[var(--border-strong)] bg-[#1a66a4]/35 font-display text-xs font-bold text-[var(--accent-ice)]">
+                <div className="flex items-center justify-between gap-2.5">
+                  <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--border-strong)] bg-[#1a66a4]/35 font-display text-xs font-bold text-[var(--accent-ice)]">
                       {user.avatar_initials}
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-[var(--text-primary)]">
+                      <p className="truncate text-sm font-semibold text-[var(--text-primary)] leading-tight">
                         {user.full_name}
                       </p>
-                      <p className="truncate font-mono-tabular text-xs text-[var(--accent-mint)]">
+                      <p className="truncate font-mono-tabular text-[11px] text-[var(--accent-mint)]">
                         {user.candidate_code}
                       </p>
                     </div>
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="flex shrink-0 items-center gap-1">
                     <button
                       type="button"
                       onClick={() => handleNavClick('/profile')}
-                      className="min-h-[44px] border border-[var(--border-strong)] px-3 text-xs font-semibold text-[var(--text-primary)] cursor-pointer"
+                      className="flex h-9 w-9 items-center justify-center bg-transparent text-[var(--text-primary)] transition-colors hover:text-[var(--accent-mint)] cursor-pointer"
+                      aria-label="Xem hồ sơ thí sinh"
+                      title="Hồ sơ"
                     >
-                      Hồ sơ
+                      <User size={19} strokeWidth={1.75} aria-hidden="true" />
                     </button>
                     <button
                       type="button"
@@ -289,9 +289,11 @@ export const Header: React.FC = () => {
                         setMobileMenuOpen(false);
                         signOut();
                       }}
-                      className="min-h-[44px] border border-[#f27474]/45 px-3 text-xs font-semibold text-[var(--status-danger)] cursor-pointer"
+                      className="flex h-9 w-9 items-center justify-center bg-transparent text-[var(--status-danger)] transition-opacity hover:opacity-80 cursor-pointer"
+                      aria-label="Đăng xuất"
+                      title="Đăng xuất"
                     >
-                      Đăng xuất
+                      <LogOut size={19} strokeWidth={1.75} aria-hidden="true" />
                     </button>
                   </div>
                 </div>

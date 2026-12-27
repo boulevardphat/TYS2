@@ -134,6 +134,23 @@
   - Xóa 2 đường kẻ ngang (`border-t border-[var(--border-strong)]`) phía trên khối giới thiệu `YHR` và `CSSE`.
   - Xếp 2 khối `YHR` và `CSSE` nằm trên **cùng 1 hàng trên mobile** (`grid-cols-2 gap-4 sm:gap-8 lg:col-span-8 lg:gap-12`), thu gọn chiều cao logo (`h-11 sm:h-14`) và cỡ chữ (`text-xs sm:text-[15px]`) để tiết kiệm không gian dọc.
 
+## Lần 13 — Turn 13 (2026-12-27)
+- Đổi tên 4 vòng thi sang tên đầy đủ theo proposal (`CV Application & Aptitude Test`, `Individual Interview`, `Assessment Center`, `Final Night`) trong `src/content/siteContent.ts` (`ROUNDS_META.navLabel`), `src/pages/InterviewPage.tsx`, `src/pages/ProfilePage.tsx` và `src/components/ui/PreviewControlDrawer.tsx`.
+- `src/components/layout/Header.tsx`:
+  - Trên desktop (`md+`): bỏ thanh gạch chân phía dưới mục đang chọn, chỉ giữ đổi màu (`text-[var(--accent-mint)]`), đồng thời cân chỉnh khoảng cách & cỡ chữ để 4 tên vòng đầy đủ hiển thị gọn trên 1 hàng.
+  - Trên mobile (`< md`): ẩn ô avatar khỏi thanh header (đã có sẵn trong ngăn kéo menu) và đổi nút `MENU` đóng khung thành icon 3 thanh ngang không đóng khung bằng CSS thuần (không dùng SVG).
+
+## Lần 14 — Turn 14 (2026-12-27)
+- `src/content/siteContent.ts` & `src/components/layout/Footer.tsx`:
+  - Bỏ mục `Đối ngoại` và bỏ hoàn toàn dòng `© 2027` ở cả desktop và mobile.
+  - Thay nhãn chữ bằng 3 icon SVG đồng bộ không đóng khung từ `lucide-react` (`Facebook`, `Mail`, `Phone`, `strokeWidth={1.75}`) đặt ngang cạnh thông tin chi tiết gọn gàng trên cả desktop và mobile (chừa khoảng `pr-12` trên mobile tránh nút icon cấu hình).
+- Đồng bộ hệ thống icon SVG `lucide-react` (`strokeWidth={1.75}`) toàn ứng dụng:
+  - `src/components/layout/Header.tsx`: dùng `Menu` cho nút mở menu mobile, `X` thay chữ `ĐÓNG`; thêm icon `User` và `LogOut` cho dropdown desktop; gộp hàng dưới menu mobile thành **1 hàng duy nhất** (`Avatar + Tên/Mã + icon Hồ sơ + icon Đăng xuất`).
+  - `src/components/guards/AuthModal.tsx`, `src/components/ui/ToastViewport.tsx`: thay nút `ĐÓNG` / `×` bằng icon `X`.
+  - `src/components/ui/TeammateGrid.tsx`, `src/pages/ProfilePage.tsx`, `src/pages/CvAptPage.tsx`, `src/components/guards/InAppBrowserBanner.tsx`: thay chữ `COPY` / `Copy mã` bằng cặp icon `Copy` / `Check`.
+  - `src/pages/InterviewPage.tsx`, `src/pages/AssessmentPage.tsx`, `src/pages/FinalPage.tsx`: gắn icon `CalendarPlus`, `Download`, `ExternalLink` đồng bộ.
+- Module hóa mục `CONFIG` vào thư mục riêng `src/features/previewConfig/` (`config.ts` với công tắc `ENABLE_PREVIEW_CONFIG`, `PreviewControlDrawer.tsx` với icon `SlidersHorizontal`/`X`, `index.ts` xuất `PreviewConfigModule`), xóa file cũ `src/components/ui/PreviewControlDrawer.tsx` và cập nhật `src/App.tsx` chỉ còn 1 dòng import & render để có thể gỡ bỏ bất cứ lúc nào.
+
 
 
 

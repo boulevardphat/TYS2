@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Check, Copy } from 'lucide-react';
 import type { TeamMember } from '../../types/app';
 import { useAppState } from '../../context/AppStateContext';
 
@@ -64,9 +65,11 @@ export const TeammateGrid: React.FC<TeammateGridProps> = ({
                 title={`Sao chép email ${member.email}`}
               >
                 <span className="truncate">{member.email}</span>
-                <span className="font-mono-tabular text-[10px] shrink-0 opacity-75">
-                  {copiedKey === `${member.user_id}-email` ? 'OK' : 'COPY'}
-                </span>
+                {copiedKey === `${member.user_id}-email` ? (
+                  <Check size={14} strokeWidth={2} aria-hidden="true" className="shrink-0 text-[var(--accent-mint)]" />
+                ) : (
+                  <Copy size={14} strokeWidth={1.75} aria-hidden="true" className="shrink-0 opacity-70" />
+                )}
               </button>
 
               <button
@@ -78,9 +81,11 @@ export const TeammateGrid: React.FC<TeammateGridProps> = ({
                 title={`Sao chép SĐT ${member.phone}`}
               >
                 <span>{member.phone}</span>
-                <span className="text-[10px] shrink-0 opacity-75">
-                  {copiedKey === `${member.user_id}-phone` ? 'OK' : 'COPY'}
-                </span>
+                {copiedKey === `${member.user_id}-phone` ? (
+                  <Check size={14} strokeWidth={2} aria-hidden="true" className="shrink-0 text-[var(--accent-mint)]" />
+                ) : (
+                  <Copy size={14} strokeWidth={1.75} aria-hidden="true" className="shrink-0 opacity-70" />
+                )}
               </button>
             </div>
           </div>

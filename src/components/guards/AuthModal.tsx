@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { X } from 'lucide-react';
 import { useAppState } from '../../context/AppStateContext';
 
 export const AuthModal: React.FC = () => {
@@ -30,10 +31,11 @@ export const AuthModal: React.FC = () => {
         <button
           type="button"
           onClick={() => setAuthModalOpen(false)}
-          className="absolute right-4 top-4 border border-[var(--border-hairline)] px-2.5 py-1 font-mono-tabular text-xs text-[var(--text-secondary)] hover:border-[var(--accent-mint)] hover:text-[var(--text-primary)] cursor-pointer"
+          className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center bg-transparent text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-mint)] cursor-pointer"
           aria-label="Đóng hộp thoại đăng nhập"
+          title="Đóng"
         >
-          ĐÓNG
+          <X size={20} strokeWidth={1.75} aria-hidden="true" />
         </button>
 
         <p className="font-mono-tabular text-xs text-[var(--accent-mint)]">GOOGLE SIGN-IN</p>

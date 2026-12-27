@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { CalendarPlus } from 'lucide-react';
 import { SplitRoundLayout } from '../components/layout/SplitRoundLayout';
 import { INTERVIEW_DAYS } from '../content/siteContent';
 import { useAppState } from '../context/AppStateContext';
@@ -96,7 +97,7 @@ export const InterviewPage: React.FC = () => {
       <div>
         <p className="font-mono-tabular text-xs text-[var(--accent-mint)]">VÒNG 02</p>
         <h1 className="mt-1.5 font-display text-2xl font-bold text-[var(--text-primary)]">
-          Interview
+          Individual Interview
         </h1>
         <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
           05/04 – 08/04/2027 (dự kiến) · Top 50 thí sinh phỏng vấn trực tiếp cùng Ban Giám khảo để đánh giá giao tiếp, tư duy và định hướng nghề Nhân sự. Chọn Top 30 vào Vòng 3.
@@ -187,9 +188,10 @@ export const InterviewPage: React.FC = () => {
             <button
               type="button"
               onClick={handleDownloadCalendar}
-              className="tys2-shine w-full sm:w-auto border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-5 py-3 text-sm font-semibold text-[#041026] cursor-pointer"
+              className="tys2-shine inline-flex w-full sm:w-auto items-center justify-center gap-2 border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-5 py-3 text-sm font-semibold text-[#041026] cursor-pointer"
             >
-              + Thêm vào Google Calendar
+              <CalendarPlus size={16} strokeWidth={1.75} aria-hidden="true" />
+              <span>Thêm vào Google Calendar</span>
             </button>
             <button
               type="button"
