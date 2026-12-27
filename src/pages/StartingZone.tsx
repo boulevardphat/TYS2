@@ -38,7 +38,7 @@ export const StartingZone: React.FC = () => {
           <img
             src={BRAND_ASSETS.taglineSrc}
             alt={BRAND_ASSETS.taglineAlt}
-            className="-mt-4 sm:-mt-7 h-auto w-[min(46vw,250px)] max-w-full object-contain select-none drop-shadow-[0_6px_20px_rgba(112,242,243,0.28)]"
+            className="mt-1 sm:mt-0.5 h-auto w-[min(46vw,250px)] max-w-full object-contain select-none drop-shadow-[0_6px_20px_rgba(112,242,243,0.28)]"
           />
         )}
 

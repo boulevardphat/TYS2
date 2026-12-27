@@ -164,6 +164,9 @@
   - Thu nhỏ ảnh slogan `Be the Starter` (`w-[min(64vw,360px)] -> w-[min(46vw,250px)]`) và kéo sát lên dưới logo chính (`mt-1 sm:mt-2 -> -mt-4 sm:-mt-7`).
   - Nút `Bắt đầu`: bỏ mũi tên `→`, thu gọn khung bao sát chữ (`px-6 py-2.5 leading-none`, bỏ `w-full` và `min-h-[52px]` thừa trên cả mobile và desktop).
 
+## Lần 17 — Turn 17 (2026-12-27)
+- `src/pages/StartingZone.tsx`: giãn nhẹ khoảng cách giữa logo chính và ảnh slogan `Be the Starter` (`-mt-4 sm:-mt-7 -> mt-1 sm:mt-0.5`).
+
 
 
 
