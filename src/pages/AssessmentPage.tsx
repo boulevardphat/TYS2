@@ -60,7 +60,7 @@ export const AssessmentPage: React.FC = () => {
             Assessment Center
           </h1>
           <p className="mt-2 text-sm text-[var(--text-secondary)]">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            18/04/2027 (dự kiến) · Top 30 chia thành 06 đội tham gia Group Discussion Case &amp; Individual Case.
           </p>
           <button
             type="button"

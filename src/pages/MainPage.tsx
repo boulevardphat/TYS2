@@ -42,38 +42,38 @@ export const MainPage: React.FC = () => {
         </button>
       </section>
 
-      {/* Editorial Asymmetric Spread — YHR & CSSE with real logos instead of numbers */}
+      {/* Editorial Asymmetric Spread — YHR & CSSE side-by-side on both desktop & mobile without top lines */}
       <section
         aria-label="Giới thiệu YHR và CSSE"
-        className="border-b border-[var(--border-hairline)] py-9 sm:py-20"
+        className="border-b border-[var(--border-hairline)] py-8 sm:py-20"
       >
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
               YHR &amp; CSSE
             </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            <p className="mt-1.5 sm:mt-2.5 text-xs sm:text-sm leading-relaxed text-[var(--accent-aqua)]">
+              {ABOUT_CONTENT.sectionSubtitle}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:col-span-8 lg:gap-12">
-            <article className="border-t border-[var(--border-strong)] pt-5 sm:pt-6">
-              <div className="flex h-14 items-center">
+          <div className="grid grid-cols-2 gap-4 sm:gap-8 lg:col-span-8 lg:gap-12">
+            <article className="min-w-0">
+              <div className="flex h-11 sm:h-14 items-center">
                 <PartnerLogoSlot variant="club" />
               </div>
-              <div className="mt-4 space-y-3.5 text-sm sm:text-[15px] leading-[1.72] text-[var(--text-secondary)]">
+              <div className="mt-2.5 sm:mt-4 space-y-2.5 sm:space-y-3.5 text-xs sm:text-[15px] leading-[1.6] sm:leading-[1.72] text-[var(--text-secondary)]">
                 {ABOUT_CONTENT.yhr.paragraphs.map((p, idx) => (
                   <p key={idx}>{p}</p>
                 ))}
               </div>
             </article>
 
-            <article className="border-t border-[var(--border-strong)] pt-5 sm:pt-6">
-              <div className="flex h-14 items-center">
+            <article className="min-w-0">
+              <div className="flex h-11 sm:h-14 items-center">
                 <PartnerLogoSlot variant="csse" />
               </div>
-              <div className="mt-4 space-y-3.5 text-sm sm:text-[15px] leading-[1.72] text-[var(--text-secondary)]">
+              <div className="mt-2.5 sm:mt-4 space-y-2.5 sm:space-y-3.5 text-xs sm:text-[15px] leading-[1.6] sm:leading-[1.72] text-[var(--text-secondary)]">
                 {ABOUT_CONTENT.csse.paragraphs.map((p, idx) => (
                   <p key={idx}>{p}</p>
                 ))}

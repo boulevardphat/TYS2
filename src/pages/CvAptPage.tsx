@@ -174,7 +174,7 @@ export const CvAptPage: React.FC = () => {
           CV Application &amp; Aptitude Test
         </h1>
         <p className="mt-1.5 sm:mt-2.5 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
+          26/02 – 26/03/2027 · Xem xét quá trình học tập, kinh nghiệm, hoạt động cá nhân qua CV cùng bài kiểm tra năng lực tư duy logic và xử lý thông tin. Chọn Top 50 thí sinh vào Vòng 2.
         </p>
       </div>
 
@@ -252,7 +252,7 @@ export const CvAptPage: React.FC = () => {
               Đăng nhập để lưu hồ sơ và nhận Mã thí sinh
             </h2>
             <p className="mt-2 max-w-lg text-sm leading-relaxed text-[var(--text-secondary)]">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              Hệ thống tự động cấp Mã thí sinh định danh sau khi đăng nhập Google để đối chiếu kết quả CV và Aptitude Test.
             </p>
             <button
               type="button"
@@ -466,7 +466,7 @@ export const CvAptPage: React.FC = () => {
                     <span className="mt-0.5 sm:mt-1 font-mono-tabular text-[11px] sm:text-xs text-[var(--text-muted)]">
                       {pdfFileSize
                         ? `${(pdfFileSize / (1024 * 1024)).toFixed(2)} MB`
-                        : 'PDF ≤ 3.00 MB · Lorem ipsum dolor sit amet, consectetur adipiscing elit.'}
+                        : 'PDF ≤ 3.00 MB · Đặt tên rõ ràng Họ tên - Mã thí sinh.'}
                     </span>
                     <input
                       id="cv-file-input"
@@ -484,7 +484,7 @@ export const CvAptPage: React.FC = () => {
                     htmlFor="cv-drive-input"
                     className="block text-[11px] sm:text-xs text-[var(--text-muted)]"
                   >
-                    Google Drive link (drive.google.com / docs.google.com) · Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                    Google Drive link (mở quyền xem công khai cho Ban Tổ chức).
                   </label>
                   <input
                     id="cv-drive-input"
@@ -511,7 +511,7 @@ export const CvAptPage: React.FC = () => {
                   Câu hỏi phụ
                 </label>
                 <span className="text-[11px] text-[var(--text-muted)]">
-                  Sed do eiusmod tempor incididunt ut labore.
+                  Không bắt buộc · Chia sẻ ngắn gọn định hướng HR của bạn.
                 </span>
               </div>
               <textarea
@@ -520,7 +520,7 @@ export const CvAptPage: React.FC = () => {
                 value={motivationNote}
                 onChange={(e) => setMotivationNote(e.target.value)}
                 disabled={isClosed}
-                placeholder="Lorem ipsum dolor sit amet..."
+                placeholder="Chia sẻ động lực tham gia THE YNSIGHT #2: Be the starter..."
                 className="mt-1.5 sm:mt-2 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-2.5 py-2 sm:px-3.5 sm:py-2.5 sm:min-h-[84px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
               />
             </div>
@@ -658,7 +658,7 @@ export const CvAptPage: React.FC = () => {
                 <span className="text-sm leading-relaxed text-[var(--text-primary)]">
                   Tôi đã hoàn thành Aptitude Test trên nền tảng đối tác.
                   <span className="mt-1 block text-xs text-[var(--text-muted)]">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                    Kết quả được BTC đối chiếu trực tiếp qua email đăng ký và hoàn tất trước 23:59 ngày 26/03/2027.
                   </span>
                 </span>
               </label>

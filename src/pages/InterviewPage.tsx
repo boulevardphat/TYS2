@@ -99,18 +99,18 @@ export const InterviewPage: React.FC = () => {
           Interview
         </h1>
         <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
+          05/04 – 08/04/2027 (dự kiến) · Top 50 thí sinh phỏng vấn trực tiếp cùng Ban Giám khảo để đánh giá giao tiếp, tư duy và định hướng nghề Nhân sự. Chọn Top 30 vào Vòng 3.
         </p>
       </div>
 
       <div className="space-y-2.5 border-t border-[var(--border-hairline)] pt-4 text-xs text-[var(--text-secondary)]">
         <div className="flex items-center justify-between">
-          <span className="text-[var(--text-muted)]">Thời lượng</span>
-          <span className="font-mono-tabular text-[var(--text-primary)]">Lorem ipsum</span>
+          <span className="text-[var(--text-muted)]">Ngôn ngữ</span>
+          <span className="text-[var(--text-primary)]">Tiếng Việt</span>
         </div>
         <div className="flex items-center justify-between">
           <span className="text-[var(--text-muted)]">Hình thức</span>
-          <span className="text-[var(--text-primary)]">Online / Offline</span>
+          <span className="text-[var(--text-primary)]">Phỏng vấn cá nhân</span>
         </div>
         <div className="flex items-center justify-between">
           <span className="text-[var(--text-muted)]">Hạn đổi lịch</span>
@@ -149,7 +149,7 @@ export const InterviewPage: React.FC = () => {
             Tài khoản chưa được cấp quyền đặt lịch phỏng vấn
           </h2>
           <p className="mt-2 max-w-lg text-sm leading-relaxed text-[var(--text-secondary)]">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            Vòng 2 — Individual Interview chỉ mở đặt lịch cho thí sinh thuộc Top 50 vượt qua Vòng 1. Vui lòng kiểm tra lại email hoặc liên hệ BTC nếu có nhầm lẫn.
           </p>
         </div>
       ) : bookedSlot && !editing ? (

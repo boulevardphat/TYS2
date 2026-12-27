@@ -23,7 +23,7 @@ import type {
 } from '../types/app';
 import { detectInAppBrowser, formatVnDateShort } from '../lib/validation';
 
-const STORAGE_KEY = 'tys2_webapp_state_v2';
+const STORAGE_KEY = 'tys2_webapp_state_v3';
 
 interface PersistedState {
   config: AppConfig;

@@ -125,6 +125,15 @@
 ## Lần 11 — Turn 11 (2026-12-27)
 - `package.json`: nâng `devDependencies.esbuild` từ `^0.25.0` lên `^0.28.0` để giải quyết xung đột `ERESOLVE` trên Vercel với `peerOptional esbuild@"^0.27.0 || ^0.28.0"` của `vite@8.4.6`.
 
+## Lần 12 — Turn 12 (2026-12-27)
+- Tích hợp thông tin thực tế từ file proposal `[TYS#2] PROPOSAL NTTCM BASIC VERSION.pdf` (42 trang):
+  - `src/context/AppStateContext.tsx`: nâng `STORAGE_KEY` từ `tys2_webapp_state_v2` lên `tys2_webapp_state_v3` để trình duyệt cũ tải ngay dữ liệu và mốc thời gian năm 2027 mới.
+  - `src/content/siteContent.ts`: cập nhật mốc thời gian 4 vòng thi (`26/02 – 26/03/2027`, `05/04 – 08/04/2027`, `18/04/2027`, `24/04/2027`), slogan `Start to Explore - Shine Evermore`, số liệu YHR (`16+` năm, `200+` đối tác, `5.000+` người tham gia/năm), giới thiệu CSSE, chỉ tiêu từng vòng (`Top 50`, `Top 30`, `Top 10 · 6 đội × 5`, `Top 3`), thông tin đêm chung kết tại USSH Student Hub (Phường Linh Xuân, TP.HCM), timeline chương trình và 4 kênh liên hệ thực tế (Fanpage Facebook, Email BTC, Hotline BTC Lưu Thị Mai Phương, Đối ngoại Nguyễn Đình Đức).
+  - `src/pages/CvAptPage.tsx`, `src/pages/InterviewPage.tsx`, `src/pages/AssessmentPage.tsx`, `src/pages/ProfilePage.tsx`, `src/components/guards/AuthModal.tsx`: thay toàn bộ các đoạn hướng dẫn `Lorem ipsum` trên UI bằng nội dung tiếng Việt thực tế bám sát proposal.
+- `src/pages/MainPage.tsx`:
+  - Xóa 2 đường kẻ ngang (`border-t border-[var(--border-strong)]`) phía trên khối giới thiệu `YHR` và `CSSE`.
+  - Xếp 2 khối `YHR` và `CSSE` nằm trên **cùng 1 hàng trên mobile** (`grid-cols-2 gap-4 sm:gap-8 lg:col-span-8 lg:gap-12`), thu gọn chiều cao logo (`h-11 sm:h-14`) và cỡ chữ (`text-xs sm:text-[15px]`) để tiết kiệm không gian dọc.
+
 
 
 

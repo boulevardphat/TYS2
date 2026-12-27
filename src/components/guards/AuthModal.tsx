@@ -45,7 +45,7 @@ export const AuthModal: React.FC = () => {
           Đăng nhập thí sinh
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          Đăng nhập bằng tài khoản Google để nộp hồ sơ Vòng 1, đặt lịch phỏng vấn và theo dõi kết quả xuyên suốt cuộc thi.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">

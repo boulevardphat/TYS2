@@ -43,7 +43,7 @@ export const ProfilePage: React.FC = () => {
             Hồ sơ &amp; Trạng thái
           </h1>
           <p className="mt-2 text-sm text-[var(--text-secondary)]">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            Đăng nhập bằng tài khoản Google để xem mã thí sinh, tiến độ 4 vòng thi và thông báo từ Ban Tổ Chức.
           </p>
           <button
             type="button"
@@ -225,7 +225,9 @@ export const ProfilePage: React.FC = () => {
                 {isPassed ? 'Chúc mừng' : 'Rất tiếc'}
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
+                {isPassed
+                  ? 'Bạn đã đủ điều kiện bước tiếp vào vòng trong của THE YNSIGHT #2. Vui lòng theo dõi email và thực hiện bước tiếp theo đúng hạn.'
+                  : 'Cảm ơn bạn đã đồng hành cùng THE YNSIGHT #2. Hẹn gặp lại bạn ở những chặng đường và mùa giải tiếp theo của YHR.'}
               </p>
             </div>
           )}
