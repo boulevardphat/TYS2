@@ -1,12 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
+import React, { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { SplitRoundLayout } from '../components/layout/SplitRoundLayout';
 import { useAppState } from '../context/AppStateContext';
 import {
   formatVnDateShort,
   formatVnDateTime,
-  getHmsCountdown,
   isValidDriveUrl,
   isValidPdfFile,
   isValidVnPhone,
@@ -28,7 +26,6 @@ export const CvAptPage: React.FC = () => {
   const [step, setStep] = useState<'cv' | 'apt' | 'done'>(() =>
     application ? (application.apt_self_confirmed ? 'done' : 'apt') : 'cv'
   );
-  const [countdown, setCountdown] = useState(() => getHmsCountdown(config.deadline_r1));
 
   // Form states
   const [cvMode, setCvMode] = useState<CvMode>(application?.cv_mode ?? 'upload');
@@ -45,13 +42,6 @@ export const CvAptPage: React.FC = () => {
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [copiedCode, setCopiedCode] = useState(false);
-
-  useEffect(() => {
-    const tick = () => setCountdown(getHmsCountdown(config.deadline_r1));
-    tick();
-    const timer = window.setInterval(tick, 1000);
-    return () => window.clearInterval(timer);
-  }, [config.deadline_r1]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -131,41 +121,9 @@ export const CvAptPage: React.FC = () => {
     }
   };
 
-  const isClosed = config.phase_r1 === 'closed' || countdown.isExpired;
-
-  const stepsMeta: {
-    key: 'cv' | 'apt' | 'done';
-    num: string;
-    label: string;
-    completed: boolean;
-    active: boolean;
-    accessible: boolean;
-  }[] = [
-    {
-      key: 'cv',
-      num: '01',
-      label: 'Nộp CV',
-      completed: Boolean(application) && step !== 'cv',
-      active: step === 'cv',
-      accessible: true,
-    },
-    {
-      key: 'apt',
-      num: '02',
-      label: 'Apt Test',
-      completed: step === 'done' || Boolean(application?.apt_self_confirmed),
-      active: step === 'apt',
-      accessible: Boolean(application),
-    },
-    {
-      key: 'done',
-      num: '03',
-      label: 'Xác nhận',
-      completed: Boolean(application?.apt_self_confirmed),
-      active: step === 'done',
-      accessible: Boolean(application),
-    },
-  ];
+  const deadlineTs = config.deadline_r1 ? new Date(config.deadline_r1).getTime() : NaN;
+  const isExpired = !Number.isNaN(deadlineTs) && Date.now() >= deadlineTs;
+  const isClosed = config.phase_r1 === 'closed' || isExpired;
 
   const infoColumn = (
     <div className="flex flex-col gap-3.5 sm:gap-5">
@@ -248,8 +206,7 @@ export const CvAptPage: React.FC = () => {
   );
 
   return (
-    <div className="w-full pb-20 sm:pb-24">
-      {/* Main Split Form — clean & uncluttered without top progress box */}
+    <div className="w-full">
       <SplitRoundLayout infoColumn={infoColumn}>
         {!isAuthenticated ? (
           <div className="flex flex-col items-start justify-center py-8">
@@ -696,65 +653,6 @@ export const CvAptPage: React.FC = () => {
           </div>
         )}
       </SplitRoundLayout>
-
-      {/* Sleek floating bottom dock portaled directly to body so Footer/main stacking context never hides it — ALWAYS visible including step 'done' */}
-      {typeof document !== 'undefined' &&
-        createPortal(
-          <nav
-            aria-label="Tiến trình Vòng 1"
-            className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 z-[35] flex h-11 sm:h-12 max-w-[calc(100vw-1rem)] -translate-x-1/2 items-stretch border border-[var(--border-strong)] bg-[#041026]/92 backdrop-blur-xl shadow-[0_10px_32px_rgba(2,8,22,0.65)]"
-          >
-            <div
-              className={`flex items-center px-3 sm:px-4 font-mono-tabular text-xs sm:text-[13px] font-semibold tracking-[0.06em] whitespace-nowrap ${
-                countdown.isExpired
-                  ? 'text-[var(--status-danger)]'
-                  : countdown.isUrgent
-                  ? 'text-[var(--status-warning)]'
-                  : 'text-[var(--accent-mint)]'
-              }`}
-              title={`Hạn chót: ${formatVnDateTime(config.deadline_r1)}`}
-              aria-label={`Thời gian còn lại ${countdown.hms}`}
-            >
-              {countdown.hms}
-            </div>
-
-            <div className="flex items-stretch border-l border-[var(--border-hairline)]">
-              {stepsMeta.map((item) => (
-                <button
-                  key={item.key}
-                  type="button"
-                  onClick={() => {
-                    if (!item.accessible) {
-                      pushToast('Vui lòng hoàn thành và lưu CV trước khi chuyển bước.', 'warning');
-                      return;
-                    }
-                    setStep(item.key);
-                  }}
-                  aria-current={item.active ? 'step' : undefined}
-                  className={`flex h-full items-center gap-1.5 sm:gap-2 whitespace-nowrap px-2.5 sm:px-3.5 transition-colors duration-200 ${
-                    item.accessible ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'
-                  } ${
-                    item.active
-                      ? 'bg-[#6fe7c9]/18 text-[var(--accent-mint)]'
-                      : item.completed
-                      ? 'text-[var(--accent-aqua)] hover:bg-white/[0.04]'
-                      : 'text-[var(--text-muted)] hover:bg-white/[0.04] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  <span className="font-display text-sm sm:text-base font-extrabold leading-none">
-                    {item.num}
-                  </span>
-                  {item.active && (
-                    <span className="text-[11px] sm:text-xs font-semibold text-[var(--text-primary)]">
-                      {item.label}
-                    </span>
-                  )}
-                </button>
-              ))}
-            </div>
-          </nav>,
-          document.body
-        )}
     </div>
   );
 };

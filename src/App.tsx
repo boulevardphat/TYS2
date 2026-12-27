@@ -67,10 +67,52 @@ const AppShell: React.FC = () => {
   );
 };
 
+class AppErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { hasError: boolean; message: string }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false, message: '' };
+  }
+
+  static getDerivedStateFromError(error: Error) {
+    return { hasError: true, message: error?.message || 'Lỗi hiển thị không xác định.' };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="flex min-h-[100svh] flex-col items-center justify-center bg-[#041026] px-6 text-center text-[#f0faf8]">
+          <p className="font-mono-tabular text-xs tracking-[0.18em] text-[#6fe7c9]">
+            THE YNSIGHT #2
+          </p>
+          <h1 className="mt-3 font-display text-2xl font-bold">
+            Đã xảy ra lỗi hiển thị
+          </h1>
+          <p className="mt-2 max-w-md text-sm text-[#b7d3e0]">
+            {this.state.message}
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="mt-6 border border-[#6fe7c9] bg-[#6fe7c9] px-6 py-2.5 text-sm font-semibold text-[#041026] cursor-pointer"
+          >
+            Tải lại trang
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
   return (
-    <AppStateProvider>
-      <AppShell />
-    </AppStateProvider>
+    <AppErrorBoundary>
+      <AppStateProvider>
+        <AppShell />
+      </AppStateProvider>
+    </AppErrorBoundary>
   );
 }

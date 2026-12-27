@@ -25,7 +25,7 @@ export const FlutedGlassBg: React.FC<FlutedGlassBgProps> = ({
       <img
         src={BRAND_ASSETS.backgroundSrc}
         alt=""
-        decoding="async"
+        loading="eager"
         className="absolute inset-0 h-full w-full object-cover object-center select-none"
       />
 

@@ -173,8 +173,11 @@
 ## Lần 19 — Turn 19 (2026-12-27)
 - `index.html` & `src/index.css`: đổi subfont từ `Be Vietnam Pro` sang `IBM Plex Sans` (`400, 500, 600, 700`, hỗ trợ đầy đủ tiếng Việt và số dạng bảng `tabular-nums`, vẫn giữ nguyên font chính `Bricolage Grotesque` — đúng 2 font, không dùng Inter hay Be Vietnam Pro).
 
-
-
-
-
-
+## Lần 20 — Turn 20 (2026-12-27)
+- `src/pages/CvAptPage.tsx`: gỡ bỏ hoàn toàn thanh tiến trình nổi cố định phía dưới (dock `createPortal`, `stepsMeta`, bộ đếm ngược `countdown` 1s `setInterval`, khoảng đệm `pb-20 sm:pb-24` và các import thừa `useEffect`, `createPortal`, `getHmsCountdown`); thay điều kiện `isClosed` bằng phép so sánh trực tiếp `config.deadline_r1`.
+- `src/features/previewConfig/PreviewControlDrawer.tsx`: gỡ bỏ biến `route` không còn dùng và phần nâng vị trí nút cấu hình dành riêng cho thanh tiến trình `/cv-apt`.
+- `src/lib/validation.ts`: xóa hàm `getHmsCountdown` không còn sử dụng.
+- `src/context/AppStateContext.tsx`: bọc `try/catch` quanh `window.history.pushState`, `window.history.replaceState` và `localStorage.removeItem` để tránh lỗi `SecurityError` trong iframe xem trước của AI Studio.
+- `src/App.tsx`: bổ sung `AppErrorBoundary` bao quanh `<AppStateProvider>` để hiển thị thông báo lỗi rõ ràng kèm nút tải lại trang thay vì màn hình trắng khi phát sinh lỗi runtime.
+- `src/components/layout/FlutedGlassBg.tsx`: đổi `decoding="async"` sang `loading="eager"` cho ảnh nền `/brand/background.webp` để hiển thị ngay từ lần render đầu.
+- Dọn dẹp & kiểm tra toàn bộ: `compile_applet`, `lint_applet` (`tsc --noEmit`), kiểm tra SSR `App` (`len = 4800`), xác minh 100% tài nguyên `/brand/*` và hash `.vite/deps` đồng nhất (`?v=a23cb064`), sau đó khởi động lại dev server để làm mới bản xem trước.

@@ -28,7 +28,6 @@ export const PreviewControlDrawer: React.FC = () => {
     resetTeamCaseUnlock,
     resetAllDemoData,
     navigate,
-    route,
   } = useAppState();
 
   const [open, setOpen] = useState(false);
@@ -44,11 +43,7 @@ export const PreviewControlDrawer: React.FC = () => {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`fixed right-3 z-40 inline-flex min-h-[36px] items-center gap-1.5 border border-[var(--border-strong)] bg-[#041026]/92 px-2.5 py-1 font-mono-tabular text-[10px] font-semibold tracking-[0.08em] text-[var(--text-secondary)] backdrop-blur-md transition-colors hover:border-[var(--accent-mint)] hover:text-[var(--text-primary)] sm:bottom-4 sm:right-4 sm:min-h-[40px] sm:px-3.5 sm:py-2 sm:text-[11px] cursor-pointer ${
-          route === '/cv-apt'
-            ? 'bottom-[max(4.25rem,calc(env(safe-area-inset-bottom)+3.75rem))]'
-            : 'bottom-[max(0.75rem,env(safe-area-inset-bottom))]'
-        }`}
+        className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-3 z-40 inline-flex min-h-[36px] items-center gap-1.5 border border-[var(--border-strong)] bg-[#041026]/92 px-2.5 py-1 font-mono-tabular text-[10px] font-semibold tracking-[0.08em] text-[var(--text-secondary)] backdrop-blur-md transition-colors hover:border-[var(--accent-mint)] hover:text-[var(--text-primary)] sm:bottom-4 sm:right-4 sm:min-h-[40px] sm:px-3.5 sm:py-2 sm:text-[11px] cursor-pointer"
         aria-label="Mở bảng điều khiển xem trước cấu hình BTC"
         title="Cấu hình xem trước"
       >

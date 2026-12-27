@@ -75,34 +75,6 @@ export function getCountdownInfo(deadlineIso: string): {
   };
 }
 
-export function getHmsCountdown(deadlineIso: string): {
-  isExpired: boolean;
-  isUrgent: boolean;
-  hms: string;
-} {
-  if (!deadlineIso) {
-    return { isExpired: false, isUrgent: false, hms: '--:--:--' };
-  }
-  const target = new Date(deadlineIso).getTime();
-  const diff = target - Date.now();
-  if (Number.isNaN(target)) {
-    return { isExpired: false, isUrgent: false, hms: '--:--:--' };
-  }
-  if (diff <= 0) {
-    return { isExpired: true, isUrgent: false, hms: '00:00:00' };
-  }
-  const totalSeconds = Math.floor(diff / 1000);
-  const hours = Math.floor(totalSeconds / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return {
-    isExpired: false,
-    isUrgent: hours < 72,
-    hms: `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`,
-  };
-}
-
 export function isValidVnPhone(phone: string): boolean {
   const cleaned = phone.replace(/[\s.-]/g, '');
   return /^(0|\+84)(3|5|7|8|9)\d{8}$/.test(cleaned);

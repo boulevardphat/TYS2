@@ -187,7 +187,11 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           'warning'
         );
         if (route !== '/main') {
-          window.history.pushState({}, '', '/main');
+          try {
+            window.history.pushState({}, '', '/main');
+          } catch {
+            // Ignore history restrictions in sandboxed preview iframes
+          }
           setRoute('/main');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -195,7 +199,11 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       }
 
       if (window.location.pathname !== target) {
-        window.history.pushState({}, '', target);
+        try {
+          window.history.pushState({}, '', target);
+        } catch {
+          // Ignore history restrictions in sandboxed preview iframes
+        }
       }
       setRoute(target);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -223,7 +231,11 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         `${meta?.navLabel ?? 'Vòng thi'} chưa mở. Dự kiến mở ngày ${dateLabel}.`,
         'warning'
       );
-      window.history.replaceState({}, '', '/main');
+      try {
+        window.history.replaceState({}, '', '/main');
+      } catch {
+        // Ignore history restrictions in sandboxed preview iframes
+      }
       setRoute('/main');
     }
   }, [route, getPhaseForRoute, pushToast]);
@@ -413,7 +425,11 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const resetAllDemoData = useCallback(() => {
     const fresh = getDefaultPersistedState();
     setState(fresh);
-    localStorage.removeItem(STORAGE_KEY);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage access errors in sandboxed iframes
+    }
     pushToast('Đã khôi phục toàn bộ dữ liệu xem trước về mặc định.', 'info');
   }, [pushToast]);
 
