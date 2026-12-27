@@ -29,9 +29,9 @@
   --status-danger: #f27474;
   --status-locked: #84a4b8;
 
-  /* Strictly 2 Fonts: Display (Bricolage Grotesque) + Subfont (Be Vietnam Pro) */
-  --font-display: 'Bricolage Grotesque', 'Be Vietnam Pro', system-ui, sans-serif;
-  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  /* Strictly 2 Fonts: Display (Bricolage Grotesque) + Subfont (IBM Plex Sans) */
+  --font-display: 'Bricolage Grotesque', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
