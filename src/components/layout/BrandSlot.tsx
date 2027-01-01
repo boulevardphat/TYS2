@@ -3,16 +3,12 @@ import { BRAND_ASSETS } from '../../content/siteContent';
 
 interface PartnerLogoSlotProps {
   variant: 'club' | 'csse';
-  compact?: boolean;
 }
 
 /**
  * Clean dark-surface partner logos loaded from /brand/ (no white boxes).
  */
-export const PartnerLogoSlot: React.FC<PartnerLogoSlotProps> = ({
-  variant,
-  compact = false,
-}) => {
+export const PartnerLogoSlot: React.FC<PartnerLogoSlotProps> = ({ variant }) => {
   const isClub = variant === 'club';
   const src = isClub ? BRAND_ASSETS.clubLogoSrc : BRAND_ASSETS.csseLogoSrc;
   const alt = isClub ? BRAND_ASSETS.clubLogoAlt : BRAND_ASSETS.csseLogoAlt;
@@ -22,20 +18,14 @@ export const PartnerLogoSlot: React.FC<PartnerLogoSlotProps> = ({
       src={src}
       alt={alt}
       className={`w-auto object-contain select-none transition-opacity duration-200 hover:opacity-90 ${
-        isClub
-          ? compact
-            ? 'h-8 sm:h-9'
-            : 'h-10 sm:h-12'
-          : compact
-          ? 'h-9 sm:h-11'
-          : 'h-12 sm:h-14'
+        isClub ? 'h-10 sm:h-12' : 'h-12 sm:h-14'
       }`}
     />
   );
 };
 
 interface WordmarkSlotProps {
-  size?: 'hero' | 'main' | 'compact' | 'footer';
+  size?: 'hero' | 'compact' | 'footer';
 }
 
 export const WordmarkSlot: React.FC<WordmarkSlotProps> = ({
@@ -57,16 +47,6 @@ export const WordmarkSlot: React.FC<WordmarkSlotProps> = ({
         src={BRAND_ASSETS.wordmarkSrc}
         alt={BRAND_ASSETS.wordmarkAlt}
         className="h-14 w-auto object-contain shrink-0 select-none"
-      />
-    );
-  }
-
-  if (size === 'main') {
-    return (
-      <img
-        src={BRAND_ASSETS.wordmarkSrc}
-        alt={BRAND_ASSETS.wordmarkAlt}
-        className="h-auto w-[min(78vw,460px)] max-h-[240px] object-contain select-none drop-shadow-[0_14px_40px_rgba(112,242,243,0.22)]"
       />
     );
   }
@@ -149,3 +129,79 @@ export const WordmarkSlot: React.FC<WordmarkSlotProps> = ({
     </span>
   );
 };
+
+/**
+ * TYS1 recap logo with inline SVG alpha-masked shine sweep matching the TYS2 hero logo technique,
+ * tuned to TYS1's warm yellow / crisp white / ice-blue / coral-red palette.
+ */
+export const Tys1LogoSlot: React.FC<{ className?: string }> = ({ className = '' }) => {
+  return (
+    <span
+      className={`relative inline-block leading-none aspect-[3473/1500] w-[min(78vw,290px)] sm:w-[340px] lg:w-[390px] max-w-full drop-shadow-[0_10px_28px_rgba(4,16,38,0.68)] ${className}`}
+    >
+      <img
+        src={BRAND_ASSETS.tys1LogoSrc}
+        alt={BRAND_ASSETS.tys1LogoAlt}
+        width={3473}
+        height={1500}
+        className="block h-full w-full object-contain select-none"
+      />
+      <svg
+        viewBox="0 0 3473 1500"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        style={{ mixBlendMode: 'soft-light' }}
+        preserveAspectRatio="xMidYMid meet"
+      >
+        <defs>
+          <mask
+            id="tys1-logo-alpha-mask"
+            maskUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="3473"
+            height="1500"
+            style={{ maskType: 'alpha' }}
+          >
+            <image
+              href={BRAND_ASSETS.tys1LogoSrc}
+              x="0"
+              y="0"
+              width="3473"
+              height="1500"
+              preserveAspectRatio="xMidYMid meet"
+            />
+          </mask>
+
+          <linearGradient id="tys1-softlight-white" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="28%" stopColor="#ffffff" stopOpacity="0.18" />
+            <stop offset="50%" stopColor="#ffffff" stopOpacity="0.62" />
+            <stop offset="72%" stopColor="#ffffff" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+
+        <g mask="url(#tys1-logo-alpha-mask)">
+          <g>
+            <g transform="skewX(-22)">
+              <rect x="-1350" y="-250" width="1200" height="2000" fill="url(#tys1-softlight-white)" />
+            </g>
+            <animateTransform
+              attributeName="transform"
+              type="translate"
+              from="0 0"
+              to="5800 0"
+              dur="4.2s"
+              repeatCount="indefinite"
+              calcMode="spline"
+              keyTimes="0;0.74;1"
+              keySplines="0.32 0.08 0.38 1;0 0 1 1"
+            />
+          </g>
+        </g>
+      </svg>
+    </span>
+  );
+};
+

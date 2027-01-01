@@ -439,9 +439,11 @@ export const DEMO_CASE: CaseStudy = {
 
 export const FINAL_NIGHT_CONTENT = {
   dateTime: '18:00 — 24/4/2027 (Dự kiến)',
-  venue: 'USSH Student Hub, Trường ĐH KHXH&NV, ĐHQG-HCM, Khu phố 33, Phường Linh Xuân, TP.HCM',
+  venue: 'USSH Student Hub, Toà B5 (A1 cũ), Trường ĐH KHXH&NV, ĐHQG-HCM, Khu phố 33, Phường Linh Xuân, TP.HCM',
   dressCode: 'Smart Formal / Business Attire',
-  mapsUrl: 'https://maps.google.com/?q=USSH+Student+Hub+Linh+Xuan+Thu+Duc+HCMC',
+  mapsUrl: 'https://maps.app.goo.gl/dHKuN6BdGbbkCoNG6',
+  mapsEmbedUrl:
+    'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s10.8706908,106.7997419!6i18!3m1!1svi!5m1!1svi',
   timeline: [
     {
       time: '18:00 - 18:30',

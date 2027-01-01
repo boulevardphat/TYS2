@@ -8,7 +8,7 @@ import {
 } from '../content/siteContent';
 import { useAppState } from '../context/AppStateContext';
 import { formatVnDateShort } from '../lib/validation';
-import { PartnerLogoSlot, WordmarkSlot } from '../components/layout/BrandSlot';
+import { PartnerLogoSlot, Tys1LogoSlot, WordmarkSlot } from '../components/layout/BrandSlot';
 
 // Archived temporarily — set to true to restore the Hero Round 1 CTA button later
 const SHOW_HERO_R1_CTA = false;
@@ -17,7 +17,7 @@ const SHOW_HERO_R1_CTA = false;
 const HERO_BG_VIDEO_SRC = '';
 
 // Replace with YouTube/Vimeo embed URL when ready (e.g. 'https://www.youtube.com/embed/VIDEO_ID')
-const HERO_VIDEO_EMBED_URL = 'https://www.youtube.com/embed/jNQXAC9IVRw';
+const HERO_VIDEO_EMBED_URL = 'https://www.youtube.com/embed/m35jlEdM9x4';
 
 const BAND_TONES = [
   'bg-[#1e6a9c]/52 border-[#70f2f3]/45',
@@ -244,14 +244,7 @@ export const MainPage: React.FC = () => {
             <h2 className="font-display text-lg sm:text-xl lg:text-2xl font-extrabold uppercase leading-[1.3] tracking-tight text-[var(--text-primary)] drop-shadow-[0_4px_18px_rgba(4,16,38,0.8)]">
               {TYS1_RECAP_CONTENT.bannerEyebrow}
             </h2>
-            <img
-              src={BRAND_ASSETS.tys1LogoSrc}
-              alt={BRAND_ASSETS.tys1LogoAlt}
-              width={3473}
-              height={1500}
-              loading="lazy"
-              className="mt-2 sm:mt-2.5 aspect-[3473/1500] h-auto w-[min(78vw,290px)] sm:w-[340px] lg:w-[390px] max-w-full object-contain select-none drop-shadow-[0_10px_28px_rgba(4,16,38,0.68)]"
-            />
+            <Tys1LogoSlot className="mt-2 sm:mt-2.5" />
           </div>
 
           {/* Mobile & Tablet (< lg): horizontal 3-column logo-colored metrics above poster */}
@@ -400,8 +393,8 @@ export const MainPage: React.FC = () => {
         {/* Zigzag Vertical Process — synchronized alternating geometry on BOTH desktop & mobile */}
         <section aria-label="Lộ trình 4 vòng thi" className="py-10 sm:py-24">
           <div className="mb-7 sm:mb-16 text-center">
-            <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
-              Lộ trình 4 vòng
+            <h2 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-[var(--text-primary)]">
+              LỘ TRÌNH 4 VÒNG
             </h2>
           </div>
 

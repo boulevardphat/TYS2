@@ -44,47 +44,6 @@ export function formatSlotDateDisplay(dateStr: string): string {
   return `${parts[2]}/${Number.isNaN(monthNum) ? parts[1] : formatMonthCustom(monthNum)}/${parts[0]}`;
 }
 
-export function getCountdownInfo(deadlineIso: string): {
-  isExpired: boolean;
-  isUrgent: boolean; // < 72h
-  text: string;
-} {
-  if (!deadlineIso) {
-    return { isExpired: false, isUrgent: false, text: 'Chưa đặt hạn chót' };
-  }
-  const target = new Date(deadlineIso).getTime();
-  const now = Date.now();
-  const diff = target - now;
-
-  if (Number.isNaN(target)) {
-    return { isExpired: false, isUrgent: false, text: '' };
-  }
-  if (diff <= 0) {
-    return { isExpired: true, isUrgent: false, text: 'Đã quá hạn nộp' };
-  }
-
-  const totalSeconds = Math.floor(diff / 1000);
-  const hours = Math.floor(totalSeconds / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-  const pad = (n: number) => String(n).padStart(2, '0');
-
-  if (hours < 72) {
-    return {
-      isExpired: false,
-      isUrgent: true,
-      text: `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`,
-    };
-  }
-
-  const days = Math.floor(hours / 24);
-  return {
-    isExpired: false,
-    isUrgent: false,
-    text: `Còn ${days} ngày`,
-  };
-}
-
 export function isValidVnPhone(phone: string): boolean {
   const cleaned = phone.replace(/[\s.-]/g, '');
   return /^(0|\+84)(3|5|7|8|9)\d{8}$/.test(cleaned);

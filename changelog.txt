@@ -325,6 +325,46 @@
 ## Lần 47 — Turn 47 (2027-01-01)
 - `src/content/siteContent.ts`: cập nhật đường dẫn `tys1BannerSrc` sang thư mục mới `/brand/TYS1/Banner%20TYS1.webp`.
 
+## Lần 48 — Turn 48 (2027-01-01)
+- `src/components/layout/BrandSlot.tsx` & `src/pages/MainPage.tsx`: thêm component `Tys1LogoSlot` tích hợp hiệu ứng ánh kim **shine** cắt theo đúng silhouette logo TYS1 (`mask-id="tys1-logo-alpha-mask"`, `viewBox="0 0 3473 1500"`, `maskType: 'alpha'`, chu kỳ `2.6s` với 1 tia chính + 2 tia phụ nghiêng `-24°`, dải màu trắng-vàng-xanh nhạt-cam san hô hài hòa bảng màu TYS1) và thay thế ảnh `<img>` tĩnh trong banner **Nhìn lại THE YNSIGHT #1**.
+- `src/components/layout/Footer.tsx`: thu hẹp khung hiển thị `LogoLoop` mục **Đơn vị đồng hành** (`100%` → `max-w-[250px] sm:max-w-[280px] mx-auto`), tinh chỉnh `gap: 64 -> 88`, `speed: 64 -> 48`, `fadeOutWidth: 0.12 -> 0.2` để tại một thời điểm chỉ hiển thị gọn khoảng **2 logo** cùng lúc ở chính giữa.
+
+## Lần 49 — Turn 49 (2027-01-01)
+- `src/components/layout/BrandSlot.tsx` (`Tys1LogoSlot`): giảm cường độ hiệu ứng ánh kim trên logo TYS1 thành **soft-light trắng dịu** đi ngang (`mixBlendMode: 'soft-light'` trên `<svg>`, bỏ viền tối `#041026`, bỏ dải màu và 2 tia phụ, thay bằng 1 dải trắng rộng `width="1200"` đỉnh `opacity: 0.62`, góc nghiêng `-22°`, chu kỳ chậm `4.2s`).
+- `src/components/layout/Footer.tsx`: mở rộng nhẹ khung `LogoLoop` mục **Đơn vị đồng hành** (`max-w-[250px] sm:max-w-[280px]` → `max-w-[340px] sm:max-w-[440px]`, `gap: 88 -> 72`, `speed: 48 -> 52`, `fadeOutWidth: 0.2 -> 0.14`) để hiển thị gọn **3–4 logo** cùng lúc.
+
+## Lần 50 — Turn 50 (2027-01-01)
+- `src/content/siteContent.ts`: bổ sung `FINAL_NIGHT_CONTENT.mapsEmbedUrl` nhúng bản đồ **USSH Student Hub**.
+- `src/pages/FinalPage.tsx`:
+  - Bên trái: bỏ vạch ngăn `border-t`, nút **Mở Google Maps** và icon SVG `ExternalLink`, thay bằng khung `<iframe>` Google Maps **USSH Student Hub** (`flex-1 min-h-[220px]`, bo góc đồng bộ `--radius-card`).
+  - Bên phải: bỏ tiêu đề `TIMELINE` và khoảng đệm `lg:pt-8` / `mt-5`, đặt `flex-1` cho cả 5 mục `<li>` và thẻ `.tys2-timeline-card` để chuỗi sự kiện kéo cao bằng đúng cạnh trên – cạnh dưới của ô bên trái (các đoạn trục dọc nối chính xác từ tâm nút này đến tâm nút kế tiếp).
+  - Gắn `animationDelay` lệch pha (`idx * 0.55s`) cho 5 nút sáng để hiệu ứng chạy sóng dọc theo chuỗi sự kiện.
+- `src/index.css`: thêm `@keyframes tys2-node-pulse` và `tys2-node-halo` (`::after` vòng sáng lan tỏa chu kỳ `3s`) cho `.tys2-timeline-node`, kèm tắt animation khi `prefers-reduced-motion: reduce`.
+
+## Lần 51 — Turn 51 (2027-01-01)
+- `src/content/siteContent.ts`: cập nhật `FINAL_NIGHT_CONTENT.venue` bổ sung `Toà B5 (A1 cũ)`, đặt `mapsUrl` theo link `https://maps.app.goo.gl/dHKuN6BdGbbkCoNG6` và đổi `mapsEmbedUrl` sang đúng tọa độ ghim **Toà B5 (A1 cũ) Nhân Văn** (`10.8706908,106.7997419`, zoom `18`, tiếng Việt).
+- `src/pages/FinalPage.tsx`: cập nhật `title` của iframe bản đồ cho khớp địa điểm mới.
+
+## Lần 52 — Turn 52 (2027-01-01)
+- `src/pages/MainPage.tsx`: cập nhật `HERO_VIDEO_EMBED_URL` sang link video YouTube mới (`https://www.youtube.com/embed/m35jlEdM9x4`).
+
+## Lần 53 — Turn 53 (2027-01-01)
+- `src/components/layout/Footer.tsx`:
+  - Gỡ bỏ `LogoLoop` ở mục **Đơn vị đồng hành**, dàn tĩnh căn giữa đồng bộ với mục **Đơn vị tổ chức và thực hiện** (`flex flex-wrap items-center justify-center gap-10 sm:gap-16`).
+  - Xóa đường ngăn cách trong footer trên cả desktop (`divide-x divide-[var(--border-hairline)]`) lẫn mobile (`border-b border-[var(--border-hairline)]`).
+- `src/pages/MainPage.tsx`: đổi tiêu đề lộ trình sang viết hoa toàn bộ (`LỘ TRÌNH 4 VÒNG`, `uppercase font-extrabold`).
+- Dọn dẹp & tối ưu mã nguồn:
+  - Xóa file `src/components/ui/LogoLoop.tsx` (1.351 dòng không còn sử dụng).
+  - `src/index.css`: xóa toàn bộ khối `.logoloop*` (~200 dòng), `.ledger-row*`, `.no-scrollbar` và selector thừa `.surface-light`.
+  - `src/lib/validation.ts`: xóa hàm `getCountdownInfo` không còn sử dụng.
+  - `src/components/layout/BrandSlot.tsx`: xóa prop thừa `compact` ở `PartnerLogoSlot` và nhánh `size="main"` không dùng ở `WordmarkSlot`.
+
+
+
+
+
+
+
 
 
 

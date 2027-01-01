@@ -2,7 +2,6 @@ import React from 'react';
 import { FaEnvelope, FaFacebook, FaInstagram, FaLinkedin, FaTiktok } from 'react-icons/fa6';
 import { FOOTER_CONTENT } from '../../content/siteContent';
 import { useAppState } from '../../context/AppStateContext';
-import { LogoLoop, type LogoItem } from '../ui/LogoLoop';
 import { PartnerLogoSlot, WordmarkSlot } from './BrandSlot';
 
 const CONTACT_ICONS = {
@@ -13,48 +12,7 @@ const CONTACT_ICONS = {
   linkedin: FaLinkedin,
 } as const;
 
-const PARTNER_LOGOS: LogoItem[] = [
-  {
-    node: (
-      <span className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]/75 select-none">
-        1
-      </span>
-    ),
-    title: '1',
-  },
-  {
-    node: (
-      <span className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]/75 select-none">
-        2
-      </span>
-    ),
-    title: '2',
-  },
-  {
-    node: (
-      <span className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]/75 select-none">
-        3
-      </span>
-    ),
-    title: '3',
-  },
-  {
-    node: (
-      <span className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]/75 select-none">
-        4
-      </span>
-    ),
-    title: '4',
-  },
-  {
-    node: (
-      <span className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]/75 select-none">
-        5
-      </span>
-    ),
-    title: '5',
-  },
-];
+const PARTNER_ITEMS = ['1', '2', '3', '4', '5'] as const;
 
 export const Footer: React.FC = () => {
   const { navigate, route } = useAppState();
@@ -84,36 +42,35 @@ export const Footer: React.FC = () => {
             </div>
           </section>
 
-          {/* Partner LogoLoop (bare, no banner frame, unboxed 1 2 3 4 5) */}
+          {/* Partner logos (static centered row matching organizers) */}
           <section
             aria-label={FOOTER_CONTENT.partnersHeading}
             className="py-8 sm:py-12"
           >
-            <h2 className="mb-7 text-center font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-tight text-[var(--text-primary)]">
-              {FOOTER_CONTENT.partnersHeading}
-            </h2>
-            <LogoLoop
-              logos={PARTNER_LOGOS}
-              speed={64}
-              direction="left"
-              logoHeight={36}
-              gap={64}
-              pauseOnHover={false}
-              scaleOnHover
-              fadeOut
-              fadeOutWidth={0.12}
-              intro={false}
-              ariaLabel={FOOTER_CONTENT.partnersHeading}
-            />
+            <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-10">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-tight text-[var(--text-primary)]">
+                {FOOTER_CONTENT.partnersHeading}
+              </h2>
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-10 sm:gap-16">
+                {PARTNER_ITEMS.map((item) => (
+                  <span
+                    key={item}
+                    className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]/75 select-none"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
           </section>
         </>
       )}
 
-      {/* Simplified Footer: Program logo + Contact links only */}
+      {/* Simplified Footer: Program logo + Contact links only (no internal separator line) */}
       <footer className="border-t border-[var(--border-hairline)] bg-[#041026]/78 backdrop-blur-md">
         {/* Compact Mobile Footer (< md) */}
         <div className="flex flex-col gap-4 px-4 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:hidden">
-          <div className="border-b border-[var(--border-hairline)] pb-3.5">
+          <div className="pb-1">
             <button
               type="button"
               onClick={() => navigate('/')}
@@ -155,7 +112,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Desktop 2-column Footer (md+): Program Logo + Contact Channels */}
-        <div className="mx-auto hidden max-w-7xl grid-cols-2 divide-x divide-[var(--border-hairline)] md:grid">
+        <div className="mx-auto hidden max-w-7xl grid-cols-2 md:grid">
           <div className="flex flex-col items-start justify-center px-6 py-9 lg:px-10">
             <button
               type="button"

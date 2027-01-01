@@ -1,5 +1,4 @@
 import React from 'react';
-import { ExternalLink } from 'lucide-react';
 import { FINAL_NIGHT_CONTENT } from '../content/siteContent';
 
 export const FinalPage: React.FC = () => {
@@ -18,26 +17,26 @@ export const FinalPage: React.FC = () => {
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
-        <section className="glass-plane flex h-full flex-col justify-between rounded-[var(--radius-panel)] border border-[var(--border-hairline)] p-6 sm:p-8 lg:col-span-5">
+        <section className="glass-plane flex h-full flex-col rounded-[var(--radius-panel)] border border-[var(--border-hairline)] p-6 sm:p-8 lg:col-span-5">
           <div>
             <h2 className="font-display text-xs font-bold tracking-[0.18em] text-[var(--text-muted)]">
               THÔNG TIN SỰ KIỆN
             </h2>
 
             <dl className="mt-5 divide-y divide-[var(--border-hairline)] text-sm">
-              <div className="py-5 first:pt-1">
+              <div className="py-4 first:pt-1">
                 <dt className="text-xs text-[var(--text-muted)]">Thời gian</dt>
                 <dd className="mt-1.5 tabular-nums text-base sm:text-lg font-semibold text-[var(--text-primary)]">
                   {FINAL_NIGHT_CONTENT.dateTime}
                 </dd>
               </div>
-              <div className="py-5">
+              <div className="py-4">
                 <dt className="text-xs text-[var(--text-muted)]">Địa điểm</dt>
                 <dd className="mt-1.5 leading-relaxed text-[var(--text-primary)]">
                   {FINAL_NIGHT_CONTENT.venue}
                 </dd>
               </div>
-              <div className="py-5 last:pb-1">
+              <div className="py-4 last:pb-1">
                 <dt className="text-xs text-[var(--text-muted)]">Dress code</dt>
                 <dd className="mt-1.5 text-[var(--text-primary)]">
                   {FINAL_NIGHT_CONTENT.dressCode}
@@ -46,31 +45,29 @@ export const FinalPage: React.FC = () => {
             </dl>
           </div>
 
-          <div className="mt-8 border-t border-[var(--border-hairline)] pt-6">
-            <a
-              href={FINAL_NIGHT_CONTENT.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="tys2-shine inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[var(--radius-button)] border border-[#0b7a68] bg-[#0b7a68] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#096456]"
-            >
-              <span>Mở Google Maps</span>
-              <ExternalLink size={15} strokeWidth={1.75} aria-hidden="true" />
-            </a>
+          <div className="mt-5 min-h-[220px] flex-1 overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[#e9f0f5]">
+            <iframe
+              src={FINAL_NIGHT_CONTENT.mapsEmbedUrl}
+              title="Bản đồ Toà B5 (A1 cũ) Nhân Văn — USSH Student Hub"
+              className="block h-full min-h-[220px] w-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
           </div>
         </section>
 
-        <section className="flex flex-col lg:col-span-7 lg:pt-8">
-          <h2 className="pl-[40px] sm:pl-[48px] font-display text-xs font-bold tracking-[0.22em] text-[var(--accent-mint)]">
-            TIMELINE
-          </h2>
-
-          <ol className="relative mt-5 flex flex-1 flex-col justify-between gap-3.5 sm:gap-4">
+        <section
+          aria-label="Lịch trình Final Night"
+          className="flex h-full flex-col lg:col-span-7"
+        >
+          <ol className="relative flex flex-1 flex-col gap-3.5 sm:gap-4">
             {FINAL_NIGHT_CONTENT.timeline.map((item, idx) => {
               const isLast = idx === FINAL_NIGHT_CONTENT.timeline.length - 1;
               return (
                 <li
                   key={item.time}
-                  className="relative grid grid-cols-[28px_1fr] gap-3 sm:grid-cols-[32px_1fr] sm:gap-4"
+                  className="relative grid flex-1 grid-cols-[28px_1fr] gap-3 sm:grid-cols-[32px_1fr] sm:gap-4"
                 >
                   <div className="relative flex justify-center">
                     {!isLast && (
@@ -81,16 +78,17 @@ export const FinalPage: React.FC = () => {
                     )}
                     <span
                       aria-hidden="true"
+                      style={{ animationDelay: `${idx * 0.55}s` }}
                       className="tys2-timeline-node relative z-10 h-7 w-7 sm:h-8 sm:w-8 shrink-0"
                     />
                   </div>
 
-                  <div className="min-w-0">
+                  <div className="flex min-w-0 flex-col">
                     <p className="flex min-h-[28px] sm:min-h-[32px] items-center font-display tabular-nums text-sm sm:text-base font-bold tracking-[-0.01em] text-[#f0faf8]">
                       {item.time}
                     </p>
 
-                    <div className="tys2-timeline-card mt-1.5 flex min-h-[58px] sm:min-h-[62px] flex-col items-center justify-center px-4 py-2.5 sm:px-6 sm:py-3 text-center">
+                    <div className="tys2-timeline-card mt-1.5 flex flex-1 min-h-[58px] sm:min-h-[64px] flex-col items-center justify-center px-4 py-2.5 sm:px-6 sm:py-3 text-center">
                       <h3 className="font-display text-sm sm:text-base font-extrabold uppercase tracking-[0.02em] text-[#071936] leading-snug">
                         {item.title}
                       </h3>
