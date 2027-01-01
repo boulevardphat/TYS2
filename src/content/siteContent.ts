@@ -54,35 +54,35 @@ export const ROUNDS_META: RoundMeta[] = [
   {
     id: 'r1',
     index: '01',
-    navLabel: 'CV Application & Aptitude Test',
+    navLabel: 'Vòng 1',
     title: 'CV Application & Aptitude Test',
     route: '/cv-apt',
     quotaLabel: 'Top 50',
     formatLabel: 'Cá nhân',
     summary:
-      '26/02 – 26/03/2027 · Xét duyệt hồ sơ học tập, kinh nghiệm, hoạt động cá nhân cùng bài kiểm tra năng lực tư duy logic và xử lý thông tin.',
+      '26/02 – 26/3/2027 · Xét duyệt hồ sơ học tập, kinh nghiệm, hoạt động cá nhân cùng bài kiểm tra năng lực tư duy logic và xử lý thông tin.',
   },
   {
     id: 'r2',
     index: '02',
-    navLabel: 'Individual Interview',
+    navLabel: 'Vòng 2',
     title: 'Individual Interview',
     route: '/interview',
     quotaLabel: 'Top 30',
     formatLabel: 'Cá nhân',
     summary:
-      '05/04 – 08/04/2027 (dự kiến) · Phỏng vấn cá nhân bằng tiếng Việt cùng Ban Giám khảo về giao tiếp, tư duy và định hướng nghề Nhân sự.',
+      '05/4 – 08/4/2027 (dự kiến) · Phỏng vấn cá nhân bằng tiếng Việt cùng Ban Giám khảo về giao tiếp, tư duy và định hướng nghề Nhân sự.',
   },
   {
     id: 'r3',
     index: '03',
-    navLabel: 'Assessment Center',
+    navLabel: 'Vòng 3',
     title: 'Assessment Center',
     route: '/assessment',
     quotaLabel: 'Top 10 · 6 đội × 5',
     formatLabel: 'Nhóm & Cá nhân',
     summary:
-      '18/04/2027 (dự kiến) · Gồm Group Discussion Case (07 ngày chuẩn bị, 40 phút trình bày & phản biện) và Individual Case (bốc thăm đề).',
+      '18/4/2027 (dự kiến) · Gồm Group Discussion Case (07 ngày chuẩn bị, 40 phút trình bày & phản biện) và Individual Case (bốc thăm đề).',
   },
   {
     id: 'r4',
@@ -93,34 +93,60 @@ export const ROUNDS_META: RoundMeta[] = [
     quotaLabel: 'Top 3',
     formatLabel: 'Chung kết trực tiếp',
     summary:
-      '24/04/2027 (dự kiến) · Present Big Case, Functional Case và Motivation Speech để tìm ra Quán quân, Á quân và Quý quân.',
+      '24/4/2027 (dự kiến) · Present Big Case, Functional Case và Motivation Speech để tìm ra Quán quân, Á quân và Quý quân.',
   },
 ];
 
 export const ABOUT_CONTENT = {
   heroSubtitle:
-    'Cuộc thi mô phỏng quy trình tuyển dụng thực tế ngành Nhân sự (HR) theo định hướng Management Trainee, do CLB Nguồn Nhân Lực Trẻ (YHR) trực thuộc CSSE tổ chức.',
-  sectionSubtitle: 'Start to Explore - Shine Evermore',
+    'Cuộc thi mô phỏng quy trình tuyển dụng thực tế ngành Nhân sự (HR) theo định hướng Management Trainee, do CLB Nguồn Nhân Lực Trẻ (YHR) trực thuộc Trung tâm Hỗ trợ Người học và Khởi nghiệp (CSSE) tổ chức.',
   yhr: {
-    title: 'YHR',
-    paragraphs: [
-      'CLB Nguồn Nhân Lực Trẻ (YHR) trực thuộc Trung tâm Hỗ trợ Người học và Khởi nghiệp, đồng hành kết nối sinh viên với doanh nghiệp qua các chương trình chuyên môn, tọa đàm và hội thảo thực tiễn.',
-      'Với hơn 16 năm phát triển, 200+ đối tác doanh nghiệp và 5.000+ người tham gia mỗi năm, YHR kiến tạo sân chơi giúp sinh viên nâng cao năng lực đáp ứng yêu cầu nhà tuyển dụng.',
+    title: 'CLB Nguồn Nhân Lực Trẻ',
+    subtitle: 'Trực thuộc Trung tâm Hỗ trợ Người học và Khởi nghiệp',
+    stats: [
+      {
+        value: '16+',
+        label: 'NĂM PHÁT TRIỂN',
+        caption: 'Kết nối sinh viên với doanh nghiệp qua các chương trình chuyên môn',
+      },
+      {
+        value: '200+',
+        label: 'ĐỐI TÁC DOANH NGHIỆP',
+        caption: 'Đồng hành qua các tọa đàm và hội thảo thực tiễn',
+      },
+      {
+        value: '5.000+',
+        label: 'NGƯỜI THAM GIA MỖI NĂM',
+        caption: 'Sân chơi giúp sinh viên nâng cao năng lực đáp ứng nhà tuyển dụng',
+      },
     ],
   },
   csse: {
-    title: 'CSSE',
-    paragraphs: [
-      'Trung tâm Hỗ trợ Người học và Khởi nghiệp (CSSE) trực thuộc Phòng Công tác sinh viên, Trường ĐH Khoa học Xã hội và Nhân văn, ĐHQG-HCM.',
-      'Trong nhiều năm, Trung tâm giữ vai trò cầu nối chiến lược giữa Nhà trường, sinh viên và doanh nghiệp thông qua định hướng nghề nghiệp, hỗ trợ khởi nghiệp và phát triển kỹ năng.',
+    title: 'Trung tâm Hỗ trợ Người học & Khởi nghiệp',
+    subtitle: 'Trực thuộc Phòng Công tác sinh viên · ĐH KHXH&NV, ĐHQG-HCM',
+    pillars: [
+      {
+        value: 'CẦU NỐI',
+        label: 'CHIẾN LƯỢC',
+        caption: 'Gắn kết bền chặt giữa Nhà trường, sinh viên và doanh nghiệp',
+      },
+      {
+        value: 'ĐỊNH HƯỚNG',
+        label: 'NGHỀ NGHIỆP',
+        caption: 'Hỗ trợ sinh viên khám phá và phát triển lộ trình sự nghiệp',
+      },
+      {
+        value: 'KHỞI NGHIỆP',
+        label: '& PHÁT TRIỂN KỸ NĂNG',
+        caption: 'Đồng hành trang bị năng lực thực tiễn trong nhiều năm',
+      },
     ],
   },
 };
 
 export const FOOTER_CONTENT = {
-  organizerHeading: 'Đơn vị thực hiện',
-  organizerCaption:
-    'CLB Nguồn Nhân Lực Trẻ (YHR) · Trung tâm Hỗ trợ Người học và Khởi nghiệp (CSSE), ĐH KHXH&NV, ĐHQG-HCM.',
+  organizerHeading: 'Đơn vị tổ chức và thực hiện',
+  partnersHeading: 'Đơn vị đồng hành',
   contactHeading: 'Kênh liên hệ',
   contacts: [
     {
@@ -136,19 +162,31 @@ export const FOOTER_CONTENT = {
       href: 'mailto:nguonnhanluctre@hcmussh.edu.vn',
     },
     {
-      id: 'phone' as const,
-      label: 'Hotline BTC',
-      value: '0915 469 692 (Mai Phương)',
-      href: 'tel:+84915469692',
+      id: 'tiktok' as const,
+      label: 'TikTok',
+      value: 'TikTok',
+      href: 'https://www.tiktok.com/',
+    },
+    {
+      id: 'instagram' as const,
+      label: 'Instagram',
+      value: 'Instagram',
+      href: 'https://www.instagram.com/',
+    },
+    {
+      id: 'linkedin' as const,
+      label: 'LinkedIn',
+      value: 'LinkedIn',
+      href: 'https://www.linkedin.com/',
     },
   ],
 };
 
 export const INTERVIEW_DAYS = [
-  { date: '2027-04-05', dayLabel: 'T2', display: '05/04' },
-  { date: '2027-04-06', dayLabel: 'T3', display: '06/04' },
-  { date: '2027-04-07', dayLabel: 'T4', display: '07/04' },
-  { date: '2027-04-08', dayLabel: 'T5', display: '08/04' },
+  { date: '2027-04-05', dayLabel: 'T2', display: '05/4' },
+  { date: '2027-04-06', dayLabel: 'T3', display: '06/4' },
+  { date: '2027-04-07', dayLabel: 'T4', display: '07/4' },
+  { date: '2027-04-08', dayLabel: 'T5', display: '08/4' },
 ];
 
 export const INITIAL_INTERVIEW_SLOTS: InterviewSlot[] = [
@@ -380,15 +418,35 @@ export const DEMO_CASE: CaseStudy = {
 };
 
 export const FINAL_NIGHT_CONTENT = {
-  dateTime: '18:00 — 24/04/2027 (Dự kiến)',
+  dateTime: '18:00 — 24/4/2027 (Dự kiến)',
   venue: 'USSH Student Hub, Trường ĐH KHXH&NV, ĐHQG-HCM, Khu phố 33, Phường Linh Xuân, TP.HCM',
   dressCode: 'Smart Formal / Business Attire',
   mapsUrl: 'https://maps.google.com/?q=USSH+Student+Hub+Linh+Xuan+Thu+Duc+HCMC',
   timeline: [
-    { time: '18:00', event: 'Đón khách & Khai mạc Đêm chung kết Final Night' },
-    { time: '18:30', event: 'Present Big Case (Top 10 chia thành 02 nhóm)' },
-    { time: '19:30', event: 'Functional Case & Phản biện cùng Ban Giám khảo' },
-    { time: '20:30', event: 'Motivation Speech (Top 03 thí sinh xuất sắc nhất)' },
-    { time: '21:15', event: 'Công bố & Trao giải Quán quân, Á quân, Quý quân, Thí sinh được yêu thích nhất' },
+    {
+      time: '18:00 - 18:30',
+      title: 'ĐÓN KHÁCH & KHAI MẠC',
+      subtitle: 'Đêm chung kết Final Night',
+    },
+    {
+      time: '18:30 - 19:30',
+      title: 'PRESENT BIG CASE',
+      subtitle: 'Top 10 chia thành 02 nhóm',
+    },
+    {
+      time: '19:30 - 20:30',
+      title: 'FUNCTIONAL CASE',
+      subtitle: 'Phản biện cùng Ban Giám khảo',
+    },
+    {
+      time: '20:30 - 21:15',
+      title: 'MOTIVATION SPEECH',
+      subtitle: 'Top 03 thí sinh xuất sắc nhất',
+    },
+    {
+      time: '21:15',
+      title: 'CÔNG BỐ & TRAO GIẢI',
+      subtitle: 'Quán quân, Á quân, Quý quân & Thí sinh được yêu thích nhất',
+    },
   ],
 };

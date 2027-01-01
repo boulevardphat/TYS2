@@ -91,7 +91,7 @@ export const Header: React.FC = () => {
                     {isLocked && (
                       <div
                         role="tooltip"
-                        className="pointer-events-none invisible absolute left-1/2 top-full z-50 mt-2 -translate-x-1/2 border border-[var(--border-strong)] bg-[#041026]/95 px-3 py-1.5 text-xs font-mono-tabular text-[var(--text-primary)] opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 whitespace-nowrap"
+                        className="pointer-events-none invisible absolute left-1/2 top-full z-50 mt-2 -translate-x-1/2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[#041026]/95 px-3 py-1.5 text-xs font-mono-tabular text-[var(--text-primary)] opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 whitespace-nowrap"
                       >
                         Mở ngày {openDateLabel}
                       </div>
@@ -107,7 +107,7 @@ export const Header: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setAccountMenuOpen((v) => !v)}
-                  className="flex h-10 w-10 items-center justify-center border border-[var(--border-strong)] bg-[#1a66a4]/35 font-display text-xs font-bold text-[var(--accent-ice)] transition-colors hover:border-[var(--accent-mint)] cursor-pointer"
+                  className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[#1a66a4]/35 font-display text-xs font-bold text-[var(--accent-ice)] transition-colors hover:border-[var(--accent-mint)] cursor-pointer"
                   aria-expanded={accountMenuOpen}
                   aria-haspopup="menu"
                   aria-label="Mở menu tài khoản"
@@ -119,7 +119,7 @@ export const Header: React.FC = () => {
                 {accountMenuOpen && (
                   <div
                     role="menu"
-                    className="absolute right-0 mt-1.5 w-60 border border-[var(--border-strong)] bg-[#041026]/95 p-1.5 backdrop-blur-md"
+                    className="absolute right-0 mt-1.5 w-60 rounded-[var(--radius-card)] border border-[var(--border-strong)] bg-[#041026]/95 p-1.5 backdrop-blur-md"
                   >
                     <div className="border-b border-[var(--border-hairline)] px-3 py-2.5">
                       <p className="truncate text-sm font-semibold text-[var(--text-primary)]">
@@ -163,7 +163,7 @@ export const Header: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setAuthModalOpen(true)}
-                className="h-10 border border-[var(--accent-mint)] bg-[var(--accent-mint)]/12 px-3.5 text-xs font-semibold text-[var(--accent-ice)] transition-colors hover:bg-[var(--accent-mint)] hover:text-[#041026] whitespace-nowrap shrink-0 cursor-pointer"
+                className="h-10 rounded-[var(--radius-button)] border border-[var(--accent-mint)] bg-[var(--accent-mint)]/12 px-3.5 text-xs font-semibold text-[var(--accent-ice)] transition-colors hover:bg-[var(--accent-mint)] hover:text-[#041026] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Đăng nhập
               </button>
@@ -268,7 +268,7 @@ export const Header: React.FC = () => {
               {isAuthenticated ? (
                 <div className="flex items-center justify-between gap-2.5">
                   <div className="flex min-w-0 flex-1 items-center gap-2.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--border-strong)] bg-[#1a66a4]/35 font-display text-xs font-bold text-[var(--accent-ice)]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[#1a66a4]/35 font-display text-xs font-bold text-[var(--accent-ice)]">
                       {user.avatar_initials}
                     </span>
                     <div className="min-w-0">
@@ -311,7 +311,7 @@ export const Header: React.FC = () => {
                     setMobileMenuOpen(false);
                     setAuthModalOpen(true);
                   }}
-                  className="min-h-[48px] w-full border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-4 text-sm font-semibold text-[#041026] cursor-pointer"
+                  className="min-h-[48px] w-full rounded-[var(--radius-button)] border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-4 text-sm font-semibold text-[#041026] cursor-pointer"
                 >
                   Đăng nhập bằng Google
                 </button>

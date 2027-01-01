@@ -46,7 +46,7 @@ export const StartingZone: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/main')}
-            className="tys2-shine tys2-shine-idle inline-flex items-center justify-center border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-6 py-2.5 text-sm sm:text-base font-semibold leading-none text-[#041026] transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer"
+            className="tys2-shine tys2-shine-idle inline-flex items-center justify-center rounded-[var(--radius-button)] border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-6 py-2.5 text-sm sm:text-base font-semibold leading-none text-[#041026] transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer"
           >
             Bắt đầu
           </button>

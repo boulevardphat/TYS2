@@ -133,7 +133,7 @@ export const CvAptPage: React.FC = () => {
           CV Application &amp; Aptitude Test
         </h1>
         <p className="mt-1.5 sm:mt-2.5 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
-          26/02 – 26/03/2027 · Xem xét quá trình học tập, kinh nghiệm, hoạt động cá nhân qua CV cùng bài kiểm tra năng lực tư duy logic và xử lý thông tin. Chọn Top 50 thí sinh vào Vòng 2.
+          26/02 – 26/3/2027 · Xem xét quá trình học tập, kinh nghiệm, hoạt động cá nhân qua CV cùng bài kiểm tra năng lực tư duy logic và xử lý thông tin. Chọn Top 50 thí sinh vào Vòng 2.
         </p>
       </div>
 
@@ -146,7 +146,7 @@ export const CvAptPage: React.FC = () => {
           <div className="mt-2.5 flex flex-col gap-2.5 sm:mt-3 sm:gap-3">
             <div className="flex items-center justify-between gap-2.5">
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center border border-[var(--border-strong)] bg-[#1a66a4]/30 font-display text-xs sm:text-sm font-bold text-[var(--accent-ice)]">
+                <span className="flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[#0b7a68]/25 bg-[#0b7a68]/10 font-display text-xs sm:text-sm font-bold text-[#0b7a68]">
                   {user.avatar_initials}
                 </span>
                 <div className="min-w-0">
@@ -174,7 +174,7 @@ export const CvAptPage: React.FC = () => {
               </button>
             </div>
 
-            <div className="hidden items-center justify-between gap-2 border border-[var(--border-hairline)] bg-[#041026]/55 px-3 py-2 sm:flex">
+            <div className="hidden items-center justify-between gap-2 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-white/85 px-3 py-2 sm:flex">
               <div className="min-w-0">
                 <p className="text-[11px] text-[var(--text-muted)]">Mã thí sinh</p>
                 <p className="font-mono-tabular text-sm font-semibold text-[var(--accent-mint)] truncate">
@@ -222,7 +222,7 @@ export const CvAptPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setAuthModalOpen(true)}
-              className="tys2-shine mt-6 border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-5 py-2.5 text-sm font-semibold text-[#041026] cursor-pointer"
+              className="tys2-shine mt-6 rounded-[var(--radius-button)] bg-[#0b7a68] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#096456] cursor-pointer"
             >
               Đăng nhập bằng Google
             </button>
@@ -239,7 +239,7 @@ export const CvAptPage: React.FC = () => {
             </div>
 
             {isClosed && (
-              <div className="border border-[#f27474]/40 bg-[#f27474]/10 p-3 text-xs text-[#ffd2d2]">
+              <div className="rounded-[var(--radius-control)] border border-[#b91c1c]/30 bg-[#fef2f2] p-3 text-xs text-[#991b1b]">
                 Cổng nộp Vòng 1 đã đóng. Bạn chỉ có thể xem lại hồ sơ đã nộp.
               </div>
             )}
@@ -259,7 +259,7 @@ export const CvAptPage: React.FC = () => {
                   value={user.email}
                   readOnly
                   disabled
-                  className="mt-1 sm:mt-1.5 w-full truncate border border-[var(--border-hairline)] bg-[#041026]/45 px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-[var(--text-muted)] cursor-not-allowed"
+                  className="mt-1 sm:mt-1.5 w-full truncate rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[#e9f0f5] px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-[var(--text-muted)] cursor-not-allowed"
                 />
               </div>
 
@@ -276,7 +276,7 @@ export const CvAptPage: React.FC = () => {
                   value={studentId}
                   onChange={(e) => setStudentId(e.target.value)}
                   disabled={isClosed}
-                  className="mt-1 sm:mt-1.5 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-2.5 py-2 sm:px-3.5 sm:py-2.5 font-mono-tabular text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
+                  className="mt-1 sm:mt-1.5 w-full rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-white px-2.5 py-2 sm:px-3.5 sm:py-2.5 font-mono-tabular text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
                 />
               </div>
             </div>
@@ -296,7 +296,7 @@ export const CvAptPage: React.FC = () => {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   disabled={isClosed}
-                  className="mt-1 sm:mt-1.5 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
+                  className="mt-1 sm:mt-1.5 w-full rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-white px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
                 />
                 {errors.fullName && (
                   <p className="mt-1 text-[11px] text-[var(--status-danger)]">{errors.fullName}</p>
@@ -316,7 +316,7 @@ export const CvAptPage: React.FC = () => {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   disabled={isClosed}
-                  className="mt-1 sm:mt-1.5 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-2.5 py-2 sm:px-3.5 sm:py-2.5 font-mono-tabular text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
+                  className="mt-1 sm:mt-1.5 w-full rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-white px-2.5 py-2 sm:px-3.5 sm:py-2.5 font-mono-tabular text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
                 />
                 {errors.phone && (
                   <p className="mt-1 text-[11px] text-[var(--status-danger)]">{errors.phone}</p>
@@ -339,7 +339,7 @@ export const CvAptPage: React.FC = () => {
                   value={university}
                   onChange={(e) => setUniversity(e.target.value)}
                   disabled={isClosed}
-                  className="mt-1 sm:mt-1.5 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
+                  className="mt-1 sm:mt-1.5 w-full rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-white px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
                 />
                 {errors.university && (
                   <p className="mt-1 text-[11px] text-[var(--status-danger)]">{errors.university}</p>
@@ -359,7 +359,7 @@ export const CvAptPage: React.FC = () => {
                   value={majorYear}
                   onChange={(e) => setMajorYear(e.target.value)}
                   disabled={isClosed}
-                  className="mt-1 sm:mt-1.5 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
+                  className="mt-1 sm:mt-1.5 w-full rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-white px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
                 />
                 {errors.majorYear && (
                   <p className="mt-1 text-[11px] text-[var(--status-danger)]">{errors.majorYear}</p>
@@ -380,16 +380,16 @@ export const CvAptPage: React.FC = () => {
               <div
                 role="tablist"
                 aria-label="Chọn cách nộp CV"
-                className="mt-2 grid w-full grid-cols-2 border border-[var(--border-hairline)] bg-[#041026]/70 sm:inline-grid sm:w-auto"
+                className="mt-2 grid w-full grid-cols-2 overflow-hidden rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-[#e9f0f5] p-0.5 sm:inline-grid sm:w-auto"
               >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={cvMode === 'upload'}
                   onClick={() => setCvMode('upload')}
-                  className={`min-h-[40px] sm:min-h-[44px] px-2.5 sm:px-5 py-2 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`min-h-[38px] sm:min-h-[42px] rounded-[calc(var(--radius-control)-2px)] px-2.5 sm:px-5 py-2 text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                     cvMode === 'upload'
-                      ? 'bg-[#1a66a4]/50 text-[var(--accent-ice)]'
+                      ? 'bg-white text-[#071936] shadow-sm'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -401,9 +401,9 @@ export const CvAptPage: React.FC = () => {
                   role="tab"
                   aria-selected={cvMode === 'drive_link'}
                   onClick={() => setCvMode('drive_link')}
-                  className={`min-h-[40px] sm:min-h-[44px] border-l border-[var(--border-hairline)] px-2.5 sm:px-5 py-2 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`min-h-[38px] sm:min-h-[42px] rounded-[calc(var(--radius-control)-2px)] px-2.5 sm:px-5 py-2 text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                     cvMode === 'drive_link'
-                      ? 'bg-[#1a66a4]/50 text-[var(--accent-ice)]'
+                      ? 'bg-white text-[#071936] shadow-sm'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -416,10 +416,10 @@ export const CvAptPage: React.FC = () => {
                 <div className="mt-2.5 sm:mt-4">
                   <label
                     htmlFor="cv-file-input"
-                    className={`flex flex-col items-center justify-center border border-dashed px-3 py-4 sm:px-5 sm:py-7 text-center transition-colors ${
+                    className={`flex flex-col items-center justify-center rounded-[var(--radius-card)] border border-dashed px-3 py-4 sm:px-5 sm:py-7 text-center transition-colors ${
                       isClosed
-                        ? 'border-[var(--border-hairline)] opacity-60 cursor-not-allowed'
-                        : 'border-[var(--border-strong)] bg-[#041026]/45 hover:border-[var(--accent-mint)] cursor-pointer'
+                        ? 'border-[var(--border-hairline)] bg-[#e9f0f5]/60 opacity-60 cursor-not-allowed'
+                        : 'border-[var(--border-strong)] bg-white/80 hover:border-[var(--accent-mint)] hover:bg-[#edf8f5] cursor-pointer'
                     }`}
                   >
                     <span className="font-mono-tabular text-[11px] sm:text-xs font-semibold tracking-[0.14em] text-[var(--accent-mint)]">
@@ -458,7 +458,7 @@ export const CvAptPage: React.FC = () => {
                     onChange={(e) => setDriveUrl(e.target.value)}
                     disabled={isClosed}
                     placeholder="https://drive.google.com/file/d/..."
-                    className="mt-1.5 sm:mt-2 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
+                    className="mt-1.5 sm:mt-2 w-full rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-white px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
                   />
                 </div>
               )}
@@ -486,7 +486,7 @@ export const CvAptPage: React.FC = () => {
                 onChange={(e) => setMotivationNote(e.target.value)}
                 disabled={isClosed}
                 placeholder="Chia sẻ động lực tham gia THE YNSIGHT #2: Be the starter..."
-                className="mt-1.5 sm:mt-2 w-full border border-[var(--border-hairline)] bg-[#041026]/70 px-2.5 py-2 sm:px-3.5 sm:py-2.5 sm:min-h-[84px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
+                className="mt-1.5 sm:mt-2 w-full rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-white px-2.5 py-2 sm:px-3.5 sm:py-2.5 sm:min-h-[84px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-mint)] focus:outline-none disabled:opacity-60"
               />
             </div>
 
@@ -494,7 +494,7 @@ export const CvAptPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={isClosed}
-                className="tys2-shine min-h-[46px] sm:min-h-[50px] w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-6 py-3 sm:py-3.5 text-sm font-semibold text-[#041026] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                className="tys2-shine min-h-[46px] sm:min-h-[50px] w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-[var(--radius-button)] bg-[#0b7a68] px-6 py-3 sm:py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#096456] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
               >
                 <span>{application ? 'Cập nhật CV & Tiếp tục' : 'Lưu CV & Tiếp tục'}</span>
                 <span aria-hidden="true">→</span>
@@ -512,23 +512,23 @@ export const CvAptPage: React.FC = () => {
               </h2>
             </div>
 
-            <div className="border border-[#f4b860]/35 bg-[#f4b860]/10 p-5">
-              <p className="text-sm font-semibold text-[var(--status-warning)]">
+            <div className="rounded-[var(--radius-card)] border border-[#d99b26]/35 bg-[#fef7e6] p-5">
+              <p className="text-sm font-semibold text-[#8c5004]">
                 Lưu ý bắt buộc để đối chiếu kết quả
               </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-primary)]">
+              <p className="mt-1.5 text-sm leading-relaxed text-[#3b2e13]">
                 Sử dụng đúng email{' '}
-                <span className="font-mono-tabular text-[var(--accent-ice)]">{user.email}</span> và
+                <span className="font-mono-tabular font-semibold text-[#071936]">{user.email}</span> và
                 Mã thí sinh bên dưới.
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-3">
-                <span className="border border-[var(--border-strong)] bg-[#041026]/80 px-3.5 py-2 font-mono-tabular text-sm font-semibold text-[var(--accent-mint)]">
+                <span className="rounded-[var(--radius-control)] border border-[#d99b26]/35 bg-white px-3.5 py-2 font-mono-tabular text-sm font-semibold text-[#0b7a68]">
                   {user.candidate_code}
                 </span>
                 <button
                   type="button"
                   onClick={handleCopyCode}
-                  className="border border-[var(--border-hairline)] px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-mint)] cursor-pointer"
+                  className="rounded-[var(--radius-button)] border border-[#0f2a4a]/18 bg-white px-3.5 py-2 text-xs font-medium text-[#071936] hover:border-[#0b7a68] hover:text-[#0b7a68] cursor-pointer"
                 >
                   {copiedCode ? 'Đã sao chép' : 'Copy mã'}
                 </button>
@@ -549,14 +549,14 @@ export const CvAptPage: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setStep('done')}
-                  className="tys2-shine inline-flex items-center gap-2 border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-6 py-3 text-sm font-semibold text-[#041026]"
+                  className="tys2-shine inline-flex items-center gap-2 rounded-[var(--radius-button)] bg-[#0b7a68] px-6 py-3 text-sm font-semibold text-white hover:bg-[#096456]"
                 >
                   <span>Mở bài thi Aptitude Test</span>
                   <span aria-hidden="true">↗</span>
                 </a>
               </div>
             ) : (
-              <div className="border border-[var(--border-hairline)] bg-[#041026]/55 p-6">
+              <div className="rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-white/85 p-6">
                 <h3 className="font-display text-base font-bold text-[var(--text-primary)]">
                   CV của bạn đã được lưu!
                 </h3>
@@ -604,7 +604,7 @@ export const CvAptPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="border border-[var(--border-hairline)] bg-[#041026]/55 p-5">
+            <div className="rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-white/85 p-5">
               <label className="flex cursor-pointer items-start gap-3">
                 <input
                   type="checkbox"
@@ -618,12 +618,12 @@ export const CvAptPage: React.FC = () => {
                       e.target.checked ? 'success' : 'info'
                     );
                   }}
-                  className="mt-1 h-4 w-4 shrink-0 accent-[#6fe7c9]"
+                  className="mt-1 h-4 w-4 shrink-0 accent-[#0b7a68]"
                 />
                 <span className="text-sm leading-relaxed text-[var(--text-primary)]">
                   Tôi đã hoàn thành Aptitude Test trên nền tảng đối tác.
                   <span className="mt-1 block text-xs text-[var(--text-muted)]">
-                    Kết quả được BTC đối chiếu trực tiếp qua email đăng ký và hoàn tất trước 23:59 ngày 26/03/2027.
+                    Kết quả được BTC đối chiếu trực tiếp qua email đăng ký và hoàn tất trước 23:59 ngày 26/3/2027.
                   </span>
                 </span>
               </label>

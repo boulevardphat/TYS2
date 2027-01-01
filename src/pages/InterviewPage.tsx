@@ -100,7 +100,7 @@ export const InterviewPage: React.FC = () => {
           Individual Interview
         </h1>
         <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-          05/04 – 08/04/2027 (dự kiến) · Top 50 thí sinh phỏng vấn trực tiếp cùng Ban Giám khảo để đánh giá giao tiếp, tư duy và định hướng nghề Nhân sự. Chọn Top 30 vào Vòng 3.
+          05/4 – 08/4/2027 (dự kiến) · Top 50 thí sinh phỏng vấn trực tiếp cùng Ban Giám khảo để đánh giá giao tiếp, tư duy và định hướng nghề Nhân sự. Chọn Top 30 vào Vòng 3.
         </p>
       </div>
 
@@ -136,7 +136,7 @@ export const InterviewPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setAuthModalOpen(true)}
-            className="tys2-shine mt-6 border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-5 py-2.5 text-sm font-semibold text-[#041026] cursor-pointer"
+            className="tys2-shine mt-6 rounded-[var(--radius-button)] bg-[#0b7a68] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#096456] cursor-pointer"
           >
             Đăng nhập bằng Google
           </button>
@@ -165,7 +165,7 @@ export const InterviewPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="divide-y divide-[var(--border-hairline)] border border-[var(--border-hairline)] bg-[#041026]/55 px-5 text-sm">
+          <div className="divide-y divide-[var(--border-hairline)] rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-white/85 px-5 text-sm">
             <div className="flex flex-col sm:flex-row sm:justify-between gap-1 py-3.5">
               <span className="text-[var(--text-muted)]">Ngày giờ</span>
               <span className="font-mono-tabular font-semibold text-[var(--text-primary)]">
@@ -188,7 +188,7 @@ export const InterviewPage: React.FC = () => {
             <button
               type="button"
               onClick={handleDownloadCalendar}
-              className="tys2-shine inline-flex w-full sm:w-auto items-center justify-center gap-2 border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-5 py-3 text-sm font-semibold text-[#041026] cursor-pointer"
+              className="tys2-shine inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-[var(--radius-button)] bg-[#0b7a68] px-5 py-3 text-sm font-semibold text-white hover:bg-[#096456] cursor-pointer"
             >
               <CalendarPlus size={16} strokeWidth={1.75} aria-hidden="true" />
               <span>Thêm vào Google Calendar</span>
@@ -229,7 +229,7 @@ export const InterviewPage: React.FC = () => {
           <div
             role="tablist"
             aria-label="Chọn ngày phỏng vấn"
-            className="grid grid-cols-4 divide-x divide-[var(--border-hairline)] border border-[var(--border-hairline)]"
+            className="grid grid-cols-4 gap-1 rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-[#e9f0f5] p-1"
           >
             {INTERVIEW_DAYS.map((day) => {
               const active = selectedDate === day.date;
@@ -240,10 +240,10 @@ export const InterviewPage: React.FC = () => {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedDate(day.date)}
-                  className={`flex min-h-[56px] flex-col items-center justify-center px-2 py-2.5 transition-colors cursor-pointer ${
+                  className={`flex min-h-[54px] flex-col items-center justify-center rounded-[calc(var(--radius-control)-3px)] px-2 py-2 transition-all cursor-pointer ${
                     active
-                      ? 'bg-[var(--accent-mint)] text-[#041026]'
-                      : 'bg-[#041026]/50 text-[var(--text-secondary)] hover:bg-[#1a66a4]/25'
+                      ? 'bg-[#0b7a68] text-white shadow-sm'
+                      : 'bg-transparent text-[var(--text-secondary)] hover:bg-white/80 hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <span className="font-display text-sm font-bold">{day.dayLabel}</span>
@@ -264,7 +264,7 @@ export const InterviewPage: React.FC = () => {
               id="panel-filter"
               value={panelFilter}
               onChange={(e) => setPanelFilter(e.target.value)}
-              className="mt-1.5 min-h-[46px] w-full sm:max-w-xs border border-[var(--border-hairline)] bg-[#041026]/80 px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none"
+              className="mt-1.5 min-h-[46px] w-full sm:max-w-xs rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none"
             >
               {panelTags.map((tag) => (
                 <option key={tag} value={tag}>
@@ -286,12 +286,12 @@ export const InterviewPage: React.FC = () => {
                   type="button"
                   disabled={isFull}
                   onClick={() => setSelectedSlotId(slot.id)}
-                  className={`flex min-h-[84px] flex-col items-start justify-between border p-3.5 sm:p-4 text-left transition-colors ${
+                  className={`flex min-h-[84px] flex-col items-start justify-between rounded-[var(--radius-card)] border p-3.5 sm:p-4 text-left transition-all ${
                     isFull
-                      ? 'border-[var(--border-hairline)] bg-[#041026]/30 opacity-45 cursor-not-allowed'
+                      ? 'border-[var(--border-hairline)] bg-[#e9f0f5]/70 opacity-50 cursor-not-allowed'
                       : isSelected
-                      ? 'border-[var(--accent-mint)] bg-[#1a66a4]/35 cursor-pointer'
-                      : 'border-[var(--border-hairline)] bg-[#041026]/55 hover:border-[var(--border-strong)] cursor-pointer'
+                      ? 'border-[#0b7a68] bg-[#e6f7f3] shadow-sm cursor-pointer'
+                      : 'border-[var(--border-hairline)] bg-white/85 hover:border-[#0b7a68]/50 hover:bg-white cursor-pointer'
                   }`}
                 >
                   <div className="flex w-full items-baseline justify-between gap-2">
@@ -322,7 +322,7 @@ export const InterviewPage: React.FC = () => {
           </div>
 
           {selectedSlot && (
-            <div className="border border-[var(--border-hairline)] bg-[#041026]/50 px-4 py-3 text-xs text-[var(--text-secondary)]">
+            <div className="rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-white/85 px-4 py-3 text-xs text-[var(--text-secondary)]">
               Đã chọn:{' '}
               <strong className="font-mono-tabular text-[var(--text-primary)]">
                 {selectedSlot.start_time}–{selectedSlot.end_time} ({formatSlotDateDisplay(selectedSlot.slot_date)})
@@ -336,7 +336,7 @@ export const InterviewPage: React.FC = () => {
               type="button"
               onClick={handleConfirm}
               disabled={!selectedSlotId}
-              className="tys2-shine min-h-[50px] w-full sm:w-auto border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-6 py-3 text-sm font-semibold text-[#041026] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+              className="tys2-shine min-h-[50px] w-full sm:w-auto rounded-[var(--radius-button)] bg-[#0b7a68] px-6 py-3 text-sm font-semibold text-white hover:bg-[#096456] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
             >
               Xác nhận lịch phỏng vấn
             </button>

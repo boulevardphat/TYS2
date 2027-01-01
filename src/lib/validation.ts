@@ -1,12 +1,26 @@
+function formatMonthCustom(monthNum: number): string {
+  return monthNum <= 2 ? String(monthNum).padStart(2, '0') : String(monthNum);
+}
+
+function getVnDateParts(d: Date): { day: string; month: string; year: string } {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    day: '2-digit',
+    month: 'numeric',
+    year: 'numeric',
+    timeZone: 'Asia/Ho_Chi_Minh',
+  }).formatToParts(d);
+  const day = parts.find((p) => p.type === 'day')?.value ?? '';
+  const monthRaw = parseInt(parts.find((p) => p.type === 'month')?.value ?? '1', 10);
+  const year = parts.find((p) => p.type === 'year')?.value ?? '';
+  return { day, month: formatMonthCustom(monthRaw), year };
+}
+
 export function formatVnDateShort(isoDate: string): string {
   if (!isoDate) return 'Đang cập nhật';
   const d = new Date(isoDate);
   if (Number.isNaN(d.getTime())) return isoDate;
-  return new Intl.DateTimeFormat('vi-VN', {
-    day: '2-digit',
-    month: '2-digit',
-    timeZone: 'Asia/Ho_Chi_Minh',
-  }).format(d);
+  const { day, month } = getVnDateParts(d);
+  return `${day}/${month}`;
 }
 
 export function formatVnDateTime(isoDate: string): string {
@@ -19,19 +33,15 @@ export function formatVnDateTime(isoDate: string): string {
     hour12: false,
     timeZone: 'Asia/Ho_Chi_Minh',
   }).format(d);
-  const date = new Intl.DateTimeFormat('vi-VN', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    timeZone: 'Asia/Ho_Chi_Minh',
-  }).format(d);
-  return `${time} ${date}`;
+  const { day, month, year } = getVnDateParts(d);
+  return `${time} ${day}/${month}/${year}`;
 }
 
 export function formatSlotDateDisplay(dateStr: string): string {
   const parts = dateStr.split('-');
   if (parts.length !== 3) return dateStr;
-  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+  const monthNum = parseInt(parts[1], 10);
+  return `${parts[2]}/${Number.isNaN(monthNum) ? parts[1] : formatMonthCustom(monthNum)}/${parts[0]}`;
 }
 
 export function getCountdownInfo(deadlineIso: string): {

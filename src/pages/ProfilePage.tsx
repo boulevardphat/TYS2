@@ -36,8 +36,8 @@ export const ProfilePage: React.FC = () => {
   if (!isAuthenticated) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-20">
-        <div className="glass-plane border border-[var(--border-hairline)] p-6 text-center sm:p-10">
-          <p className="font-mono-tabular text-xs text-[var(--status-warning)]">
+        <div className="glass-plane rounded-[var(--radius-panel)] border border-[var(--border-hairline)] p-6 text-center sm:p-10">
+          <p className="font-mono-tabular text-xs font-semibold text-[var(--status-warning)]">
             YÊU CẦU ĐĂNG NHẬP
           </p>
           <h1 className="mt-3 font-display text-2xl font-bold text-[var(--text-primary)]">
@@ -49,7 +49,7 @@ export const ProfilePage: React.FC = () => {
           <button
             type="button"
             onClick={() => setAuthModalOpen(true)}
-            className="tys2-shine mt-6 min-h-[50px] w-full sm:w-auto border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-6 py-3 text-sm font-semibold text-[#041026] cursor-pointer"
+            className="tys2-shine mt-6 min-h-[48px] w-full sm:w-auto rounded-[var(--radius-button)] bg-[#0b7a68] px-6 py-3 text-sm font-semibold text-white hover:bg-[#096456] cursor-pointer"
           >
             Đăng nhập bằng Google
           </button>
@@ -69,10 +69,10 @@ export const ProfilePage: React.FC = () => {
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-16">
-      <section className="glass-plane border border-[var(--border-hairline)]">
+      <section className="glass-plane overflow-hidden rounded-[var(--radius-panel)] border border-[var(--border-hairline)]">
         <div className="flex flex-col gap-5 border-b border-[var(--border-hairline)] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-10">
           <div className="flex items-center gap-4 sm:gap-5 min-w-0">
-            <span className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center border border-[var(--border-strong)] bg-[#1a66a4]/30 font-display text-base sm:text-lg font-bold text-[var(--accent-ice)]">
+            <span className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[#0b7a68]/25 bg-[#0b7a68]/10 font-display text-base sm:text-lg font-bold text-[#0b7a68]">
               {user.avatar_initials}
             </span>
             <div className="min-w-0">
@@ -103,7 +103,7 @@ export const ProfilePage: React.FC = () => {
         </div>
 
         <div className="p-5 sm:p-10">
-          <h2 className="font-mono-tabular text-xs font-semibold tracking-[0.18em] text-[var(--text-muted)]">
+          <h2 className="font-display text-xs font-bold tracking-[0.18em] text-[var(--text-muted)]">
             TIẾN ĐỘ CUỘC THI
           </h2>
 
@@ -216,10 +216,10 @@ export const ProfilePage: React.FC = () => {
 
           {config.show_result_banner && (isPassed || isEliminated) && (
             <div
-              className={`mt-6 sm:mt-8 border p-5 sm:p-6 ${
+              className={`mt-6 sm:mt-8 rounded-[var(--radius-card)] border p-5 sm:p-6 ${
                 isPassed
-                  ? 'border-[var(--accent-mint)] bg-[var(--accent-mint)]/10'
-                  : 'border-[var(--border-strong)] bg-[#041026]/65'
+                  ? 'border-[#0b7a68]/30 bg-[#e6f7f3]'
+                  : 'border-[var(--border-hairline)] bg-white/85'
               }`}
             >
               <h3

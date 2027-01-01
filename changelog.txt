@@ -187,3 +187,75 @@
   - Gỡ bỏ toàn bộ ký tự/icon mũi tên (`→`, `←`) khỏi nút bắt đầu Vòng 1 và các thẻ lộ trình 4 vòng trên cả desktop lẫn mobile.
   - Thu gọn khung nút `Tham gia Vòng 1 ngay` ôm sát chữ (`px-6 py-2.5 leading-none`, bỏ `w-full`, `min-h-[50px]`/`[52px]` thừa).
 
+## Lần 22 — Turn 22 (2027-01-01)
+- `src/components/ui/TiltedCard.tsx`: chuyển đổi component `TiltedCard` và `TiltedCardLayer` (React Bits) sang TypeScript hoàn chỉnh với hiệu ứng nghiêng 3D spring physics, glare, parallax theo lớp, lật mặt sau khi bấm/chạm, hỗ trợ bàn phím và `prefers-reduced-motion`, mặc định góc vuông `radius={0}` đồng bộ hệ thống thiết kế TYS2.
+- `src/index.css`: tích hợp các class CSS `.tilted-card*` trực tiếp vào stylesheet chung (không tách file CSS rời), đồng bộ màu sắc viền/glare/caption với biến màu TYS2.
+- `src/components/ui/TeammateGrid.tsx`: thay toàn bộ các ô đồng đội cũ (dùng chung ở `AssessmentPage` và `FinalPage`) bằng lưới 5 thẻ `TiltedCard` 3D (mặt trước hiển thị thứ tự, tên, trường và chữ cái viết tắt nổi parallax; mặt sau lật ra hiển thị email và SĐT kèm nút sao chép dùng icon `lucide-react`).
+
+## Lần 23 — Turn 23 (2027-01-01)
+- `src/components/ui/TiltedCard.tsx` & `src/index.css`: khôi phục nguyên bản mẫu React Bits (`radius = 15`, `glareColor = '#ffffff'`, tooltip trắng `border-radius: 7px`, màu bóng đổ/glare/rim/edge và các thông số mặc định gốc, giữ nguyên bo góc để người dùng xem đúng bản gốc).
+- `src/components/ui/TeammateGrid.tsx`: dùng trực tiếp props gốc của mẫu (`rotateAmplitude={12}`, `scaleOnHover={1.05}`, `glare={0.5}`, `shadow={0.5}`, `captionText`, `containerHeight="300px"`, `<TiltedCardLayer depth={30}>`, `backContent`).
+
+## Lần 24 — Turn 24 (2027-01-01)
+- `src/index.css`:
+  - Gỡ bỏ quy tắc ép góc vuông `border-radius: 0 !important` toàn cục; thay bằng thang bo góc linh hoạt tỷ lệ theo kích thước component/viewport (`--radius-panel: clamp(14px, 1.8vw, 22px)`, `--radius-card: clamp(12px, 1.4vw, 16px)`, `--radius-control: clamp(8px, 1vw, 11px)`, `--radius-button: clamp(8px, 0.9vw, 10px)`, `--radius-sm: clamp(6px, 0.7vw, 8px)`).
+  - Chuyển `.glass-plane` và `.glass-plane-strong` sang **light mode** kính mờ sáng kèm bộ biến màu chữ/viền/nhấn tương phản cao WCAG AA+.
+- Đồng bộ light mode & bo góc linh hoạt cho toàn bộ panel/card tương đương và các nút bấm: `SplitRoundLayout.tsx`, `CvAptPage.tsx`, `InterviewPage.tsx`, `AssessmentPage.tsx`, `FinalPage.tsx`, `ProfilePage.tsx`, `TeammateGrid.tsx`, `AuthModal.tsx`, `ToastViewport.tsx`, `MainPage.tsx`, `StartingZone.tsx` và `Header.tsx`.
+
+## Lần 25 — Turn 25 (2027-01-01)
+- `src/content/siteContent.ts`: tách nội dung `ABOUT_CONTENT.yhr` thành 3 chỉ số nổi bật thực tế (`16+`, `200+`, `5.000+`) và `ABOUT_CONTENT.csse` thành 3 trụ cột vai trò đúng theo proposal.
+- `src/pages/MainPage.tsx`: thiết kế lại khu vực giới thiệu `YHR & CSSE` theo bố cục poster dọc căn giữa giống ảnh tham khảo — tiêu đề in hoa, logo căn giữa, số/từ khóa chính cỡ lớn phủ gradient sáng theo bảng màu TYS2 (mint/aqua), nhãn phụ in hoa và dòng mô tả ngắn thoáng mắt (không đóng khung hộp).
+
+## Lần 26 — Turn 26 (2027-01-01)
+- `src/pages/AssessmentPage.tsx`: rút gọn thẻ đề bài Vòng 3 sau khi mở đề, chỉ giữ lại mã đề/tiêu đề và nút tải PDF (`Tải PDF đề bài (Signed)`), gỡ bỏ toàn bộ nội dung tóm tắt, các mục nội dung và deliverables (vẫn giữ khu vực `Teammate` phía dưới).
+- `src/index.css`: thêm khối `@theme` của Tailwind v4 khóa chặt `--font-display` (`Bricolage Grotesque`) và `--font-sans` / `--font-mono` (`IBM Plex Sans`), gỡ fallback `system-ui` / `-apple-system` / `ui-monospace` để toàn ứng dụng thống nhất tuyệt đối đúng 2 font.
+- `src/pages/FinalPage.tsx` & `src/pages/ProfilePage.tsx`: thống nhất các thẻ tiêu đề `<h2>` sang `font-display` (`Bricolage Grotesque`).
+
+## Lần 27 — Turn 27 (2027-01-01)
+- `src/content/siteContent.ts`: tách các mốc `FINAL_NIGHT_CONTENT.timeline` thành `time` (khoảng giờ suy ra từ dữ liệu hiện có), `title` (in hoa ngắn gọn) và `subtitle` (mô tả chi tiết giữ nguyên từ proposal, không bịa thêm giờ kết thúc cho mốc `21:15`).
+- `src/index.css`: thêm `.tys2-timeline-rail`, `.tys2-timeline-node` (nút tròn phát sáng rỗng lõi) và `.tys2-timeline-card` (thẻ bo góc phát sáng gradient mint/aqua/cobalt lấy cảm hứng từ ảnh tham khảo, giữ đúng bảng màu TYS2).
+- `src/pages/FinalPage.tsx`: chuyển phần `THÔNG TIN SỰ KIỆN` thành dải kính mờ sáng nằm ngang gọn gàng, đưa `TIMELINE` Vòng 4 ra nền cobalt sọc phía dưới theo bố cục dọc nối nút sáng + thẻ gradient căn giữa của ảnh mẫu, đồng bộ 2 font (`Bricolage Grotesque` & `IBM Plex Sans`).
+
+## Lần 28 — Turn 28 (2027-01-01)
+- `src/pages/FinalPage.tsx`: khôi phục bố cục ngang 2 cột trên desktop (`THÔNG TIN SỰ KIỆN` bên trái `lg:col-span-5` giữ kính mờ sáng, `TIMELINE` bên phải `lg:col-span-7` đặt trực tiếp trên nền cobalt sọc), đồng thời thu gọn chiều cao nút tròn, khoảng cách dòng và padding thẻ gradient để tiết kiệm không gian dọc mà vẫn giữ nguyên phong cách nút sáng + thẻ gradient căn giữa.
+
+## Lần 29 — Turn 29 (2027-01-01)
+- `src/pages/FinalPage.tsx`: giữ nguyên phong cách giao diện Lần 28 (card kính mờ sáng bên trái + timeline nút sáng và thẻ gradient trên nền tối bên phải), căn chỉnh lại toàn bộ vị trí trên desktop: kéo bằng chiều cao 2 cột (`lg:items-stretch`), giãn đều khoảng cách thông tin và kéo nút `Mở Google Maps` xuống sát đáy thẻ với vạch ngăn mảnh; căn thẳng hàng ngang hai tiêu đề `THÔNG TIN SỰ KIỆN` và `TIMELINE` (`lg:pt-8`), dời tiêu đề `TIMELINE` thẳng trục với mốc giờ và mép trái các thẻ (`pl-[40px] sm:pl-[48px]`), và nối trục dọc chính xác từ tâm nút này đến tâm nút kế tiếp (không còn đuôi dư dưới mốc `21:15`).
+- `src/index.css`: làm mượt sắc độ `.tys2-timeline-rail` đồng nhất để các đoạn nối giữa từng cặp nút tròn liền mạch.
+
+## Lần 30 — Turn 30 (2027-01-01)
+- `src/components/ui/TeammateGrid.tsx`: chuyển danh sách `Teammate` trên mobile sang băng chuyền cuộn ngang vuốt trái/phải có snap (thẻ kế tiếp hé ra ở mép phải để gợi ý vuốt, vẫn giữ lưới 2/5 cột trên tablet/desktop); bỏ toàn bộ chú thích nhỏ ở mặt trước/mặt sau (`01 · BẠN`, `TV 01`, tên trường) và đưa số thứ tự (`01`–`05`) lên làm tiêu đề lớn nhất trên thẻ kèm tên thành viên bên dưới.
+- `src/index.css`: thêm `.teammate-carousel` ẩn thanh cuộn và mở `touch-action: pan-x pan-y pinch-zoom` cho `.tilted-card` bên trong trên mobile để vuốt ngang mượt mà không bị khóa cảm ứng.
+
+## Lần 31 — Turn 31 (2027-01-01)
+- `package.json`: cài thêm `swiper` để dựng carousel 3D EffectCoverflow theo mẫu Skiper 49 (`Carousel_003`).
+- `src/components/ui/TeammateGrid.tsx`:
+  - Đưa số thứ tự cỡ lớn (`01`–`05`) xuống góc dưới trái mặt thẻ (ngay trên tên thành viên) ở cả bản mobile và tablet/desktop.
+  - Thay băng chuyền cuộn ngang cũ trên mobile bằng `Swiper` (`effect="coverflow"`, `rotate: 40`, `depth: 100`, `slideShadows`, `centeredSlides`, `pagination`), mặc định căn giữa vào thẻ thứ 3 (`"bạn"`), hỗ trợ chạm để lật xem/sao chép email và SĐT (giữ nguyên lưới `TiltedCard` trên tablet/desktop).
+- `src/index.css`: thêm style `.teammate-swiper` (bo góc bóng đổ, chấm pagination sáng tông mint trên nền tối) và hiệu ứng lật `.teammate-flip`.
+
+## Lần 32 — Turn 32 (2027-01-01)
+- `src/components/ui/TeammateGrid.tsx`: áp dụng `Swiper EffectCoverflow` đồng nhất cho cả giao diện mobile lẫn tablet/desktop (mặc định căn giữa vào thẻ thứ 3 `"bạn"`), hỗ trợ bấm thẻ bên cạnh để trượt vào giữa, bấm thẻ giữa để lật xem/sao chép email & SĐT, phím mũi tên bàn phím và chấm pagination.
+- `src/index.css`: mở rộng kích thước slide `.teammate-swiper` cân đối trên màn hình lớn (`272×300px`, khoảng thở trên/dưới rộng hơn).
+
+## Lần 33 — Turn 33 (2027-01-01)
+- `src/components/ui/TeammateGrid.tsx`: khôi phục lưới `TiltedCard` trên tablet/desktop (giữ `Swiper EffectCoverflow` riêng cho mobile, cả hai giữ số thứ tự lớn góc dưới trái).
+- `src/pages/FinalPage.tsx`: bỏ hoàn toàn mục `Teammate` ở Vòng 4.
+- `src/content/siteContent.ts`: đổi nhãn header sang `Vòng 1`, `Vòng 2`, `Vòng 3`, `Final Night`; cập nhật `heroSubtitle` chính xác theo yêu cầu; bỏ câu `Start to Explore - Shine Evermore`; đổi `Đơn vị thực hiện` thành `Đơn vị tổ chức và thực hiện`; bỏ SĐT và thêm `TikTok`, `Instagram`, `LinkedIn`.
+- `src/lib/validation.ts`, `src/content/siteContent.ts`, `CvAptPage.tsx`, `InterviewPage.tsx`, `AssessmentPage.tsx`: chuẩn hóa định dạng tháng (tháng 1, 2 ghi `01`/`02`; tháng 3–12 bỏ số `0` đệm đằng trước).
+- `src/pages/MainPage.tsx`: tạm ẩn & lưu trữ nút `Tham gia Vòng 1 ngay` qua cờ `SHOW_HERO_R1_CTA`; thêm khung video tỉ lệ `16:9` tiêu đề `Giới thiệu THE YNSIGHT #2`; đổi tiêu đề giới thiệu thành banner phẳng toàn chiều rộng không bo góc chỉ có viền trên/dưới; đảo thứ tự `CSSE` -> `YHR`; thêm zone trống `Nhìn lại THE YNSIGHT #1` giữa phần giới thiệu và lộ trình; giữ tên đầy đủ các vòng trên thẻ lộ trình.
+- `src/components/ui/LogoLoop.tsx` & `src/index.css`: tích hợp component `LogoLoop` của React Bits (TypeScript + CSS).
+- `src/components/layout/Footer.tsx` & `package.json`: cài `react-icons` (`fa6`) cho bộ icon mạng xã hội đồng bộ (`Facebook`, `Email`, `TikTok`, `Instagram`, `LinkedIn`); chuyển khu vực `Đơn vị tổ chức và thực hiện` (chỉ để logo `CSSE` -> `YHR`, chưa để tên) lên ngay trên thanh `Đơn vị đồng hành` chạy `LogoLoop`; rút gọn footer còn lại 2 phần logo chương trình và liên hệ.
+
+## Lần 34 — Turn 34 (2027-01-01)
+- `src/components/layout/BrandSlot.tsx` & `src/index.css`: sửa hiệu ứng shine trên hero logo từ `background-position` + `filter` sang dải sáng `.tys2-logo-shine-beam` chạy bằng `transform: translate3d` trong vùng mask cô lập (`isolation: isolate`) để hoạt động ổn định trên mọi trình duyệt.
+- `src/components/layout/Footer.tsx` & `src/pages/MainPage.tsx`: chuyển mục `Đơn vị tổ chức và thực hiện` và `Đơn vị đồng hành` về chỉ hiển thị trên trang chính (không còn hiện ở Vòng 1–4); bỏ nền/viền khung banner của 2 mục này, đổi tiêu đề sang font `font-display` in hoa lớn giống `CSSE & YHR`, và bỏ khung bao quanh các mục `1 2 3 4 5` trong `LogoLoop`.
+- `src/pages/MainPage.tsx`: kéo banner `CSSE & YHR` trải rộng tuyệt đối hai mép màn hình (`w-screen`), đồng thời biến toàn bộ vùng nền phía sau khu vực logo chính (cả desktop và mobile) thành khung nền video chạy toàn chiều rộng (sẵn sàng gắn file video hoặc URL embed vào `HERO_BG_VIDEO_URL`).
+
+
+
+
+
+
+
+

@@ -1,13 +1,8 @@
 import React from 'react';
 import { ExternalLink } from 'lucide-react';
 import { FINAL_NIGHT_CONTENT } from '../content/siteContent';
-import { TeammateGrid } from '../components/ui/TeammateGrid';
-import { useAppState } from '../context/AppStateContext';
 
 export const FinalPage: React.FC = () => {
-  const { config, user, team } = useAppState();
-  const canViewTeammates = config.show_finalists || user.status === 'passed_r3';
-
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-20 lg:px-10">
       <div className="border-b border-[var(--border-strong)] pb-7 sm:pb-10">
@@ -22,41 +17,41 @@ export const FinalPage: React.FC = () => {
         </h1>
       </div>
 
-      <div className="glass-plane grid grid-cols-1 border-x border-b border-[var(--border-hairline)] lg:grid-cols-12">
-        <section className="flex flex-col justify-between border-b border-[var(--border-hairline)] p-5 sm:p-10 lg:col-span-5 lg:border-b-0 lg:border-r">
-          <div className="space-y-5">
-            <h2 className="font-mono-tabular text-xs font-semibold tracking-[0.18em] text-[var(--text-muted)]">
+      <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
+        <section className="glass-plane flex h-full flex-col justify-between rounded-[var(--radius-panel)] border border-[var(--border-hairline)] p-6 sm:p-8 lg:col-span-5">
+          <div>
+            <h2 className="font-display text-xs font-bold tracking-[0.18em] text-[var(--text-muted)]">
               THÔNG TIN SỰ KIỆN
             </h2>
 
-            <dl className="divide-y divide-[var(--border-hairline)] text-sm">
-              <div className="py-3.5">
+            <dl className="mt-5 divide-y divide-[var(--border-hairline)] text-sm">
+              <div className="py-5 first:pt-1">
                 <dt className="text-xs text-[var(--text-muted)]">Thời gian</dt>
-                <dd className="mt-1 font-mono-tabular text-base font-semibold text-[var(--text-primary)]">
+                <dd className="mt-1.5 tabular-nums text-base sm:text-lg font-semibold text-[var(--text-primary)]">
                   {FINAL_NIGHT_CONTENT.dateTime}
                 </dd>
               </div>
-              <div className="py-3.5">
+              <div className="py-5">
                 <dt className="text-xs text-[var(--text-muted)]">Địa điểm</dt>
-                <dd className="mt-1 text-[var(--text-primary)]">
+                <dd className="mt-1.5 leading-relaxed text-[var(--text-primary)]">
                   {FINAL_NIGHT_CONTENT.venue}
                 </dd>
               </div>
-              <div className="py-3.5">
+              <div className="py-5 last:pb-1">
                 <dt className="text-xs text-[var(--text-muted)]">Dress code</dt>
-                <dd className="mt-1 text-[var(--text-primary)]">
+                <dd className="mt-1.5 text-[var(--text-primary)]">
                   {FINAL_NIGHT_CONTENT.dressCode}
                 </dd>
               </div>
             </dl>
           </div>
 
-          <div className="mt-7">
+          <div className="mt-8 border-t border-[var(--border-hairline)] pt-6">
             <a
               href={FINAL_NIGHT_CONTENT.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="tys2-shine inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-2 border border-[var(--accent-mint)] bg-[var(--accent-mint)]/12 px-6 py-3 text-sm font-semibold text-[var(--accent-ice)] hover:bg-[var(--accent-mint)] hover:text-[#041026]"
+              className="tys2-shine inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[var(--radius-button)] border border-[#0b7a68] bg-[#0b7a68] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#096456]"
             >
               <span>Mở Google Maps</span>
               <ExternalLink size={15} strokeWidth={1.75} aria-hidden="true" />
@@ -64,36 +59,52 @@ export const FinalPage: React.FC = () => {
           </div>
         </section>
 
-        <section className="p-5 sm:p-10 lg:col-span-7">
-          <h2 className="font-mono-tabular text-xs font-semibold tracking-[0.18em] text-[var(--text-muted)]">
+        <section className="flex flex-col lg:col-span-7 lg:pt-8">
+          <h2 className="pl-[40px] sm:pl-[48px] font-display text-xs font-bold tracking-[0.22em] text-[var(--accent-mint)]">
             TIMELINE
           </h2>
-          <ol className="mt-5 divide-y divide-[var(--border-hairline)]">
-            {FINAL_NIGHT_CONTENT.timeline.map((item) => (
-              <li
-                key={item.time}
-                className="grid grid-cols-[64px_1fr] items-baseline gap-4 py-4 sm:gap-6 sm:py-5"
-              >
-                <span className="font-mono-tabular text-base sm:text-lg font-semibold text-[var(--accent-mint)]">
-                  {item.time}
-                </span>
-                <span className="text-sm sm:text-base text-[var(--text-secondary)]">
-                  {item.event}
-                </span>
-              </li>
-            ))}
+
+          <ol className="relative mt-5 flex flex-1 flex-col justify-between gap-3.5 sm:gap-4">
+            {FINAL_NIGHT_CONTENT.timeline.map((item, idx) => {
+              const isLast = idx === FINAL_NIGHT_CONTENT.timeline.length - 1;
+              return (
+                <li
+                  key={item.time}
+                  className="relative grid grid-cols-[28px_1fr] gap-3 sm:grid-cols-[32px_1fr] sm:gap-4"
+                >
+                  <div className="relative flex justify-center">
+                    {!isLast && (
+                      <span
+                        aria-hidden="true"
+                        className="tys2-timeline-rail pointer-events-none absolute top-3.5 -bottom-7 sm:top-4 sm:-bottom-8"
+                      />
+                    )}
+                    <span
+                      aria-hidden="true"
+                      className="tys2-timeline-node relative z-10 h-7 w-7 sm:h-8 sm:w-8 shrink-0"
+                    />
+                  </div>
+
+                  <div className="min-w-0">
+                    <p className="flex min-h-[28px] sm:min-h-[32px] items-center font-display tabular-nums text-sm sm:text-base font-bold tracking-[-0.01em] text-[#f0faf8]">
+                      {item.time}
+                    </p>
+
+                    <div className="tys2-timeline-card mt-1.5 flex min-h-[58px] sm:min-h-[62px] flex-col items-center justify-center px-4 py-2.5 sm:px-6 sm:py-3 text-center">
+                      <h3 className="font-display text-sm sm:text-base font-extrabold uppercase tracking-[0.02em] text-[#071936] leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="mt-0.5 font-sans text-xs sm:text-[13px] font-medium text-[#1b3a5c] leading-snug">
+                        {item.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </section>
       </div>
-
-      {canViewTeammates && (
-        <section className="mt-14">
-          <h2 className="mb-5 font-display text-xl font-bold text-[var(--text-primary)]">
-            Teammate · ({team.team_code})
-          </h2>
-          <TeammateGrid members={team.members} currentUserId={user.id} />
-        </section>
-      )}
     </div>
   );
 };

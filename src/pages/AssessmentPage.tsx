@@ -53,20 +53,20 @@ export const AssessmentPage: React.FC = () => {
   if (!isAuthenticated) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-20 sm:px-6">
-        <div className="glass-plane border border-[var(--border-hairline)] p-10 text-center">
-          <p className="font-mono-tabular text-xs text-[var(--status-warning)]">
+        <div className="glass-plane rounded-[var(--radius-panel)] border border-[var(--border-hairline)] p-10 text-center">
+          <p className="font-mono-tabular text-xs font-semibold text-[var(--status-warning)]">
             YÊU CẦU ĐĂNG NHẬP
           </p>
           <h1 className="mt-3 font-display text-3xl font-bold text-[var(--text-primary)]">
             Assessment Center
           </h1>
           <p className="mt-2 text-sm text-[var(--text-secondary)]">
-            18/04/2027 (dự kiến) · Top 30 chia thành 06 đội tham gia Group Discussion Case &amp; Individual Case.
+            18/4/2027 (dự kiến) · Top 30 chia thành 06 đội tham gia Group Discussion Case &amp; Individual Case.
           </p>
           <button
             type="button"
             onClick={() => setAuthModalOpen(true)}
-            className="tys2-shine mt-8 border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-7 py-3 text-sm font-semibold text-[#041026] cursor-pointer"
+            className="tys2-shine mt-8 rounded-[var(--radius-button)] bg-[#0b7a68] px-7 py-3 text-sm font-semibold text-white hover:bg-[#096456] cursor-pointer"
           >
             Đăng nhập bằng Google
           </button>
@@ -112,7 +112,7 @@ export const AssessmentPage: React.FC = () => {
                         handleUnlock();
                       }
                     }}
-                    className="tys2-shine tys2-shine-idle glass-plane-strong flex flex-col justify-between border border-[var(--accent-mint)] p-5 cursor-pointer"
+                    className="tys2-shine tys2-shine-idle glass-plane-strong flex flex-col justify-between rounded-[var(--radius-card)] border border-[#0b7a68]/45 p-5 cursor-pointer"
                   >
                     <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-2.5">
                       <span className="font-mono-tabular text-xs font-semibold text-[var(--accent-mint)]">
@@ -144,7 +144,7 @@ export const AssessmentPage: React.FC = () => {
                     {others.map((member) => (
                       <div
                         key={member.user_id}
-                        className="glass-plane flex flex-col justify-between border border-[var(--border-hairline)] p-4"
+                        className="glass-plane flex flex-col justify-between rounded-[var(--radius-card)] border border-[var(--border-hairline)] p-4"
                       >
                         <div className="flex items-center justify-between">
                           <span className="font-mono-tabular text-xs text-[var(--text-muted)]">
@@ -171,7 +171,7 @@ export const AssessmentPage: React.FC = () => {
           </div>
 
           {/* Desktop 5-monolith stage */}
-          <div className="hidden lg:grid lg:grid-cols-5 lg:items-end lg:gap-0">
+          <div className="hidden lg:grid lg:grid-cols-5 lg:items-end lg:gap-4">
             {team.members.map((member, index) => {
               const isCenter = index === 2;
               return (
@@ -190,10 +190,10 @@ export const AssessmentPage: React.FC = () => {
                         }
                       : undefined
                   }
-                  className={`flex flex-col justify-between border p-6 transition-all duration-200 ${
+                  className={`flex flex-col justify-between rounded-[var(--radius-card)] border p-6 transition-all duration-200 hover:-translate-y-1 ${
                     isCenter
-                      ? 'tys2-shine tys2-shine-idle glass-plane-strong h-96 border-[var(--accent-mint)] -mx-px z-10 cursor-pointer'
-                      : 'glass-plane h-80 border-[var(--border-hairline)] -ml-px first:ml-0'
+                      ? 'tys2-shine tys2-shine-idle glass-plane-strong h-96 border-[#0b7a68]/50 z-10 cursor-pointer'
+                      : 'glass-plane h-80 border-[var(--border-hairline)]'
                   }`}
                 >
                   <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3">
@@ -241,7 +241,7 @@ export const AssessmentPage: React.FC = () => {
             <button
               type="button"
               onClick={handleUnlock}
-              className="tys2-shine tys2-shine-idle min-h-[52px] w-full sm:w-auto border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-12 py-4 text-sm font-semibold text-[#041026] cursor-pointer"
+              className="tys2-shine tys2-shine-idle min-h-[50px] w-full sm:w-auto rounded-[var(--radius-button)] bg-[#6fe7c9] px-12 py-3.5 text-sm font-semibold text-[#041026] hover:bg-[#8cf0d7] cursor-pointer"
             >
               Xem đề
             </button>
@@ -249,54 +249,24 @@ export const AssessmentPage: React.FC = () => {
         </div>
       ) : (
         <div className="mt-10 space-y-12">
-          <article className="glass-plane border border-[var(--border-strong)] p-6 sm:p-10 lg:p-12">
-            <div className="flex flex-col gap-5 border-b border-[var(--border-hairline)] pb-8 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <p className="font-mono-tabular text-xs tracking-[0.16em] text-[var(--accent-mint)]">
+          <article className="glass-plane rounded-[var(--radius-panel)] border border-[var(--border-hairline)] p-6 sm:p-10">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0">
+                <p className="font-mono-tabular text-xs font-semibold tracking-[0.16em] text-[var(--accent-mint)]">
                   {caseStudy.code}
                 </p>
-                <h2 className="mt-2 font-display text-2xl sm:text-4xl font-bold text-[var(--text-primary)]">
+                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
                   {caseStudy.title}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={handleDownloadBrief}
-                className="tys2-shine inline-flex items-center justify-center gap-2 border border-[var(--accent-mint)] bg-[var(--accent-mint)]/12 px-5 py-3 text-xs font-semibold text-[var(--accent-ice)] hover:bg-[var(--accent-mint)] hover:text-[#041026] whitespace-nowrap shrink-0 cursor-pointer"
+                className="tys2-shine inline-flex items-center justify-center gap-2 rounded-[var(--radius-button)] border border-[#0b7a68] bg-[#0b7a68] px-5 py-3 text-xs font-semibold text-white hover:bg-[#096456] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Download size={15} strokeWidth={1.75} aria-hidden="true" />
                 <span>Tải PDF đề bài (Signed)</span>
               </button>
-            </div>
-
-            <p className="mt-8 max-w-3xl text-sm sm:text-base leading-[1.8] text-[var(--text-secondary)]">
-              {caseStudy.summary}
-            </p>
-
-            <div className="mt-10 divide-y divide-[var(--border-hairline)]">
-              {caseStudy.sections.map((sec) => (
-                <section key={sec.heading} className="grid grid-cols-1 gap-4 py-8 lg:grid-cols-12">
-                  <h3 className="font-display text-lg font-bold text-[var(--text-primary)] lg:col-span-4">
-                    {sec.heading}
-                  </h3>
-                  <div className="space-y-3 text-sm leading-[1.8] text-[var(--text-secondary)] lg:col-span-8">
-                    {sec.body.map((paragraph, i) => (
-                      <p key={i}>{paragraph}</p>
-                    ))}
-                  </div>
-                </section>
-              ))}
-            </div>
-
-            <div className="mt-4 border-t border-[var(--border-strong)] pt-8">
-              <h3 className="font-mono-tabular text-xs font-semibold tracking-[0.16em] text-[var(--accent-aqua)]">
-                DELIVERABLES
-              </h3>
-              <ul className="mt-4 space-y-2 text-sm text-[var(--text-secondary)]">
-                {caseStudy.deliverables.map((item, idx) => (
-                  <li key={idx}>— {item}</li>
-                ))}
-              </ul>
             </div>
           </article>
 

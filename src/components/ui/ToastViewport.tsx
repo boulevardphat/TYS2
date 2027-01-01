@@ -15,24 +15,24 @@ export const ToastViewport: React.FC = () => {
       {toasts.map((toast) => {
         const toneClasses =
           toast.tone === 'success'
-            ? 'border-[#6fe7c9]/55 text-[var(--accent-ice)]'
+            ? 'border-[#0b7a68]/35 text-[#064e42]'
             : toast.tone === 'warning'
-            ? 'border-[#f4b860]/55 text-[#fae3ba]'
+            ? 'border-[#a15c07]/35 text-[#784204]'
             : toast.tone === 'danger'
-            ? 'border-[#f27474]/55 text-[#ffd2d2]'
+            ? 'border-[#b91c1c]/35 text-[#881313]'
             : 'border-[var(--border-strong)] text-[var(--text-primary)]';
 
         return (
           <div
             key={toast.id}
             role="status"
-            className={`pointer-events-auto flex items-center gap-2 border bg-[#041026]/95 pl-4 pr-2 py-2.5 text-sm backdrop-blur-md ${toneClasses}`}
+            className={`glass-plane-strong pointer-events-auto flex items-center gap-2 rounded-[var(--radius-card)] border pl-4 pr-2 py-2.5 text-sm ${toneClasses}`}
           >
             <span className="flex-1 leading-snug">{toast.message}</span>
             <button
               type="button"
               onClick={() => dismissToast(toast.id)}
-              className="flex h-9 w-9 shrink-0 items-center justify-center opacity-75 transition-opacity hover:opacity-100 cursor-pointer"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-sm)] opacity-70 transition-opacity hover:bg-[#0f2a4a]/6 hover:opacity-100 cursor-pointer"
               aria-label="Đóng thông báo"
             >
               <X size={16} strokeWidth={1.75} aria-hidden="true" />
