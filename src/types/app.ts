@@ -142,6 +142,7 @@ export interface RoundMeta {
   index: string;
   navLabel: string;
   title: string;
+  titleVi: string;
   route: AppRoute;
   quotaLabel: string;
   formatLabel: string;

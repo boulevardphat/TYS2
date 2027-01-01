@@ -193,7 +193,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
             // Ignore history restrictions in sandboxed preview iframes
           }
           setRoute('/main');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
         }
         return;
       }
@@ -206,7 +206,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         }
       }
       setRoute(target);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     },
     [getPhaseForRoute, pushToast, route]
   );

@@ -359,6 +359,51 @@
   - `src/lib/validation.ts`: xóa hàm `getCountdownInfo` không còn sử dụng.
   - `src/components/layout/BrandSlot.tsx`: xóa prop thừa `compact` ở `PartnerLogoSlot` và nhánh `size="main"` không dùng ở `WordmarkSlot`.
 
+## Lần 54 — Turn 54 (2027-01-01)
+- `src/components/ui/RoadmapTimeline.tsx`: tạo mới component lộ trình **xương cá chéo** tái sử dụng hệ thống `.tys2-timeline-node` & `.tys2-timeline-card` của Vòng 4.
+  - **Desktop (`md+`)**: trục dọc chính giữa nối chính xác tâm nút `1 → 4`, thẻ xen kẽ **Trái – Phải – Trái – Phải** (`grid-cols-[1fr_7.5rem_1fr] lg:grid-cols-[1fr_9.5rem_1fr]`), thanh xương cá chéo `±28°` nối từ tâm nút tròn phát sáng ra góc trong thẻ.
+  - **Mobile (`< md`)**: trục dọc bên trái nối 4 nút tròn `1 → 4`, thanh chéo `22°` dẫn sang thẻ `.tys2-timeline-card`.
+  - **Hiệu ứng phát sáng khi lướt tới**: dùng `IntersectionObserver` (`threshold: 0.16`) kích hoạt sáng nối tiếp từ **số 1 → 4** (nút sáng, thanh dọc quét xuống, xương cá chéo mở rộng và thẻ hiện rõ dần kèm độ trễ `260ms/vòng`), sau đó duy trì nhịp thở sóng sáng liên tục; hỗ trợ `prefers-reduced-motion`.
+- `src/index.css`: thêm `.tys2-roadmap-rail-base`, `.tys2-roadmap-rail-fill`, `.tys2-roadmap-rib`, `.tys2-roadmap-node`, `.tys2-roadmap-card` và quy tắc giảm chuyển động tương ứng.
+- `src/pages/MainPage.tsx`: thay thế cấu trúc zigzag cũ bằng `<RoadmapTimeline />` và dọn sạch `BAND_TONES`, `NUMBER_TONES`, `ROUNDS_META`, `formatVnDateShort`, `getPhaseForRoute` không còn dùng.
+
+## Lần 55 — Turn 55 (2027-01-01)
+- `src/components/ui/RoadmapTimeline.tsx`: thiết kế lại toàn bộ theo đúng bản phác thảo của người dùng — **4 nút tròn số cỡ lớn** làm điểm nhấn thị giác xen kẽ zigzag chéo **Trái → Phải → Trái → Phải**:
+  - Kích thước nút tròn & số thứ tự (`Bricolage Grotesque` extrabold): Mobile `78px` / `40px`, Tablet `md` `96px` / `48px`, Laptop `lg` `120px` / `60px`, Desktop `xl` `136px` / `68px`.
+  - Đường nối chéo `1 → 2 → 3 → 4`: dùng SVG đo trực tiếp tọa độ tâm của 4 nút bằng `useLayoutEffect` + `ResizeObserver` (`strokeDashoffset` quét sáng lần lượt từ `1 → 4` khi lướt tới, `420ms/vòng`).
+  - Thẻ kính mờ sáng ôm sát vòng tròn (`tys2-hug-card`): cạnh trong khoét cong lõm đồng tâm (`radial-gradient` `mask-image` + viền cong sáng `1.25px` qua `::before` khớp `border-box`), góc trên vươn nhọn nhẹ về phía vòng tròn giống bản vẽ tay; hỗ trợ `data-side="left"|"right"` và bóng đổ `drop-shadow` ôm theo đường cong.
+- `src/index.css`: thay thế khối `.tys2-roadmap-rail-*` / `.tys2-roadmap-rib` / `.tys2-roadmap-node` / `.tys2-roadmap-card` cũ bằng `.tys2-roadmap-stage`, `.tys2-roadmap-diag-line`, `.tys2-roadmap-orb`, `.tys2-hug-card-shell`, `.tys2-hug-card`, `@keyframes tys2-orb-pulse`, `@keyframes tys2-orb-halo` và cập nhật `prefers-reduced-motion`.
+
+## Lần 56 — Turn 56 (2027-01-01)
+- `src/types/app.ts` & `src/content/siteContent.ts`: bổ sung trường `titleVi` cho `ROUNDS_META` (`Hồ sơ CV & Kiểm tra Năng lực`, `Phỏng vấn Cá nhân`, `Trung tâm Đánh giá`, `Đêm Vinh Quang`).
+- `src/components/ui/RoadmapTimeline.tsx`:
+  - **Trang chính (`variant="page"`)**: bỏ toàn bộ mô tả (`summary`) và trạng thái (`ĐANG MỞ` / `ĐÃ ĐÓNG` / `MỞ ...`), chỉ hiển thị đúng **2 thông tin**: tên tiếng Anh (`title`) và nghĩa tiếng Việt (`titleVi`) bên dưới; thu gọn `min-h` thẻ cân đối với nút tròn lớn (`90px` / `112px` / `132px` / `148px`).
+  - **Menu di động (`variant="menu"`)**: tái sử dụng nguyên sơ đồ zigzag + nút tròn lớn (`58px`, số `30px`) + đường nối chéo SVG + thẻ khoét cong ôm sát vòng tròn, nhưng chỉ hiển thị **tên tiếng Anh**, tự động phát sáng nối tiếp `1 → 4` mỗi lần mở menu (`190ms/vòng`) và làm nổi bật vòng đang xem.
+- `src/components/layout/Header.tsx`: đưa `<RoadmapTimeline variant="menu" />` vào trong ngăn kéo menu mobile (`w-[88vw] max-w-[360px]`), thêm **hiệu ứng mở/đóng mượt** (nền mờ `opacity` `240ms`, ngăn kéo trượt `translate-x-full ↔ translate-x-0` `300ms`), hỗ trợ đóng bằng phím `Escape`.
+- `src/index.css`: thêm `.tys2-roadmap-stage-menu`, trạng thái `[data-active='true']` cho nút/thẻ, `.tys2-drawer-backdrop`, `.tys2-drawer-panel` và tắt chuyển động khi `prefers-reduced-motion: reduce`.
+
+## Lần 57 — Turn 57 (2027-01-01)
+- `src/components/ui/RoadmapTimeline.tsx`:
+  - **Vòng 1 (`r1`)**: tách thành 2 cụm không gãy dòng (`CV Application` / `& Aptitude Test`), đảm bảo khi thiếu không gian luôn xuống dòng đúng chỗ (không bao giờ treo lẻ ký tự `&` hay tách chữ `CV`).
+  - **Ôm sát nội dung, bỏ khoảng thừa cả chiều dài lẫn chiều rộng**: đổi khung thẻ từ `flex-1` sang `w-fit max-w-[calc(100%-var(--node-d)+var(--hug-overlap))]`, thu gọn `min-h` và padding theo sát chữ (`page`: `68–104px`, `menu`: `54px`), tăng nhẹ cỡ chữ (`page`: `17–25px` EN / `12.5–16px` VI; `menu`: `15.5px` EN, nút tròn menu `62px` / số `32px`).
+  - Khóa trục dọc 2 bên đối xứng (`items-center`, trái `justify-end` / phải `justify-start`) để 4 nút tròn `1 → 4` giữ nguyên nhịp zigzag chéo chuẩn xác trong khi từng thẻ tự co giãn khít theo độ dài tên vòng.
+- `src/index.css`: căn tâm đường khoét cong lõm ở `50%` (khớp tuyệt đối tâm nút tròn dù thẻ 1 dòng hay 2–3 dòng) và tinh chỉnh `--hug-overlap` / `--hug-dx` cho cả 4 breakpoint + `.tys2-roadmap-stage-menu`.
+
+## Lần 58 — Turn 58 (2027-01-01)
+- `src/pages/MainPage.tsx`: đổi tiêu đề mục lộ trình từ `LỘ TRÌNH 4 VÒNG` sang **`LỘ TRÌNH THE YNSIGHT #2`**.
+- `src/components/ui/RoadmapTimeline.tsx`:
+  - Cho cả **4 khung label dài bằng nhau** (`flex-1` thay `w-fit`) trên cả trang chính lẫn menu mobile, đồng thời sửa dứt điểm lỗi **căn lề Vòng 1** bằng thẻ inline `block text-right/text-left` thay vì `flex-wrap` lồng bên trong (giữ đúng 2 cụm không gãy `CV Application` / `& Aptitude Test` thẳng mép tuyệt đối với dòng nghĩa tiếng Việt).
+  - **Ẩn toàn bộ thanh chéo SVG nối giữa các vòng trên mobile (`< md`) và trong menu mobile (`variant="menu"`)**, chỉ hiển thị trên tablet/desktop (`md+`).
+- `src/components/layout/Header.tsx`: chuyển cơ chế mở/đóng menu mobile sang vòng đời 2 pha (`menuMounted` + `menuVisible` qua `requestAnimationFrame` đôi) để animation trượt đóng/mở luôn chạy mượt trên mọi trình duyệt mobile, kèm hiệu ứng xoay nhẹ nút đóng `X`, hiện nối tiếp nút `Trang chính`, sơ đồ `1 → 4` và thanh tài khoản phía dưới.
+- `src/index.css`: làm lại animation lộ trình dễ nhận biết hơn hẳn — nút tròn bật sáng rõ từ `opacity: 0, scale(0.62)` → lóe `scale(1.09)` → ổn định nhịp thở (`@keyframes tys2-orb-ignite`), thẻ bung nở **từ phía nút tròn tỏa ra ngoài** (`opacity: 0 → 1`, `translateX(±28px) scale(0.94) → 0`), bổ sung `.tys2-drawer-item` và khóa an toàn `prefers-reduced-motion`.
+
+## Lần 59 — Turn 59 (2027-01-01)
+- `src/components/layout/Header.tsx`: bỏ nút **`Trang chính`** riêng trong menu mobile (người dùng bấm logo trên đầu menu là về trang chính) và căn giữa dọc sơ đồ lộ trình trong ngăn kéo.
+- `src/pages/MainPage.tsx`: truyền tường minh `onSelectRound={navigate}` vào `<RoadmapTimeline />` ngoài menu.
+- `src/components/ui/RoadmapTimeline.tsx`: bổ sung `pointer-events-auto`, `touch-manipulation`, `z-10/z-20`, `e.stopPropagation()` cho cả thẻ lẫn nút tròn `1 → 4` và thêm bộ đếm dự phòng `1200ms` cho `IntersectionObserver` để lộ trình không bao giờ bị kẹt ẩn trong iframe.
+- `src/context/AppStateContext.tsx`: đổi `window.scrollTo` khi chuyển trang sang cuộn tức thì về đầu trang (`behavior: 'auto'`, kèm đặt trực tiếp `documentElement.scrollTop = 0`) để khi bấm nút vòng thi ở cuối trang chính sẽ hiện ngay giao diện vòng đích.
+
+
 
 
 

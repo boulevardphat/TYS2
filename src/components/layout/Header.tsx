@@ -4,6 +4,7 @@ import { ROUNDS_META } from '../../content/siteContent';
 import { useAppState } from '../../context/AppStateContext';
 import { formatVnDateShort } from '../../lib/validation';
 import { WordmarkSlot } from './BrandSlot';
+import { RoadmapTimeline } from '../ui/RoadmapTimeline';
 
 export const Header: React.FC = () => {
   const {
@@ -16,9 +17,43 @@ export const Header: React.FC = () => {
     getPhaseForRoute,
   } = useAppState();
 
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuMounted, setMenuMounted] = useState(false);
+  const [menuVisible, setMenuVisible] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const accountRef = useRef<HTMLDivElement>(null);
+  const closeTimerRef = useRef<number | null>(null);
+
+  const openMobileMenu = () => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setMenuMounted(true);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        setMenuVisible(true);
+      });
+    });
+  };
+
+  const closeMobileMenu = () => {
+    setMenuVisible(false);
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+    }
+    closeTimerRef.current = window.setTimeout(() => {
+      setMenuMounted(false);
+      closeTimerRef.current = null;
+    }, 300);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
@@ -30,18 +65,25 @@ export const Header: React.FC = () => {
     return () => document.removeEventListener('mousedown', onDocClick);
   }, []);
 
-  // Lock body scroll when mobile drawer is open
+  // Lock body scroll and close on Escape when mobile drawer is open
   useEffect(() => {
-    if (!mobileMenuOpen) return;
+    if (!menuMounted) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeMobileMenu();
+    };
+    window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKeyDown);
     };
-  }, [mobileMenuOpen]);
+  }, [menuMounted]);
 
   const handleNavClick = (target: typeof route) => {
-    setMobileMenuOpen(false);
+    if (menuMounted) {
+      closeMobileMenu();
+    }
     navigate(target);
   };
 
@@ -172,9 +214,10 @@ export const Header: React.FC = () => {
             {/* Frameless 3-bar mobile menu icon */}
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(true)}
+              onClick={openMobileMenu}
               className="inline-flex md:hidden h-10 w-10 items-center justify-end bg-transparent p-0 text-[var(--text-primary)] transition-colors hover:text-[var(--accent-mint)] cursor-pointer"
               aria-label="Mở menu điều hướng"
+              aria-expanded={menuVisible}
             >
               <Menu size={24} strokeWidth={1.75} aria-hidden="true" />
             </button>
@@ -182,19 +225,25 @@ export const Header: React.FC = () => {
         </div>
       </header>
 
-      {/* Thumb-friendly full-height Mobile Slide-in Drawer */}
-      {mobileMenuOpen && (
+      {/* Thumb-friendly full-height Mobile Slide-in Drawer with guaranteed two-phase open/close animation */}
+      {menuMounted && (
         <div className="fixed inset-0 z-50 md:hidden">
           <div
-            className="absolute inset-0 bg-[#020816]/82 backdrop-blur-sm"
-            onClick={() => setMobileMenuOpen(false)}
+            className={`tys2-drawer-backdrop absolute inset-0 bg-[#020816]/82 backdrop-blur-sm ${
+              menuVisible ? 'opacity-100' : 'opacity-0'
+            }`}
+            onClick={closeMobileMenu}
             aria-hidden="true"
           />
           <aside
+            role="dialog"
+            aria-modal="true"
             aria-label="Menu di động"
-            className="absolute inset-y-0 right-0 flex h-[100svh] w-[82vw] max-w-[320px] flex-col border-l border-[var(--border-strong)] bg-[#041026]/96 backdrop-blur-md"
+            className={`tys2-drawer-panel absolute inset-y-0 right-0 flex h-[100svh] w-[88vw] max-w-[360px] flex-col border-l border-[var(--border-strong)] bg-[#041026]/96 backdrop-blur-md ${
+              menuVisible ? 'translate-x-0' : 'translate-x-full'
+            }`}
           >
-            <div className="flex h-14 items-center justify-between border-b border-[var(--border-hairline)] px-5">
+            <div className="flex h-14 shrink-0 items-center justify-between border-b border-[var(--border-hairline)] px-4">
               <button
                 type="button"
                 onClick={() => handleNavClick('/')}
@@ -205,8 +254,10 @@ export const Header: React.FC = () => {
               </button>
               <button
                 type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex h-10 w-10 items-center justify-end bg-transparent p-0 text-[var(--text-primary)] transition-colors hover:text-[var(--accent-mint)] cursor-pointer"
+                onClick={closeMobileMenu}
+                className={`inline-flex h-10 w-10 items-center justify-end bg-transparent p-0 text-[var(--text-primary)] transition-all duration-200 hover:text-[var(--accent-mint)] cursor-pointer ${
+                  menuVisible ? 'rotate-0 opacity-100' : 'rotate-90 opacity-0'
+                }`}
                 aria-label="Đóng menu điều hướng"
                 title="Đóng"
               >
@@ -214,59 +265,24 @@ export const Header: React.FC = () => {
               </button>
             </div>
 
-            <nav className="flex-1 overflow-y-auto px-5 py-3">
-              <div className="flex flex-col divide-y divide-[var(--border-hairline)]/65">
-                <button
-                  type="button"
-                  onClick={() => handleNavClick('/')}
-                  className={`flex min-h-[54px] items-center justify-between py-3 text-left text-base font-medium cursor-pointer ${
-                    route === '/' || route === '/main'
-                      ? 'text-[var(--accent-mint)]'
-                      : 'text-[var(--text-primary)]'
-                  }`}
-                >
-                  <span>Trang chính</span>
-                  <span className="font-mono-tabular text-xs text-[var(--text-muted)]">
-                    {route === '/' || route === '/main' ? '•' : '→'}
-                  </span>
-                </button>
-
-                {ROUNDS_META.map((round, idx) => {
-                  const phase = getPhaseForRoute(round.route);
-                  const isLocked = phase?.state === 'locked';
-                  const isActive = route === round.route;
-                  const openDateLabel = formatVnDateShort(phase?.openDate ?? '');
-
-                  return (
-                    <button
-                      key={round.id}
-                      type="button"
-                      onClick={() => handleNavClick(round.route)}
-                      className={`flex min-h-[58px] items-center justify-between py-3 text-left cursor-pointer ${
-                        isLocked
-                          ? 'opacity-50 text-[var(--text-secondary)]'
-                          : isActive
-                          ? 'text-[var(--accent-mint)]'
-                          : 'text-[var(--text-primary)]'
-                      }`}
-                    >
-                      <span className="flex items-baseline gap-3.5">
-                        <span className="font-display text-lg font-extrabold opacity-70">
-                          0{idx + 1}
-                        </span>
-                        <span className="text-base font-semibold">{round.navLabel}</span>
-                      </span>
-                      <span className="font-mono-tabular text-[11px] text-[var(--text-muted)]">
-                        {isLocked ? `Mở ${openDateLabel}` : isActive ? 'Đang xem' : '→'}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+            <nav
+              aria-label="Lộ trình và điều hướng di động"
+              className="flex flex-1 flex-col justify-center overflow-y-auto px-4 py-6"
+            >
+              <RoadmapTimeline
+                variant="menu"
+                active={menuVisible}
+                onSelectRound={handleNavClick}
+              />
             </nav>
 
             {/* Bottom thumb-zone: single compact row combining avatar, profile info, and icon actions */}
-            <div className="border-t border-[var(--border-hairline)] px-4 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
+            <div
+              className={`tys2-drawer-item border-t border-[var(--border-hairline)] px-4 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] ${
+                menuVisible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
+              }`}
+              style={{ transitionDelay: menuVisible ? '220ms' : '0ms' }}
+            >
               {isAuthenticated ? (
                 <div className="flex items-center justify-between gap-2.5">
                   <div className="flex min-w-0 flex-1 items-center gap-2.5">
@@ -295,7 +311,7 @@ export const Header: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => {
-                        setMobileMenuOpen(false);
+                        closeMobileMenu();
                         signOut();
                       }}
                       className="flex h-9 w-9 items-center justify-center bg-transparent text-[var(--status-danger)] transition-opacity hover:opacity-80 cursor-pointer"
@@ -310,7 +326,7 @@ export const Header: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => {
-                    setMobileMenuOpen(false);
+                    closeMobileMenu();
                     setAuthModalOpen(true);
                   }}
                   className="min-h-[48px] w-full rounded-[var(--radius-button)] border border-[var(--accent-mint)] bg-[var(--accent-mint)] px-4 text-sm font-semibold text-[#041026] cursor-pointer"
