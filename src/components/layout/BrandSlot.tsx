@@ -76,11 +76,9 @@ export const WordmarkSlot: React.FC<WordmarkSlotProps> = ({
       <img
         src={BRAND_ASSETS.wordmarkSrc}
         alt={BRAND_ASSETS.wordmarkAlt}
-        className="relative z-[1] block h-auto w-[min(86vw,580px)] max-h-[320px] object-contain select-none drop-shadow-[0_16px_48px_rgba(112,242,243,0.3)]"
+        className="block h-auto w-[min(86vw,580px)] max-h-[320px] object-contain select-none drop-shadow-[0_16px_48px_rgba(112,242,243,0.3)]"
       />
-      <span aria-hidden="true" className="tys2-logo-shine-overlay">
-        <span className="tys2-logo-shine-beam" />
-      </span>
+      <span aria-hidden="true" className="tys2-logo-shine-overlay" />
     </span>
   );
 };

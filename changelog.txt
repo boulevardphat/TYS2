@@ -247,12 +247,6 @@
 - `src/components/ui/LogoLoop.tsx` & `src/index.css`: tích hợp component `LogoLoop` của React Bits (TypeScript + CSS).
 - `src/components/layout/Footer.tsx` & `package.json`: cài `react-icons` (`fa6`) cho bộ icon mạng xã hội đồng bộ (`Facebook`, `Email`, `TikTok`, `Instagram`, `LinkedIn`); chuyển khu vực `Đơn vị tổ chức và thực hiện` (chỉ để logo `CSSE` -> `YHR`, chưa để tên) lên ngay trên thanh `Đơn vị đồng hành` chạy `LogoLoop`; rút gọn footer còn lại 2 phần logo chương trình và liên hệ.
 
-## Lần 34 — Turn 34 (2027-01-01)
-- `src/components/layout/BrandSlot.tsx` & `src/index.css`: sửa hiệu ứng shine trên hero logo từ `background-position` + `filter` sang dải sáng `.tys2-logo-shine-beam` chạy bằng `transform: translate3d` trong vùng mask cô lập (`isolation: isolate`) để hoạt động ổn định trên mọi trình duyệt.
-- `src/components/layout/Footer.tsx` & `src/pages/MainPage.tsx`: chuyển mục `Đơn vị tổ chức và thực hiện` và `Đơn vị đồng hành` về chỉ hiển thị trên trang chính (không còn hiện ở Vòng 1–4); bỏ nền/viền khung banner của 2 mục này, đổi tiêu đề sang font `font-display` in hoa lớn giống `CSSE & YHR`, và bỏ khung bao quanh các mục `1 2 3 4 5` trong `LogoLoop`.
-- `src/pages/MainPage.tsx`: kéo banner `CSSE & YHR` trải rộng tuyệt đối hai mép màn hình (`w-screen`), đồng thời biến toàn bộ vùng nền phía sau khu vực logo chính (cả desktop và mobile) thành khung nền video chạy toàn chiều rộng (sẵn sàng gắn file video hoặc URL embed vào `HERO_BG_VIDEO_URL`).
-
-
 
 
 
