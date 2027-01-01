@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { AppStateProvider, useAppState } from './context/AppStateContext';
 import { FlutedGlassBg } from './components/layout/FlutedGlassBg';
 import { Header } from './components/layout/Header';
@@ -12,7 +12,6 @@ import { InAppBrowserBanner } from './components/guards/InAppBrowserBanner';
 import { AuthModal } from './components/guards/AuthModal';
 import { ToastViewport } from './components/ui/ToastViewport';
 import { PreviewConfigModule } from './features/previewConfig';
-import { StartingZone } from './pages/StartingZone';
 import { MainPage } from './pages/MainPage';
 import { CvAptPage } from './pages/CvAptPage';
 import { InterviewPage } from './pages/InterviewPage';
@@ -22,11 +21,33 @@ import { ProfilePage } from './pages/ProfilePage';
 
 const AppShell: React.FC = () => {
   const { route } = useAppState();
+  const isMain = route === '/' || route === '/main';
+  const [pointerPos, setPointerPos] = useState<{ x: number; y: number } | null>(null);
 
-  const isStartingZone = route === '/';
+  useEffect(() => {
+    if (!isMain) {
+      setPointerPos(null);
+      return;
+    }
+
+    const handleMouseMove = (e: MouseEvent) => {
+      setPointerPos({ x: e.clientX, y: e.clientY });
+    };
+    const handleMouseLeave = () => {
+      setPointerPos(null);
+    };
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    document.addEventListener('mouseleave', handleMouseLeave);
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseleave', handleMouseLeave);
+    };
+  }, [isMain]);
 
   const renderPage = () => {
     switch (route) {
+      case '/':
       case '/main':
         return <MainPage />;
       case '/cv-apt':
@@ -49,16 +70,15 @@ const AppShell: React.FC = () => {
       <div className="relative z-30">
         <InAppBrowserBanner />
       </div>
-      {isStartingZone ? (
-        <StartingZone />
-      ) : (
-        <div className="relative flex min-h-screen flex-col">
-          <FlutedGlassBg variant={route === '/main' ? 'main' : 'subtle'} />
-          <Header />
-          <main className="relative z-10 flex-1">{renderPage()}</main>
-          <Footer />
-        </div>
-      )}
+      <div className="relative flex min-h-screen flex-col">
+        <FlutedGlassBg
+          variant={isMain ? 'main' : 'subtle'}
+          pointerPos={isMain ? pointerPos : null}
+        />
+        <Header />
+        <main className="relative z-10 flex-1">{renderPage()}</main>
+        <Footer />
+      </div>
 
       <AuthModal />
       <ToastViewport />

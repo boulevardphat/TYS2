@@ -257,7 +257,7 @@ const createEngine = (
     active: null as TrackItem | null,
     raf: 0,
     last: 0,
-    reduced: !!query?.matches,
+    reduced: false,
     destroyed: false,
   };
 
@@ -1004,7 +1004,7 @@ const createEngine = (
   };
 
   const onMotion = () => {
-    st.reduced = !!query?.matches;
+    st.reduced = false;
     wake();
   };
 
@@ -1061,7 +1061,7 @@ const createEngine = (
         st.visible = entry.isIntersecting;
         if (st.visible) wake();
       },
-      { threshold: 0.1 }
+      { threshold: 0 }
     );
     intersection.observe(root);
   }

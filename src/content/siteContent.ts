@@ -16,6 +16,12 @@ export const BRAND_ASSETS = {
   clubLogoAlt: 'Logo YHR',
   csseLogoSrc: '/brand/logo-csse.webp',
   csseLogoAlt: 'Logo CSSE',
+  csseYhrBannerSrc: '/brand/Banner%20CSSE%20YHR.webp',
+  csseYhrBannerAlt: 'Banner CSSE & YHR',
+  tys1BannerSrc: '/brand/Banner%20TYS1.webp',
+  tys1BannerAlt: 'Banner THE YNSIGHT #1 - Làm nghề cho ra tiếng',
+  tys1RecapPhotoSrc: '',
+  tys1RecapPhotoAlt: 'Hình ảnh THE YNSIGHT #1',
   backgroundSrc: '/brand/background.webp',
 };
 
@@ -126,22 +132,36 @@ export const ABOUT_CONTENT = {
     subtitle: 'Trực thuộc Phòng Công tác sinh viên · ĐH KHXH&NV, ĐHQG-HCM',
     pillars: [
       {
-        value: 'CẦU NỐI',
-        label: 'CHIẾN LƯỢC',
-        caption: 'Gắn kết bền chặt giữa Nhà trường, sinh viên và doanh nghiệp',
+        value: 'LOREM',
+        label: 'IPSUM DOLOR',
+        caption: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
       },
       {
-        value: 'ĐỊNH HƯỚNG',
-        label: 'NGHỀ NGHIỆP',
-        caption: 'Hỗ trợ sinh viên khám phá và phát triển lộ trình sự nghiệp',
+        value: 'SIT AMET',
+        label: 'CONSECTETUR',
+        caption: 'Sed do eiusmod tempor incididunt ut labore et dolore.',
       },
       {
-        value: 'KHỞI NGHIỆP',
-        label: '& PHÁT TRIỂN KỸ NĂNG',
-        caption: 'Đồng hành trang bị năng lực thực tiễn trong nhiều năm',
+        value: 'ADIPISCING',
+        label: 'ELIT SED DO',
+        caption: 'Ut enim ad minim veniam, quis nostrud exercitation.',
       },
     ],
   },
+};
+
+export const TYS1_RECAP_CONTENT = {
+  bannerHeading: 'Nhìn lại THE YNSIGHT #1',
+  eyebrow: 'Thành tựu mùa 1',
+  title: 'THE YNSIGHT #1 | LÀM NGHỀ CHO RA TIẾNG',
+  intro:
+    'Là chương trình đầu tiên trong Chuỗi chương trình THE YNSIGHT của CLB Nguồn Nhân Lực Trẻ, chương trình đã tạo nên một không gian đối thoại về hành trình làm nghề, gìn giữ bản sắc cá nhân và thích nghi ngay cả khi hoạt động trái ngành.',
+  stats: [
+    { label: 'Thời gian', value: '4/2026', unit: '' },
+    { label: 'Tổng kinh phí', value: '50.000.000+', unit: 'VNĐ' },
+    { label: 'Thành viên BTC', value: '60+', unit: '' },
+    { label: 'Người tham gia', value: '400+', unit: '' },
+  ],
 };
 
 export const FOOTER_CONTENT = {

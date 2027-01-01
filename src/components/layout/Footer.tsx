@@ -16,88 +16,98 @@ const CONTACT_ICONS = {
 const PARTNER_LOGOS: LogoItem[] = [
   {
     node: (
-      <span className="flex h-12 min-w-[132px] items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-white/8 px-5 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-secondary)]">
-        Logo 01
+      <span className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]/75 select-none">
+        1
       </span>
     ),
-    title: 'Đối tác 01',
+    title: '1',
   },
   {
     node: (
-      <span className="flex h-12 min-w-[132px] items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-white/8 px-5 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-secondary)]">
-        Logo 02
+      <span className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]/75 select-none">
+        2
       </span>
     ),
-    title: 'Đối tác 02',
+    title: '2',
   },
   {
     node: (
-      <span className="flex h-12 min-w-[132px] items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-white/8 px-5 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-secondary)]">
-        Logo 03
+      <span className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]/75 select-none">
+        3
       </span>
     ),
-    title: 'Đối tác 03',
+    title: '3',
   },
   {
     node: (
-      <span className="flex h-12 min-w-[132px] items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-white/8 px-5 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-secondary)]">
-        Logo 04
+      <span className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]/75 select-none">
+        4
       </span>
     ),
-    title: 'Đối tác 04',
+    title: '4',
   },
   {
     node: (
-      <span className="flex h-12 min-w-[132px] items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-white/8 px-5 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-secondary)]">
-        Logo 05
+      <span className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]/75 select-none">
+        5
       </span>
     ),
-    title: 'Đối tác 05',
+    title: '5',
   },
 ];
 
 export const Footer: React.FC = () => {
-  const { navigate } = useAppState();
+  const { navigate, route } = useAppState();
+  const showPartnerBands =
+    route !== '/cv-apt' &&
+    route !== '/interview' &&
+    route !== '/assessment' &&
+    route !== '/final';
 
   return (
     <div className="relative z-10 mt-auto">
-      {/* Organizer logos (no names) above Partner LogoLoop */}
-      <section
-        aria-label={FOOTER_CONTENT.organizerHeading}
-        className="border-t border-[var(--border-hairline)] bg-[#041026]/42 py-10 sm:py-12"
-      >
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-10">
-          <h2 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">
-            {FOOTER_CONTENT.organizerHeading}
-          </h2>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-8 sm:gap-14">
-            <PartnerLogoSlot variant="csse" />
-            <PartnerLogoSlot variant="club" />
-          </div>
-        </div>
-      </section>
+      {showPartnerBands && (
+        <>
+          {/* Organizer logos (bare, no banner frame, no names) */}
+          <section
+            aria-label={FOOTER_CONTENT.organizerHeading}
+            className="py-10 sm:py-14"
+          >
+            <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-10">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-tight text-[var(--text-primary)]">
+                {FOOTER_CONTENT.organizerHeading}
+              </h2>
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-10 sm:gap-16">
+                <PartnerLogoSlot variant="csse" />
+                <PartnerLogoSlot variant="club" />
+              </div>
+            </div>
+          </section>
 
-      {/* Partner marquee using React Bits LogoLoop right above footer */}
-      <section
-        aria-label={FOOTER_CONTENT.partnersHeading}
-        className="border-t border-[var(--border-hairline)] bg-[#041026]/55 py-8 sm:py-10"
-      >
-        <h2 className="mb-6 text-center font-display text-xs font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">
-          {FOOTER_CONTENT.partnersHeading}
-        </h2>
-        <LogoLoop
-          logos={PARTNER_LOGOS}
-          speed={64}
-          direction="left"
-          logoHeight={48}
-          gap={28}
-          hoverSpeed={0}
-          scaleOnHover
-          fadeOut
-          fadeOutWidth={0.12}
-          ariaLabel={FOOTER_CONTENT.partnersHeading}
-        />
-      </section>
+          {/* Partner LogoLoop (bare, no banner frame, unboxed 1 2 3 4 5) */}
+          <section
+            aria-label={FOOTER_CONTENT.partnersHeading}
+            className="py-8 sm:py-12"
+          >
+            <h2 className="mb-7 text-center font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-tight text-[var(--text-primary)]">
+              {FOOTER_CONTENT.partnersHeading}
+            </h2>
+            <LogoLoop
+              logos={PARTNER_LOGOS}
+              speed={64}
+              direction="left"
+              logoHeight={36}
+              gap={64}
+              pauseOnHover={false}
+              scaleOnHover
+              fadeOut
+              fadeOutWidth={0.12}
+              intro={false}
+              ariaLabel={FOOTER_CONTENT.partnersHeading}
+            />
+          </section>
+        </>
+      )}
 
       {/* Simplified Footer: Program logo + Contact links only */}
       <footer className="border-t border-[var(--border-hairline)] bg-[#041026]/78 backdrop-blur-md">
@@ -108,7 +118,7 @@ export const Footer: React.FC = () => {
               type="button"
               onClick={() => navigate('/')}
               className="shrink-0 transition-opacity hover:opacity-90 cursor-pointer"
-              aria-label="Về giao diện bắt đầu"
+              aria-label="Về trang chính"
             >
               <WordmarkSlot size="compact" />
             </button>
@@ -151,7 +161,7 @@ export const Footer: React.FC = () => {
               type="button"
               onClick={() => navigate('/')}
               className="w-fit transition-opacity hover:opacity-90 cursor-pointer"
-              aria-label="Về giao diện bắt đầu"
+              aria-label="Về trang chính"
             >
               <WordmarkSlot size="footer" />
             </button>

@@ -49,12 +49,12 @@ export const Header: React.FC = () => {
     <>
       <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[#041026]/68 backdrop-blur-md">
         <div className="mx-auto flex h-14 md:h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-          {/* Logo — returns to Starting Zone (/) */}
+          {/* Logo — returns to main home page (/) */}
           <button
             type="button"
             onClick={() => handleNavClick('/')}
             className="flex items-center whitespace-nowrap shrink-0 py-1 transition-opacity hover:opacity-85 cursor-pointer"
-            aria-label="Về giao diện bắt đầu"
+            aria-label="Về trang chính"
           >
             <WordmarkSlot size="compact" />
           </button>
@@ -199,7 +199,7 @@ export const Header: React.FC = () => {
                 type="button"
                 onClick={() => handleNavClick('/')}
                 className="flex items-center py-1 transition-opacity hover:opacity-85 cursor-pointer"
-                aria-label="Về giao diện bắt đầu"
+                aria-label="Về trang chính"
               >
                 <WordmarkSlot size="compact" />
               </button>
@@ -218,14 +218,16 @@ export const Header: React.FC = () => {
               <div className="flex flex-col divide-y divide-[var(--border-hairline)]/65">
                 <button
                   type="button"
-                  onClick={() => handleNavClick('/main')}
+                  onClick={() => handleNavClick('/')}
                   className={`flex min-h-[54px] items-center justify-between py-3 text-left text-base font-medium cursor-pointer ${
-                    route === '/main' ? 'text-[var(--accent-mint)]' : 'text-[var(--text-primary)]'
+                    route === '/' || route === '/main'
+                      ? 'text-[var(--accent-mint)]'
+                      : 'text-[var(--text-primary)]'
                   }`}
                 >
                   <span>Trang chính</span>
                   <span className="font-mono-tabular text-xs text-[var(--text-muted)]">
-                    {route === '/main' ? '•' : '→'}
+                    {route === '/' || route === '/main' ? '•' : '→'}
                   </span>
                 </button>
 

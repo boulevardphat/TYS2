@@ -72,8 +72,8 @@ export const FlutedGlassBg: React.FC<FlutedGlassBgProps> = ({
         </>
       )}
 
-      {/* Pointer responsive glow on desktop Starting Zone */}
-      {isHero && pointerPos && (
+      {/* Pointer responsive soft glow on desktop MainPage */}
+      {(isHero || isMain) && pointerPos && (
         <div
           className="hidden md:block absolute h-[620px] w-[620px] -translate-x-1/2 -translate-y-1/2"
           style={{

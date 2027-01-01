@@ -247,6 +247,41 @@
 - `src/components/ui/LogoLoop.tsx` & `src/index.css`: tích hợp component `LogoLoop` của React Bits (TypeScript + CSS).
 - `src/components/layout/Footer.tsx` & `package.json`: cài `react-icons` (`fa6`) cho bộ icon mạng xã hội đồng bộ (`Facebook`, `Email`, `TikTok`, `Instagram`, `LinkedIn`); chuyển khu vực `Đơn vị tổ chức và thực hiện` (chỉ để logo `CSSE` -> `YHR`, chưa để tên) lên ngay trên thanh `Đơn vị đồng hành` chạy `LogoLoop`; rút gọn footer còn lại 2 phần logo chương trình và liên hệ.
 
+## Lần 34 — Turn 34 (2027-01-01)
+- `src/index.css` & `src/components/layout/BrandSlot.tsx`: sửa triệt để hiệu ứng shine trên logo lớn (`WordmarkSlot size="hero"`) — chuyển từ `background-position` + `mix-blend-mode: screen` (bị chìm trên nền chữ sáng) sang phần tử con `.tys2-logo-shine-beam` chạy GPU `transform: translate3d(...) skewX(-22deg)` bên trong lớp mask alpha inline (`maskImage` + `mask-mode: alpha`, dải sáng trắng tương phản kèm viền tối nhẹ hai bên cắt khít theo silhouette chữ).
+- `src/components/layout/Footer.tsx`:
+  - Ẩn 2 khu vực `Đơn vị tổ chức và thực hiện` và `Đơn vị đồng hành` ở Vòng 2 (`/interview`), Vòng 3 (`/assessment`) và Vòng 4 (`/final`).
+  - Bỏ khung banner (`border-t`, `bg-[#041026]/...`) và bỏ khung/viền quanh các mục đối tác trong `LogoLoop` (chỉ giữ số `1`, `2`, `3`, `4`, `5` trống trơn).
+  - Đổi tiêu đề cả 2 mục sang kiểu chữ ấn tượng đồng bộ banner `CSSE & YHR` (`font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-tight`), giữ nguyên thứ tự logo `CSSE` bên trái `YHR` và toàn bộ phần footer liên hệ.
+- `src/pages/MainPage.tsx`:
+  - Mở rộng banner `CSSE & YHR` tràn full-width chạm sát cả 2 mép màn hình (tách khỏi wrapper `max-w-7xl`), bỏ viền ngăn `border-b` và khoảng trống dư phía trên banner.
+  - Biến zone mở đầu thành chiều cao đúng bằng tab đang mở (`min-h-[calc(100svh-3.5rem)] md:min-h-[calc(100svh-4rem)]`) kèm khung nền video chờ sẵn (`HERO_BG_VIDEO_SRC`); desktop chứa logo + tagline + mô tả (cuộn xuống mới tới video `16:9` `Giới thiệu THE YNSIGHT #2`), mobile chứa cả logo lẫn video `Giới thiệu THE YNSIGHT #2` ngay trong zone đầu tiên.
+- `src/App.tsx`, `src/components/layout/FlutedGlassBg.tsx`, `src/components/layout/Header.tsx`, `src/features/previewConfig/PreviewControlDrawer.tsx` & xóa `src/pages/StartingZone.tsx`: bỏ giao diện bắt đầu, vào thẳng giao diện chính tại `/` và `/main`, chuyển hiệu ứng cursor soft glow (`pointerPos`) sang chạy trực tiếp trên nền trang chính.
+- `src/content/siteContent.ts`: tạm thay nội dung nhấn của `ABOUT_CONTENT.csse.pillars` bằng `Lorem ipsum`, giữ nguyên toàn bộ `ABOUT_CONTENT.yhr` và giữ logo `CSSE` bên trái `YHR`.
+
+## Lần 35 — Turn 35 (2027-01-01)
+- `src/content/siteContent.ts` & `src/pages/MainPage.tsx`: gắn ảnh banner thực `/brand/Banner%20CSSE%20YHR.png` (`4928×2093`, tỷ lệ gốc `2.355:1`) vào dải banner full-bleed `CSSE & YHR` với kích thước cân đối (`aspect-[2.355/1] min-h-[190px] sm:min-h-[300px] lg:min-h-[420px] max-h-[620px] object-cover object-[50%_38%]`) kèm lớp phủ tương phản nhẹ để tiêu đề `CSSE & YHR` nổi bật rõ nét mà không cắt mất khuôn mặt.
+- `src/components/layout/BrandSlot.tsx` & `src/index.css`: chuyển hiệu ứng **shine** logo lớn sang inline SVG `<mask>` (`viewBox="0 0 2219 1675"`, `maskType: 'alpha'`) + `<animateTransform>` chạy đa dải ánh kim cường độ & mật độ cao (1 tia chính bản rộng tương phản mạnh + 2 tia phụ lấp lánh chạy nối tiếp mỗi `2.3s`, không phụ thuộc `mix-blend-mode` hay `prefers-reduced-motion`).
+- `src/pages/MainPage.tsx`: gắn tạm video YouTube `https://www.youtube.com/embed/jNQXAC9IVRw` vào `HERO_VIDEO_EMBED_URL` để kiểm thử trình phát `Giới thiệu THE YNSIGHT #2`.
+
+## Lần 36 — Turn 36 (2027-01-01)
+- `src/pages/MainPage.tsx`: thu mỏng banner ảnh `CSSE & YHR` từ `aspect-[2.355/1] max-h-[620px]` về `h-[148px] sm:h-[210px] lg:h-[235px]` (nhỉnh hơn mức `120px/180px` trước đó một chút), giảm nhẹ cỡ chữ tiêu đề (`text-3xl sm:text-4xl lg:text-5xl`), vẫn giữ `object-cover object-[50%_38%]`.
+- `src/components/layout/Footer.tsx`: ẩn 2 khu vực `Đơn vị tổ chức và thực hiện` và `Đơn vị đồng hành` trên **cả 4 vòng thi** (`/cv-apt`, `/interview`, `/assessment`, `/final`).
+- Kiểm tra Vòng 3 (`src/pages/AssessmentPage.tsx`, `src/components/ui/TeammateGrid.tsx`, `src/components/ui/TiltedCard.tsx`): xác nhận không có bất kỳ thay đổi nào được thực hiện trên các file này trong Lần 34–35 (hiện vẫn ở trạng thái sau Lần 33).
+
+## Lần 37 — Turn 37 (2027-01-01)
+- `src/pages/AssessmentPage.tsx`: thống nhất giao diện Vòng 3 chỉ dùng 1 bố cục duy nhất (thẻ đề bài + `TeammateGrid` `TiltedCard` 5 cột trên desktop & `Swiper EffectCoverflow` trên mobile) cho cả trạng thái **chưa mở đề** lẫn **đã mở đề**; bỏ màn hình chờ 5 khối cũ. Khi chưa mở đề: hiển thị nhãn `CHƯA MỞ ĐỀ`, nút `Mở đề` hoạt động và nút `Tải PDF đề bài (Signed)` bị xám mờ (`disabled`, `bg-[#dce5ec] text-[#6d8299] cursor-not-allowed`).
+
+## Lần 38 — Turn 38 (2027-01-01)
+- `src/content/siteContent.ts`: đổi đường dẫn `BRAND_ASSETS.csseYhrBannerSrc` từ `/brand/Banner%20CSSE%20YHR.png` sang `/brand/Banner%20CSSE%20YHR.webp`.
+- `src/components/layout/BrandSlot.tsx`: thu nhỏ logo hero trên mobile (`w-[min(86vw,580px)]` → `w-[min(64vw,320px)] sm:w-[min(86vw,580px)]`), giữ nguyên trên tablet/desktop.
+- `src/pages/MainPage.tsx`: thu nhỏ tagline `Be the Starter` trên mobile (`w-[min(46vw,240px)]` → `w-[min(36vw,170px)] sm:w-[min(46vw,240px)]`), giữ nguyên trên tablet/desktop.
+- `src/components/layout/Footer.tsx` & `src/components/ui/LogoLoop.tsx`: đảm bảo thanh logo đối tác/nhà tài trợ (`LogoLoop`) luôn tự động chạy vòng lặp liên tục (`pauseOnHover={false}`, bỏ `hoverSpeed={0}`, `intro={false}`, bỏ khóa `prefers-reduced-motion` khiến tốc độ về `0`, đổi `IntersectionObserver` `threshold: 0`).
+
+## Lần 39 — Turn 39 (2027-01-01)
+- `src/content/siteContent.ts`: thêm `tys1BannerSrc` (`/brand/Banner%20TYS1.webp`), `tys1BannerAlt`, `tys1RecapPhotoSrc`, `tys1RecapPhotoAlt` vào `BRAND_ASSETS`; bổ sung `TYS1_RECAP_CONTENT` gồm phần giới thiệu và 4 chỉ số thành tựu mùa 1 (`4/2026`, `50.000.000+ VNĐ`, `60+`, `400+`) cho tiêu đề `THE YNSIGHT #1 | LÀM NGHỀ CHO RA TIẾNG`.
+- `src/pages/MainPage.tsx`: bỏ viền ngăn `border-b` dưới khối giới thiệu `CSSE & YHR` và bỏ khung chờ cũ; nâng mục `Nhìn lại THE YNSIGHT #1` thành banner full-bleed giống `CSSE & YHR` (`h-[148px] sm:h-[210px] lg:h-[235px]`, `rounded-none`, `border-y border-[var(--border-strong)]`, lớp phủ tương phản), bố cục 2 cột bất đối xứng (`lg:col-span-7` giới thiệu + lưới chỉ số 2×2 kẻ hairline mỏng, `lg:col-span-5` khung chờ ảnh tỉ lệ `4:5` viền mảnh `border border-[var(--border-strong)]`).
+
 
 
 

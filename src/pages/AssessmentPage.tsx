@@ -93,191 +93,58 @@ export const AssessmentPage: React.FC = () => {
         </p>
       </div>
 
-      {!caseUnlock ? (
-        <div className="mt-10 lg:mt-12">
-          {/* Mobile layout: featured center card full-width + 2x2 grid of other teammates (nothing hidden offscreen) */}
-          <div className="flex flex-col gap-3 lg:hidden">
-            {(() => {
-              const center = team.members[2];
-              const others = team.members.filter((_, idx) => idx !== 2);
-              return (
-                <>
-                  <div
-                    role="button"
-                    tabIndex={0}
-                    onClick={handleUnlock}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        handleUnlock();
-                      }
-                    }}
-                    className="tys2-shine tys2-shine-idle glass-plane-strong flex flex-col justify-between rounded-[var(--radius-card)] border border-[#0b7a68]/45 p-5 cursor-pointer"
-                  >
-                    <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-2.5">
-                      <span className="font-mono-tabular text-xs font-semibold text-[var(--accent-mint)]">
-                        0{center.member_order} · {team.team_code}
-                      </span>
-                      <span className="font-mono-tabular text-[11px] text-[var(--accent-aqua)]">
-                        {center.user_id === user.id ? 'BẠN' : center.member_label}
-                      </span>
-                    </div>
-                    <div className="flex items-baseline justify-between gap-4 py-5">
-                      <div>
-                        <p className="font-display text-xl font-bold text-[var(--text-primary)]">
-                          {center.full_name}
-                        </p>
-                        <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                          {center.university}
-                        </p>
-                      </div>
-                      <span className="font-display text-4xl font-extrabold text-[var(--accent-mint)]">
-                        {center.initials}
-                      </span>
-                    </div>
-                    <span className="text-xs font-semibold text-[var(--accent-mint)]">
-                      Bấm để mở đề →
-                    </span>
-                  </div>
+      <div className="mt-10 space-y-12">
+        <article className="glass-plane rounded-[var(--radius-panel)] border border-[var(--border-hairline)] p-6 sm:p-10">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <p
+                className={`font-mono-tabular text-xs font-semibold tracking-[0.16em] ${
+                  caseUnlock ? 'text-[var(--accent-mint)]' : 'text-[var(--text-muted)]'
+                }`}
+              >
+                {caseUnlock ? caseStudy.code : 'CHƯA MỞ ĐỀ'}
+              </p>
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
+                {caseUnlock ? caseStudy.title : 'Đề bài chưa được mở'}
+              </h2>
+            </div>
 
-                  <div className="grid grid-cols-2 gap-3">
-                    {others.map((member) => (
-                      <div
-                        key={member.user_id}
-                        className="glass-plane flex flex-col justify-between rounded-[var(--radius-card)] border border-[var(--border-hairline)] p-4"
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="font-mono-tabular text-xs text-[var(--text-muted)]">
-                            0{member.member_order}
-                          </span>
-                          <span className="font-display text-lg font-extrabold text-[var(--text-muted)]/70">
-                            {member.initials}
-                          </span>
-                        </div>
-                        <div className="mt-4">
-                          <p className="font-display text-sm font-bold text-[var(--text-primary)] leading-snug">
-                            {member.full_name}
-                          </p>
-                          <p className="mt-1 text-[11px] text-[var(--text-muted)] line-clamp-2">
-                            {member.university}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </>
-              );
-            })()}
-          </div>
-
-          {/* Desktop 5-monolith stage */}
-          <div className="hidden lg:grid lg:grid-cols-5 lg:items-end lg:gap-4">
-            {team.members.map((member, index) => {
-              const isCenter = index === 2;
-              return (
-                <div
-                  key={member.user_id}
-                  onClick={isCenter ? handleUnlock : undefined}
-                  role={isCenter ? 'button' : undefined}
-                  tabIndex={isCenter ? 0 : undefined}
-                  onKeyDown={
-                    isCenter
-                      ? (e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            handleUnlock();
-                          }
-                        }
-                      : undefined
-                  }
-                  className={`flex flex-col justify-between rounded-[var(--radius-card)] border p-6 transition-all duration-200 hover:-translate-y-1 ${
-                    isCenter
-                      ? 'tys2-shine tys2-shine-idle glass-plane-strong h-96 border-[#0b7a68]/50 z-10 cursor-pointer'
-                      : 'glass-plane h-80 border-[var(--border-hairline)]'
-                  }`}
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center shrink-0">
+              {!caseUnlock && (
+                <button
+                  type="button"
+                  onClick={handleUnlock}
+                  className="tys2-shine tys2-shine-idle inline-flex items-center justify-center rounded-[var(--radius-button)] border border-[#0b7a68] bg-[#0b7a68] px-5 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#096456] whitespace-nowrap cursor-pointer"
                 >
-                  <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3">
-                    <span className="font-mono-tabular text-xs text-[var(--text-muted)]">
-                      0{member.member_order}
-                    </span>
-                    <span className="font-mono-tabular text-[11px] text-[var(--text-muted)]">
-                      {member.user_id === user.id ? 'BẠN' : member.member_label}
-                    </span>
-                  </div>
+                  Mở đề
+                </button>
+              )}
 
-                  <div className="my-auto py-4">
-                    <p
-                      className={`font-display text-5xl font-extrabold leading-none ${
-                        isCenter ? 'text-[var(--accent-mint)]' : 'text-[var(--text-muted)]/60'
-                      }`}
-                    >
-                      {member.initials}
-                    </p>
-                    <p className="mt-5 font-display text-lg font-bold text-[var(--text-primary)]">
-                      {member.full_name}
-                    </p>
-                    <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                      {member.university}
-                    </p>
-                  </div>
-
-                  <div className="border-t border-[var(--border-hairline)] pt-3">
-                    {isCenter ? (
-                      <span className="text-xs font-semibold text-[var(--accent-mint)]">
-                        Bấm để mở đề →
-                      </span>
-                    ) : (
-                      <span className="font-mono-tabular text-[11px] text-[var(--text-muted)]">
-                        {team.team_code}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="mt-6 lg:mt-10 flex justify-center">
-            <button
-              type="button"
-              onClick={handleUnlock}
-              className="tys2-shine tys2-shine-idle min-h-[50px] w-full sm:w-auto rounded-[var(--radius-button)] bg-[#6fe7c9] px-12 py-3.5 text-sm font-semibold text-[#041026] hover:bg-[#8cf0d7] cursor-pointer"
-            >
-              Xem đề
-            </button>
-          </div>
-        </div>
-      ) : (
-        <div className="mt-10 space-y-12">
-          <article className="glass-plane rounded-[var(--radius-panel)] border border-[var(--border-hairline)] p-6 sm:p-10">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-              <div className="min-w-0">
-                <p className="font-mono-tabular text-xs font-semibold tracking-[0.16em] text-[var(--accent-mint)]">
-                  {caseStudy.code}
-                </p>
-                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
-                  {caseStudy.title}
-                </h2>
-              </div>
               <button
                 type="button"
                 onClick={handleDownloadBrief}
-                className="tys2-shine inline-flex items-center justify-center gap-2 rounded-[var(--radius-button)] border border-[#0b7a68] bg-[#0b7a68] px-5 py-3 text-xs font-semibold text-white hover:bg-[#096456] whitespace-nowrap shrink-0 cursor-pointer"
+                disabled={!caseUnlock}
+                aria-disabled={!caseUnlock}
+                className={`inline-flex items-center justify-center gap-2 rounded-[var(--radius-button)] border px-5 py-3 text-xs font-semibold whitespace-nowrap ${
+                  caseUnlock
+                    ? 'tys2-shine border-[#0b7a68] bg-[#0b7a68] text-white hover:bg-[#096456] cursor-pointer'
+                    : 'border-[var(--border-hairline)] bg-[#dce5ec] text-[#6d8299] opacity-80 cursor-not-allowed'
+                }`}
               >
                 <Download size={15} strokeWidth={1.75} aria-hidden="true" />
                 <span>Tải PDF đề bài (Signed)</span>
               </button>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <section aria-label="Thông tin 5 thành viên đội">
-            <h2 className="mb-5 font-display text-xl font-bold text-[var(--text-primary)]">
-              Teammate · Đội {team.team_code}
-            </h2>
-            <TeammateGrid members={team.members} currentUserId={user.id} />
-          </section>
-        </div>
-      )}
+        <section aria-label="Thông tin 5 thành viên đội">
+          <h2 className="mb-5 font-display text-xl font-bold text-[var(--text-primary)]">
+            Teammate · Đội {team.team_code}
+          </h2>
+          <TeammateGrid members={team.members} currentUserId={user.id} />
+        </section>
+      </div>
     </div>
   );
 };

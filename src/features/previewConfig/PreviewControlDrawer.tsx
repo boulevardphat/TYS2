@@ -90,7 +90,7 @@ export const PreviewControlDrawer: React.FC = () => {
                   }}
                   className="flex-1 border border-[var(--border-hairline)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-mint)] cursor-pointer"
                 >
-                  Starting Zone (/)
+                  Trang chính (/)
                 </button>
                 <button
                   type="button"
