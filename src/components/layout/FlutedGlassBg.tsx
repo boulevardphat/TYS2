@@ -7,7 +7,7 @@ interface FlutedGlassBgProps {
 }
 
 /**
- * Fixed z-0 background rendering /brand/background.webp continuously across all routes,
+ * Fixed z-0 background rendering /brand/TYS2/background.webp continuously across all routes,
  * layered with subtle CSS soft-light drift beams, main idle soft-light, and Starting Zone responsive glow (no sparks, no SVG).
  */
 export const FlutedGlassBg: React.FC<FlutedGlassBgProps> = ({

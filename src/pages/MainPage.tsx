@@ -33,6 +33,19 @@ const NUMBER_TONES = [
   'bg-[#edf8f6] text-[#041026]',
 ];
 
+// Dominant colors sampled from /brand/TYS1/Logo TYS1.webp ("làm cho" yellow, starburst blue, "RA TIẾNG" coral-red)
+const TYS1_STAT_GRADIENTS = [
+  'from-[#fff7b2] via-[#ffe055] to-[#f4b41a]',
+  'from-[#e6f1ff] via-[#7eb6ff] to-[#3478f6]',
+  'from-[#ffc9b0] via-[#ff704d] to-[#e64428]',
+];
+
+function splitStatValue(value: string): { main: string; suffix: string } {
+  return value.endsWith('+')
+    ? { main: value.slice(0, -1), suffix: '+' }
+    : { main: value, suffix: '' };
+}
+
 const IntroVideoFrame: React.FC = () => (
   <div className="relative aspect-video w-full overflow-hidden rounded-[var(--radius-panel)] border border-[var(--border-strong)] bg-[#041026]/55 backdrop-blur-md">
     {HERO_VIDEO_EMBED_URL ? (
@@ -209,86 +222,174 @@ export const MainPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Full-bleed edge-to-edge THE YNSIGHT #1 photo banner (matching CSSE & YHR banner, no SVG divider/gap) */}
-      <section aria-label={TYS1_RECAP_CONTENT.bannerHeading} className="w-full">
-        <div className="relative flex h-[148px] w-full items-center justify-center overflow-hidden rounded-none border-y border-[var(--border-strong)] bg-[#041026] text-center sm:h-[210px] lg:h-[235px]">
-          <img
-            src={BRAND_ASSETS.tys1BannerSrc}
-            alt={BRAND_ASSETS.tys1BannerAlt}
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover object-center select-none"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(4,16,38,0.48)_0%,rgba(4,16,38,0.58)_50%,rgba(4,16,38,0.52)_100%)]"
-          />
-          <h2 className="relative z-10 px-4 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-white drop-shadow-[0_6px_28px_rgba(4,16,38,0.88)]">
-            {TYS1_RECAP_CONTENT.bannerHeading}
-          </h2>
-        </div>
+      {/* Full-bleed self-contained THE YNSIGHT #1 recap banner zone */}
+      <section
+        aria-label={TYS1_RECAP_CONTENT.bannerHeading}
+        className="relative w-full overflow-hidden rounded-none border-y border-[var(--border-strong)] bg-[#041026]"
+      >
+        <img
+          src={BRAND_ASSETS.tys1BannerSrc}
+          alt={BRAND_ASSETS.tys1BannerAlt}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover object-center select-none"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(4,16,38,0.72)_0%,rgba(4,16,38,0.82)_52%,rgba(4,16,38,0.78)_100%)]"
+        />
 
-        <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-10 lg:py-20">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
-            {/* Editorial intro & Season 1 metrics */}
-            <div className="lg:col-span-7">
-              <p className="font-display text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent-mint)]">
-                {TYS1_RECAP_CONTENT.eyebrow}
-              </p>
-              <h3 className="mt-2.5 font-display text-2xl sm:text-3xl lg:text-[34px] font-extrabold uppercase leading-[1.15] tracking-tight text-[var(--text-primary)]">
-                {TYS1_RECAP_CONTENT.title}
-              </h3>
-              <p className="mt-4 max-w-2xl text-sm sm:text-base leading-[1.72] text-[var(--text-secondary)]">
-                {TYS1_RECAP_CONTENT.intro}
-              </p>
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-10 lg:py-20">
+          {/* Centered header (desktop & mobile): eyebrow matching organizer heading style + TYS1 logo */}
+          <div className="flex flex-col items-center text-center">
+            <h2 className="font-display text-lg sm:text-xl lg:text-2xl font-extrabold uppercase leading-[1.3] tracking-tight text-[var(--text-primary)] drop-shadow-[0_4px_18px_rgba(4,16,38,0.8)]">
+              {TYS1_RECAP_CONTENT.bannerEyebrow}
+            </h2>
+            <img
+              src={BRAND_ASSETS.tys1LogoSrc}
+              alt={BRAND_ASSETS.tys1LogoAlt}
+              width={3473}
+              height={1500}
+              loading="lazy"
+              className="mt-2 sm:mt-2.5 aspect-[3473/1500] h-auto w-[min(78vw,290px)] sm:w-[340px] lg:w-[390px] max-w-full object-contain select-none drop-shadow-[0_10px_28px_rgba(4,16,38,0.68)]"
+            />
+          </div>
 
-              <dl className="mt-8 grid grid-cols-2 border-t border-[var(--border-hairline)] sm:mt-10">
-                {TYS1_RECAP_CONTENT.stats.map((stat, idx) => {
-                  const isTop = idx < 2;
-                  const isLeft = idx % 2 === 0;
-                  return (
-                    <div
-                      key={stat.label}
-                      className={`py-5 sm:py-6 ${isTop ? 'border-b border-[var(--border-hairline)]' : ''} ${
-                        isLeft
-                          ? 'border-r border-[var(--border-hairline)] pr-4 sm:pr-6'
-                          : 'pl-4 sm:pl-6'
-                      }`}
-                    >
-                      <dt className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">
-                        {stat.label}
-                      </dt>
-                      <dd className="mt-2 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-                        <span className="font-display tabular-nums text-xl min-[400px]:text-2xl sm:text-3xl lg:text-[34px] font-extrabold leading-none tracking-[-0.02em] bg-gradient-to-b from-white via-[#d9f7e9] to-[#6fe7c9] bg-clip-text text-transparent">
-                          {stat.value}
-                        </span>
-                        {stat.unit && (
-                          <span className="text-xs sm:text-sm font-semibold text-[var(--text-secondary)]">
-                            {stat.unit}
-                          </span>
-                        )}
-                      </dd>
-                    </div>
-                  );
-                })}
-              </dl>
-            </div>
-
-            {/* Thin-bordered 4:5 portrait photo frame */}
-            <div className="lg:col-span-5">
+          {/* Mobile & Tablet (< lg): horizontal 3-column logo-colored metrics above poster */}
+          <dl className="mt-8 grid grid-cols-[0.82fr_1.36fr_0.82fr] sm:mt-10 sm:grid-cols-3 lg:hidden">
+            {TYS1_RECAP_CONTENT.stats.map((stat, idx) => (
               <div
-                role="img"
-                aria-label={BRAND_ASSETS.tys1RecapPhotoAlt}
-                className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[var(--radius-panel)] border border-[var(--border-strong)] bg-[#041026]/22 lg:max-w-none"
+                key={stat.label}
+                className={`relative flex flex-col items-center justify-start px-1.5 py-2 text-center sm:px-5 ${
+                  idx > 0 ? 'border-l border-white/22' : ''
+                }`}
               >
-                {BRAND_ASSETS.tys1RecapPhotoSrc && (
-                  <img
-                    src={BRAND_ASSETS.tys1RecapPhotoSrc}
-                    alt={BRAND_ASSETS.tys1RecapPhotoAlt}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                )}
+                <dt className="order-2 mt-1 sm:mt-1.5 text-center">
+                  <span className="block font-display text-[10px] min-[380px]:text-[11px] sm:text-sm font-extrabold uppercase leading-[1.28] tracking-[0.02em] text-white">
+                    {stat.label}
+                  </span>
+                  {stat.note && (
+                    <span className="mt-0.5 block text-[10px] sm:text-xs font-medium leading-[1.25] text-white/80">
+                      {stat.note}
+                    </span>
+                  )}
+                </dt>
+                <dd
+                  className={`order-1 flex min-h-[2.4rem] sm:min-h-[3.5rem] items-center justify-center whitespace-nowrap font-display tabular-nums font-extrabold leading-[0.95] tracking-[-0.03em] bg-gradient-to-b ${
+                    TYS1_STAT_GRADIENTS[idx]
+                  } bg-clip-text text-transparent drop-shadow-[0_6px_24px_rgba(4,16,38,0.55)] ${
+                    stat.compact
+                      ? 'text-[17px] min-[390px]:text-[19px] sm:text-[26px] md:text-[32px]'
+                      : 'text-[30px] min-[390px]:text-[34px] sm:text-5xl'
+                  }`}
+                >
+                  {stat.value}
+                </dd>
               </div>
+            ))}
+          </dl>
+
+          {/* Cinematic Stage: Poster dead-center on desktop with metrics anchored around it & tilted signpost tucked at bottom-right */}
+          <div className="mt-10 flex justify-center sm:mt-12 lg:mt-14 lg:pb-6">
+            {/* Mobile/Tablet flex layout; Desktop switches to dead-center relative poster anchor */}
+            <div className="relative flex w-full max-w-[540px] items-end justify-center lg:block lg:w-[340px] lg:max-w-none xl:w-[390px]">
+              {/* Desktop Left-Top: 60+ (label right-aligned with digits '60', hanging '+') */}
+              {(() => {
+                const s0 = splitStatValue(TYS1_RECAP_CONTENT.stats[0].value);
+                return (
+                  <dl className="hidden lg:flex lg:flex-col lg:items-end lg:text-right lg:absolute lg:right-[calc(100%+58px)] xl:right-[calc(100%+78px)] lg:top-[13%] z-20">
+                    <dt className="order-2 mt-1 font-display text-sm xl:text-base font-extrabold uppercase leading-[1.25] tracking-[0.04em] text-white whitespace-nowrap">
+                      {TYS1_RECAP_CONTENT.stats[0].label}
+                    </dt>
+                    <dd className="order-1 relative inline-flex whitespace-nowrap font-display tabular-nums text-[72px] xl:text-[94px] font-extrabold leading-[0.88] tracking-[-0.04em] drop-shadow-[0_10px_28px_rgba(4,16,38,0.68)]">
+                      <span className={`bg-gradient-to-b ${TYS1_STAT_GRADIENTS[0]} bg-clip-text text-transparent`}>
+                        {s0.main}
+                      </span>
+                      {s0.suffix && (
+                        <span
+                          className={`absolute left-full top-0 bg-gradient-to-b ${TYS1_STAT_GRADIENTS[0]} bg-clip-text text-transparent`}
+                        >
+                          {s0.suffix}
+                        </span>
+                      )}
+                    </dd>
+                  </dl>
+                );
+              })()}
+
+              {/* Desktop Left-Bottom: 400+ (label right-aligned with digits '400', hanging '+') */}
+              {(() => {
+                const s2 = splitStatValue(TYS1_RECAP_CONTENT.stats[2].value);
+                return (
+                  <dl className="hidden lg:flex lg:flex-col lg:items-end lg:text-right lg:absolute lg:right-[calc(100%+58px)] xl:right-[calc(100%+78px)] lg:bottom-[10%] z-20">
+                    <dt className="order-2 mt-1 font-display text-sm xl:text-base font-extrabold uppercase leading-[1.25] tracking-[0.04em] text-white whitespace-nowrap">
+                      {TYS1_RECAP_CONTENT.stats[2].label}
+                    </dt>
+                    <dd className="order-1 relative inline-flex whitespace-nowrap font-display tabular-nums text-[72px] xl:text-[94px] font-extrabold leading-[0.88] tracking-[-0.04em] drop-shadow-[0_10px_28px_rgba(4,16,38,0.68)]">
+                      <span className={`bg-gradient-to-b ${TYS1_STAT_GRADIENTS[2]} bg-clip-text text-transparent`}>
+                        {s2.main}
+                      </span>
+                      {s2.suffix && (
+                        <span
+                          className={`absolute left-full top-0 bg-gradient-to-b ${TYS1_STAT_GRADIENTS[2]} bg-clip-text text-transparent`}
+                        >
+                          {s2.suffix}
+                        </span>
+                      )}
+                    </dd>
+                  </dl>
+                );
+              })()}
+
+              {/* Desktop Right-Upper Pocket: 50.000.000+ in logo blue (2 bottom lines right-aligned with digits, hanging '+') */}
+              {(() => {
+                const s1 = splitStatValue(TYS1_RECAP_CONTENT.stats[1].value);
+                return (
+                  <dl className="hidden lg:flex lg:flex-col lg:items-end lg:text-right lg:absolute lg:left-[calc(100%+18px)] xl:left-[calc(100%+24px)] lg:top-[13%] xl:top-[14%] z-20">
+                    <dt className="order-2 mt-1.5 text-right">
+                      <span className="block font-display text-sm xl:text-base font-extrabold uppercase leading-[1.25] tracking-[0.04em] text-white whitespace-nowrap">
+                        {TYS1_RECAP_CONTENT.stats[1].label}
+                      </span>
+                      {TYS1_RECAP_CONTENT.stats[1].note && (
+                        <span className="mt-0.5 block text-xs xl:text-sm font-medium leading-[1.25] text-white/85 whitespace-nowrap">
+                          {TYS1_RECAP_CONTENT.stats[1].note}
+                        </span>
+                      )}
+                    </dt>
+                    <dd className="order-1 relative inline-flex whitespace-nowrap font-display tabular-nums text-[36px] xl:text-[46px] font-extrabold leading-[0.92] tracking-[-0.03em] drop-shadow-[0_10px_28px_rgba(4,16,38,0.68)]">
+                      <span className={`bg-gradient-to-b ${TYS1_STAT_GRADIENTS[1]} bg-clip-text text-transparent`}>
+                        {s1.main}
+                      </span>
+                      {s1.suffix && (
+                        <span
+                          className={`absolute left-full top-0 bg-gradient-to-b ${TYS1_STAT_GRADIENTS[1]} bg-clip-text text-transparent`}
+                        >
+                          {s1.suffix}
+                        </span>
+                      )}
+                    </dd>
+                  </dl>
+                );
+              })()}
+
+              {/* Dead-center Poster (borderless, rounded corners) */}
+              <img
+                src={BRAND_ASSETS.tys1PosterSrc}
+                alt={BRAND_ASSETS.tys1PosterAlt}
+                width={2600}
+                height={3000}
+                loading="lazy"
+                className="relative z-10 block aspect-[2600/3000] h-auto w-[66%] shrink-0 rounded-[var(--radius-panel)] object-contain select-none drop-shadow-[0_24px_56px_rgba(2,10,28,0.88)] lg:w-full"
+              />
+
+              {/* Tilted stylized signpost aligned flush with poster bottom edge */}
+              <img
+                src={BRAND_ASSETS.tys1ElementSrc}
+                alt={BRAND_ASSETS.tys1ElementAlt}
+                width={1500}
+                height={2045}
+                loading="lazy"
+                className="pointer-events-none relative z-20 -ml-[5%] mb-0 aspect-[1500/2045] h-auto w-[34%] shrink-0 origin-bottom rotate-[7deg] object-contain select-none drop-shadow-[0_18px_36px_rgba(2,10,28,0.8)] lg:absolute lg:left-[calc(100%-26px)] lg:bottom-0 lg:ml-0 lg:w-[185px] xl:left-[calc(100%-30px)] xl:w-[215px]"
+              />
             </div>
           </div>
         </div>

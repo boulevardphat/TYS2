@@ -8,21 +8,25 @@ import type {
 } from '../types/app';
 
 export const BRAND_ASSETS = {
-  wordmarkSrc: '/brand/logo-tys2.webp',
+  wordmarkSrc: '/brand/TYS2/logo-tys2.webp',
   wordmarkAlt: '2nd THE YNSIGHT',
-  taglineSrc: '/brand/tagline-be-the-starter.webp',
+  taglineSrc: '/brand/TYS2/tagline-be-the-starter.webp',
   taglineAlt: 'Be the Starter',
-  clubLogoSrc: '/brand/logo-yhr.webp',
+  clubLogoSrc: '/brand/TYS2/logo-yhr.webp',
   clubLogoAlt: 'Logo YHR',
-  csseLogoSrc: '/brand/logo-csse.webp',
+  csseLogoSrc: '/brand/TYS2/logo-csse.webp',
   csseLogoAlt: 'Logo CSSE',
-  csseYhrBannerSrc: '/brand/Banner%20CSSE%20YHR.webp',
+  csseYhrBannerSrc: '/brand/TYS2/Banner%20CSSE%20YHR.webp',
   csseYhrBannerAlt: 'Banner CSSE & YHR',
-  tys1BannerSrc: '/brand/Banner%20TYS1.webp',
+  tys1BannerSrc: '/brand/TYS1/Banner%20TYS1.webp',
   tys1BannerAlt: 'Banner THE YNSIGHT #1 - Làm nghề cho ra tiếng',
-  tys1RecapPhotoSrc: '',
-  tys1RecapPhotoAlt: 'Hình ảnh THE YNSIGHT #1',
-  backgroundSrc: '/brand/background.webp',
+  tys1LogoSrc: '/brand/TYS1/Logo%20TYS1.webp',
+  tys1LogoAlt: 'THE YNSIGHT #1 — Làm nghề cho ra tiếng',
+  tys1PosterSrc: '/brand/TYS1/Poster%20TYS1.webp',
+  tys1PosterAlt: 'Poster THE YNSIGHT #1 — Làm nghề cho ra tiếng',
+  tys1ElementSrc: '/brand/TYS1/Element%20TYS1.webp',
+  tys1ElementAlt: 'Biển báo cách điệu THE YNSIGHT #1',
+  backgroundSrc: '/brand/TYS2/background.webp',
 };
 
 export const INITIAL_CONFIG: AppConfig = {
@@ -151,16 +155,12 @@ export const ABOUT_CONTENT = {
 };
 
 export const TYS1_RECAP_CONTENT = {
-  bannerHeading: 'Nhìn lại THE YNSIGHT #1',
-  eyebrow: 'Thành tựu mùa 1',
-  title: 'THE YNSIGHT #1 | LÀM NGHỀ CHO RA TIẾNG',
-  intro:
-    'Là chương trình đầu tiên trong Chuỗi chương trình THE YNSIGHT của CLB Nguồn Nhân Lực Trẻ, chương trình đã tạo nên một không gian đối thoại về hành trình làm nghề, gìn giữ bản sắc cá nhân và thích nghi ngay cả khi hoạt động trái ngành.',
+  bannerHeading: 'Nhìn lại THE YNSIGHT #1 — Làm nghề cho ra tiếng',
+  bannerEyebrow: 'NHÌN LẠI THE YNSIGHT #1',
   stats: [
-    { label: 'Thời gian', value: '4/2026', unit: '' },
-    { label: 'Tổng kinh phí', value: '50.000.000+', unit: 'VNĐ' },
-    { label: 'Thành viên BTC', value: '60+', unit: '' },
-    { label: 'Người tham gia', value: '400+', unit: '' },
+    { value: '60+', label: 'THÀNH VIÊN BTC', note: '', compact: false },
+    { value: '50.000.000+', label: 'TỔNG KINH PHÍ', note: 'VNĐ', compact: true },
+    { value: '400+', label: 'NGƯỜI THAM GIA', note: '', compact: false },
   ],
 };
 

@@ -282,6 +282,49 @@
 - `src/content/siteContent.ts`: thêm `tys1BannerSrc` (`/brand/Banner%20TYS1.webp`), `tys1BannerAlt`, `tys1RecapPhotoSrc`, `tys1RecapPhotoAlt` vào `BRAND_ASSETS`; bổ sung `TYS1_RECAP_CONTENT` gồm phần giới thiệu và 4 chỉ số thành tựu mùa 1 (`4/2026`, `50.000.000+ VNĐ`, `60+`, `400+`) cho tiêu đề `THE YNSIGHT #1 | LÀM NGHỀ CHO RA TIẾNG`.
 - `src/pages/MainPage.tsx`: bỏ viền ngăn `border-b` dưới khối giới thiệu `CSSE & YHR` và bỏ khung chờ cũ; nâng mục `Nhìn lại THE YNSIGHT #1` thành banner full-bleed giống `CSSE & YHR` (`h-[148px] sm:h-[210px] lg:h-[235px]`, `rounded-none`, `border-y border-[var(--border-strong)]`, lớp phủ tương phản), bố cục 2 cột bất đối xứng (`lg:col-span-7` giới thiệu + lưới chỉ số 2×2 kẻ hairline mỏng, `lg:col-span-5` khung chờ ảnh tỉ lệ `4:5` viền mảnh `border border-[var(--border-strong)]`).
 
+## Lần 40 — Turn 40 (2027-01-01)
+- `src/pages/MainPage.tsx` & `src/content/siteContent.ts`: xóa dòng nhãn nhỏ `Thành tựu mùa 1` (`TYS1_RECAP_CONTENT.eyebrow`) ở cả desktop và mobile trong mục `Nhìn lại THE YNSIGHT #1`, đồng thời bỏ khoảng đệm `mt-2.5` trên thẻ `<h3>` tiêu đề ngay bên dưới.
+
+## Lần 41 — Turn 41 (2027-01-01)
+- `src/content/siteContent.ts` (`TYS1_RECAP_CONTENT`): bỏ đoạn `intro`, tách tiêu đề 2 dòng (`Nhìn lại THE YNSIGHT #1` / `LÀM NGHỀ CHO RA TIẾNG`), rút gọn còn đúng 3 chỉ số (`60+` THÀNH VIÊN BTC, `50M+` TỔNG KINH PHÍ / VNĐ, `400+` NGƯỜI THAM GIA).
+- `src/pages/MainPage.tsx`: thiết kế lại mục `Nhìn lại THE YNSIGHT #1` thành **1 zone banner full-bleed duy nhất** nền ảnh `/brand/Banner%20TYS1.webp` kèm lớp phủ tối cobalt tăng độ tương phản (`rgba(4,16,38,0.72–0.82)`). Bỏ đoạn giới thiệu, lưới 2×2 cũ và khung chờ ảnh `4:5`. Tiêu đề 2 dòng căn trái trên desktop (`md:text-left`), căn giữa trên mobile (`text-center`); 3 chỉ số cỡ lớn phủ gradient thương hiệu TYS2 (trắng → `#d9f7e9` → `#6fe7c9`) kèm nhãn in hoa trắng, chia cột bằng đường mảnh dọc trên tablet/desktop (`sm:grid-cols-3 sm:border-l`) và xếp dọc chia vạch ngang trên mobile.
+
+## Lần 42 — Turn 42 (2027-01-01)
+- `src/content/siteContent.ts`: đổi `50M+` thành `50.000.000+` (viết đầy đủ, gắn cờ `compact: true`).
+- `src/pages/MainPage.tsx`:
+  - Giãn khoảng cách dòng & line-height tiêu đề 2 dòng để không bị dính dấu tiếng Việt (`LẠI` / `NGHỀ` / `TIẾNG`): dòng 1 `leading-[1.45]`, dòng 2 `mt-2.5 sm:mt-3.5 lg:mt-4 leading-[1.35]`, nhãn số liệu `leading-[1.35]`.
+  - Đưa 3 số liệu nằm ngang chia vạch dọc trên **cả mobile** (`grid-cols-[0.82fr_1.36fr_0.82fr] sm:grid-cols-3`, `border-l border-white/22`), giảm cỡ chữ riêng cho `50.000.000+` (`text-[17px]` → `lg:text-[40px]`, `whitespace-nowrap`) và cố định `min-h` căn giữa dọc để 3 nhãn nằm thẳng hàng ngang.
+
+## Lần 43 — Turn 43 (2027-01-01)
+- `src/content/siteContent.ts` & `src/components/layout/FlutedGlassBg.tsx`: cập nhật toàn bộ đường dẫn tài sản sang cấu trúc thư mục mới `/brand/TYS2/*` và bổ sung bộ tài sản `/brand/TYS1/*` (`Logo%20TYS1.webp` `3473×1500`, `Poster%20TYS1.webp` `2600×3000`, `Element%20TYS1.webp` `1500×2045`).
+- `src/pages/MainPage.tsx`: trong zone banner `Nhìn lại THE YNSIGHT #1`:
+  - Thay tiêu đề chữ 2 dòng bằng ảnh logo `/brand/TYS1/Logo%20TYS1.webp` (`aspect-[3473/1500]`, căn giữa mobile / căn trái desktop, giữ `<h2>` ẩn `sr-only` cho khả năng truy cập).
+  - Thêm khung viền poster `/brand/TYS1/Poster%20TYS1.webp` (`aspect-[2600/3000]`) ngay dưới 3 số liệu, kèm biển báo cách điệu `/brand/TYS1/Element%20TYS1.webp` (`aspect-[1500/2045]`) đặt cạnh phải, nghiêng nhẹ `rotate-[6deg]` và chồng nhẹ mép phải poster (`-ml-[7%] lg:-ml-12`) để không che mất nội dung chính.
+
+## Lần 44 — Turn 44 (2027-01-01)
+- `src/content/siteContent.ts`: bổ sung lại dòng tiêu đề `bannerEyebrow: 'NHÌN LẠI THE YNSIGHT #1'`.
+- `src/pages/MainPage.tsx`:
+  - Bỏ hoàn toàn khung viền, nền hộp và padding quanh `Poster TYS1.webp`, chỉ giữ bóng đổ nổi mềm (`drop-shadow`).
+  - Thêm lại dòng `NHÌN LẠI THE YNSIGHT #1` phía trên `Logo TYS1.webp` (`leading-[1.45]` thoáng dấu tiếng Việt) và **căn giữa trên cả desktop lẫn mobile**.
+  - Phối lại 3 số liệu theo 3 tông màu chủ đạo trong logo TYS1 (`làm cho` vàng `#fff7b2→#ffe055→#f4b41a`, `NGHỀ` cam `#ffe5a3→#ffab36→#f27813`, `RA TIẾNG` đỏ cam `#ffc9b0→#ff704d→#e64428`).
+  - **Desktop (`lg+`)**: bố cục cinematic 3 cột bất đối xứng bao quanh poster + biển báo nghiêng (`60+` trên-trái, `400+` dưới-trái, `50.000.000+` bên phải cân đối với biển báo phía dưới); **Mobile/Tablet (`< lg`)**: giữ hàng ngang 3 số liệu chia vạch dọc phía trên poster và biển báo.
+
+## Lần 45 — Turn 45 (2027-01-01)
+- `src/pages/MainPage.tsx`:
+  - Bo tròn lại `Poster TYS1.webp` (`rounded-[var(--radius-panel)]`, vẫn không đóng khung viền).
+  - Chuyển dòng `NHÌN LẠI THE YNSIGHT #1` sang cùng font/kiểu chữ với tiêu đề đơn vị tổ chức (`font-display font-extrabold uppercase tracking-tight text-[var(--text-primary)]`, cỡ `text-lg sm:text-xl lg:text-2xl`).
+  - **Căn poster đúng chính giữa màn hình trên desktop (`lg+`)**: định vị biển báo nghiêng và 3 số liệu theo cạnh của poster bằng `absolute` để poster không còn bị đẩy sang trái; giảm độ chồng mép biển báo (`left-[calc(100%-26px)] xl:left-[calc(100%-30px)]`, mobile `-ml-[5%]`) để không che mất chữ `MINHTINHDAY`.
+  - Phóng lớn số liệu (`60+`, `400+` lên `78px/98px`, `50.000.000+` lên `36px/46px`), kéo sát dòng nhãn (`leading-[0.88–0.92] mt-1`), đưa cụm `50.000.000+` sát vào khoảng trống phía trên biển báo cạnh phải poster và căn lề phải 2 dòng `TỔNG KINH PHÍ` / `VNĐ` theo số `50.000.000+`.
+
+## Lần 46 — Turn 46 (2027-01-01)
+- `src/pages/MainPage.tsx`:
+  - Đổi màu số **`50.000.000+`** sang tông xanh dương lấy từ nền sao logo TYS1 (`from-[#e6f1ff] via-[#7eb6ff] to-[#3478f6]`) để nổi bật tương phản trên nền tối và ngay phía trên biển báo đỏ.
+  - Nhích biển báo nghiêng lên thẳng hàng cạnh dưới poster (`lg:bottom-0`, mobile `mb-0`, đổi điểm xoay sang `origin-bottom`).
+  - Căn quang học (optical alignment) các dòng phụ trên desktop bằng kỹ thuật tách dấu **`+` treo ngoài** (`position: absolute; left: 100%`) để mép phải của các dòng nhãn căn thẳng tuyệt đối với **số** (`60`, `400`, `50.000.000`) thay vì dấu cộng.
+
+## Lần 47 — Turn 47 (2027-01-01)
+- `src/content/siteContent.ts`: cập nhật đường dẫn `tys1BannerSrc` sang thư mục mới `/brand/TYS1/Banner%20TYS1.webp`.
+
 
 
 
