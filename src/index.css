@@ -221,70 +221,6 @@
   animation: tys2-mobile-glow-breathe 4.8s ease-in-out infinite;
 }
 
-/* Desktop backlit eclipse rim ("đèn hắt sau cái đĩa") */
-@keyframes tys2-eclipse-rotate {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-.tys2-eclipse-halo {
-  position: relative;
-  border-radius: 9999px;
-}
-
-.tys2-eclipse-halo::before {
-  content: '';
-  position: absolute;
-  inset: -12%;
-  border-radius: 9999px;
-  background: conic-gradient(
-    from 0deg,
-    rgba(112, 242, 243, 0.02) 0deg,
-    rgba(112, 242, 243, 0.14) 65deg,
-    rgba(217, 247, 233, 0.58) 124deg,
-    rgba(255, 255, 255, 0.82) 146deg,
-    rgba(111, 231, 201, 0.48) 174deg,
-    rgba(26, 102, 164, 0.12) 228deg,
-    rgba(112, 242, 243, 0.02) 360deg
-  );
-  filter: blur(42px);
-  opacity: 0.68;
-  mix-blend-mode: screen;
-  animation: tys2-eclipse-rotate 11s linear infinite;
-}
-
-.tys2-eclipse-halo::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  padding: 2.5px;
-  background: conic-gradient(
-    from 0deg,
-    rgba(112, 242, 243, 0.05) 0deg,
-    rgba(112, 242, 243, 0.24) 80deg,
-    rgba(235, 255, 250, 0.94) 142deg,
-    rgba(112, 242, 243, 0.72) 170deg,
-    rgba(111, 231, 201, 0.18) 222deg,
-    rgba(112, 242, 243, 0.04) 360deg
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  filter: blur(0.6px);
-  opacity: 0.8;
-  mix-blend-mode: screen;
-  animation: tys2-eclipse-rotate 11s linear infinite;
-}
-
 /* TYS1 signpost realistic idle wind sway anchored at base */
 @keyframes tys2-signpost-breeze {
   0%, 100% {
@@ -859,32 +795,48 @@
   }
 }
 
+.tys2-roadmap-backlight-svg {
+  filter: blur(9px);
+  mix-blend-mode: screen;
+}
+
+.tys2-roadmap-rim-svg {
+  filter: drop-shadow(0 0 5px rgba(112, 242, 243, 0.9));
+  mix-blend-mode: screen;
+}
+
 .tys2-roadmap-comet {
   animation: tys2-roadmap-comet-flow 5.4s linear 950ms infinite both;
 }
 
-.tys2-roadmap-comet-wide {
-  stroke-dasharray: 14 130;
-  --comet-start: 14;
+.tys2-roadmap-comet-spill {
+  stroke-dasharray: 18 130;
+  --comet-start: 18;
   --comet-end: -100;
 }
 
+.tys2-roadmap-comet-bloom {
+  stroke-dasharray: 13 130;
+  --comet-start: 13;
+  --comet-end: -105;
+}
+
 .tys2-roadmap-comet-mid {
-  stroke-dasharray: 8.5 130;
-  --comet-start: 8.5;
-  --comet-end: -105.5;
+  stroke-dasharray: 11 130;
+  --comet-start: 11;
+  --comet-end: -107;
 }
 
 .tys2-roadmap-comet-core {
-  stroke-dasharray: 4 130;
-  --comet-start: 4;
-  --comet-end: -110;
+  stroke-dasharray: 7 130;
+  --comet-start: 7;
+  --comet-end: -111;
 }
 
 /* Mobile & Menu: synchronized sequential alternating rim handoff (1 → 2 → 3 → 4) */
 @keyframes tys2-relay-0 {
   0% {
-    stroke-dashoffset: var(--relay-start, 32);
+    stroke-dashoffset: var(--relay-start, 42);
     opacity: 0;
   }
   3% {
@@ -902,7 +854,7 @@
 
 @keyframes tys2-relay-1 {
   0%, 19% {
-    stroke-dashoffset: var(--relay-start, 32);
+    stroke-dashoffset: var(--relay-start, 42);
     opacity: 0;
   }
   22% {
@@ -920,7 +872,7 @@
 
 @keyframes tys2-relay-2 {
   0%, 40% {
-    stroke-dashoffset: var(--relay-start, 32);
+    stroke-dashoffset: var(--relay-start, 42);
     opacity: 0;
   }
   43% {
@@ -938,7 +890,7 @@
 
 @keyframes tys2-relay-3 {
   0%, 61% {
-    stroke-dashoffset: var(--relay-start, 32);
+    stroke-dashoffset: var(--relay-start, 42);
     opacity: 0;
   }
   64% {
@@ -954,22 +906,28 @@
   }
 }
 
-.tys2-roadmap-relay-wide {
-  stroke-dasharray: 34 140;
-  --relay-start: 34;
+.tys2-roadmap-relay-spill {
+  stroke-dasharray: 42 150;
+  --relay-start: 42;
   --relay-end: -100;
 }
 
+.tys2-roadmap-relay-bloom {
+  stroke-dasharray: 32 150;
+  --relay-start: 32;
+  --relay-end: -110;
+}
+
 .tys2-roadmap-relay-mid {
-  stroke-dasharray: 22 140;
-  --relay-start: 22;
-  --relay-end: -112;
+  stroke-dasharray: 28 150;
+  --relay-start: 28;
+  --relay-end: -114;
 }
 
 .tys2-roadmap-relay-core {
-  stroke-dasharray: 11 140;
-  --relay-start: 11;
-  --relay-end: -123;
+  stroke-dasharray: 18 150;
+  --relay-start: 18;
+  --relay-end: -124;
 }
 
 .tys2-relay-step-0 {

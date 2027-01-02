@@ -29,36 +29,30 @@ export const FlutedGlassBg: React.FC<FlutedGlassBgProps> = ({
         className="absolute inset-0 h-full w-full object-cover object-center select-none"
       />
 
-      {/* Desktop soft-light atmospheric drift beams (never shown on mobile) */}
+      {/* Desktop soft-light atmospheric drift beams (hidden on mobile) */}
       <div
         className="tys2-softlight-beam hidden md:block absolute -left-[12%] -top-[10%] h-[82%] w-[68%]"
         style={{
           background:
-            'radial-gradient(circle at center, rgba(112, 242, 243, 0.54) 0%, rgba(111, 231, 201, 0.24) 36%, transparent 66%)',
+            'radial-gradient(circle at center, rgba(112, 242, 243, 0.62) 0%, rgba(111, 231, 201, 0.28) 38%, transparent 68%)',
         }}
       />
       <div
         className="tys2-softlight-beam-alt hidden md:block absolute -bottom-[14%] -right-[8%] h-[76%] w-[64%]"
         style={{
           background:
-            'radial-gradient(circle at center, rgba(72, 182, 230, 0.44) 0%, rgba(111, 231, 201, 0.18) 38%, transparent 66%)',
+            'radial-gradient(circle at center, rgba(72, 182, 230, 0.50) 0%, rgba(111, 231, 201, 0.20) 40%, transparent 68%)',
         }}
       />
 
-      {/* Desktop: backlit eclipse disc rim glow ("đèn hắt sau cái đĩa") behind main focal zone */}
+      {/* Ambient glow */}
       {(isHero || isMain) && (
         <>
-          <div
-            className="hidden md:block absolute left-1/2 top-[44%] aspect-square w-[min(62vw,560px)] -translate-x-1/2 -translate-y-1/2"
-          >
-            <div className="tys2-eclipse-halo h-full w-full" />
-          </div>
-
           <div
             className="tys2-idle-glow hidden md:block absolute left-1/2 top-[44%] aspect-square w-[min(78vw,680px)] -translate-y-1/2"
             style={{
               background:
-                'radial-gradient(circle at center, rgba(112, 242, 243, 0.28) 0%, rgba(111, 231, 201, 0.13) 34%, rgba(26, 102, 164, 0.05) 52%, transparent 68%)',
+                'radial-gradient(circle at center, rgba(112, 242, 243, 0.34) 0%, rgba(111, 231, 201, 0.16) 36%, rgba(26, 102, 164, 0.06) 54%, transparent 70%)',
             }}
           />
 

@@ -442,30 +442,83 @@ export const RoadmapTimeline: React.FC<RoadmapTimelineProps> = ({
         })}
       </ol>
 
-      {/* Desktop/Tablet: continuous soft-light comet gliding seamlessly 1 → 2 → 3 → 4 around every rim */}
+      {/* Behind-the-disc blurred backlight spill (Desktop/Tablet continuous C1 circuit) */}
       {!isMenu && geometry && isLit && (
         <svg
           aria-hidden="true"
           viewBox={`0 0 ${geometry.width} ${geometry.height}`}
-          className="pointer-events-none absolute inset-0 z-30 hidden h-full w-full md:block"
-          style={{ mixBlendMode: 'screen' }}
+          className="tys2-roadmap-backlight-svg pointer-events-none absolute inset-0 z-[5] hidden h-full w-full md:block"
         >
           <path
             d={geometry.continuousPath}
             fill="none"
             pathLength={100}
-            stroke="rgba(112, 242, 243, 0.28)"
-            strokeWidth={13}
+            stroke="rgba(112, 242, 243, 0.68)"
+            strokeWidth={28}
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="tys2-roadmap-comet tys2-roadmap-comet-wide"
+            className="tys2-roadmap-comet tys2-roadmap-comet-spill"
           />
           <path
             d={geometry.continuousPath}
             fill="none"
             pathLength={100}
-            stroke="rgba(111, 231, 201, 0.62)"
-            strokeWidth={5.5}
+            stroke="rgba(225, 255, 248, 0.88)"
+            strokeWidth={14}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="tys2-roadmap-comet tys2-roadmap-comet-bloom"
+          />
+        </svg>
+      )}
+
+      {/* Behind-the-disc blurred backlight spill (Mobile & Menu sequential relay) */}
+      {geometry && isLit && (
+        <svg
+          aria-hidden="true"
+          viewBox={`0 0 ${geometry.width} ${geometry.height}`}
+          className={`tys2-roadmap-backlight-svg pointer-events-none absolute inset-0 z-[5] h-full w-full ${
+            isMenu ? 'block' : 'block md:hidden'
+          }`}
+        >
+          {geometry.relayArcs.map((arc) => (
+            <g key={`spill-${arc.index}`}>
+              <path
+                d={arc.d}
+                fill="none"
+                pathLength={100}
+                stroke="rgba(112, 242, 243, 0.68)"
+                strokeWidth={isMenu ? 15 : 19}
+                strokeLinecap="round"
+                className={`tys2-roadmap-relay tys2-roadmap-relay-spill tys2-relay-step-${arc.index}`}
+              />
+              <path
+                d={arc.d}
+                fill="none"
+                pathLength={100}
+                stroke="rgba(225, 255, 248, 0.88)"
+                strokeWidth={isMenu ? 8 : 10}
+                strokeLinecap="round"
+                className={`tys2-roadmap-relay tys2-roadmap-relay-bloom tys2-relay-step-${arc.index}`}
+              />
+            </g>
+          ))}
+        </svg>
+      )}
+
+      {/* Crisp luminous rim crescent hugging the exact outer edge of each disc (Desktop/Tablet) */}
+      {!isMenu && geometry && isLit && (
+        <svg
+          aria-hidden="true"
+          viewBox={`0 0 ${geometry.width} ${geometry.height}`}
+          className="tys2-roadmap-rim-svg pointer-events-none absolute inset-0 z-30 hidden h-full w-full md:block"
+        >
+          <path
+            d={geometry.continuousPath}
+            fill="none"
+            pathLength={100}
+            stroke="rgba(112, 242, 243, 0.72)"
+            strokeWidth={6}
             strokeLinecap="round"
             strokeLinejoin="round"
             className="tys2-roadmap-comet tys2-roadmap-comet-mid"
@@ -474,8 +527,8 @@ export const RoadmapTimeline: React.FC<RoadmapTimelineProps> = ({
             d={geometry.continuousPath}
             fill="none"
             pathLength={100}
-            stroke="rgba(236, 255, 250, 0.96)"
-            strokeWidth={2.5}
+            stroke="rgba(244, 255, 253, 0.98)"
+            strokeWidth={2.75}
             strokeLinecap="round"
             strokeLinejoin="round"
             className="tys2-roadmap-comet tys2-roadmap-comet-core"
@@ -483,37 +536,23 @@ export const RoadmapTimeline: React.FC<RoadmapTimelineProps> = ({
         </svg>
       )}
 
-      {/* Mobile & Menu: alternating sequential soft-light relay around orb rims (no diagonal bridges shown) */}
+      {/* Crisp luminous rim crescent hugging the exact outer edge of each disc (Mobile & Menu) */}
       {geometry && isLit && (
         <svg
           aria-hidden="true"
           viewBox={`0 0 ${geometry.width} ${geometry.height}`}
-          className={`pointer-events-none absolute inset-0 z-30 h-full w-full ${
+          className={`tys2-roadmap-rim-svg pointer-events-none absolute inset-0 z-30 h-full w-full ${
             isMenu ? 'block' : 'block md:hidden'
           }`}
-          style={{ mixBlendMode: 'screen' }}
         >
           {geometry.relayArcs.map((arc) => (
-            <g
-              key={arc.index}
-              className="tys2-roadmap-relay-group"
-              data-step={arc.index}
-            >
+            <g key={`rim-${arc.index}`}>
               <path
                 d={arc.d}
                 fill="none"
                 pathLength={100}
-                stroke="rgba(112, 242, 243, 0.30)"
-                strokeWidth={isMenu ? 7.5 : 9}
-                strokeLinecap="round"
-                className={`tys2-roadmap-relay tys2-roadmap-relay-wide tys2-relay-step-${arc.index}`}
-              />
-              <path
-                d={arc.d}
-                fill="none"
-                pathLength={100}
-                stroke="rgba(111, 231, 201, 0.65)"
-                strokeWidth={isMenu ? 3.5 : 4.2}
+                stroke="rgba(112, 242, 243, 0.72)"
+                strokeWidth={isMenu ? 3.8 : 4.6}
                 strokeLinecap="round"
                 className={`tys2-roadmap-relay tys2-roadmap-relay-mid tys2-relay-step-${arc.index}`}
               />
@@ -521,8 +560,8 @@ export const RoadmapTimeline: React.FC<RoadmapTimelineProps> = ({
                 d={arc.d}
                 fill="none"
                 pathLength={100}
-                stroke="rgba(236, 255, 250, 0.96)"
-                strokeWidth={isMenu ? 1.8 : 2.1}
+                stroke="rgba(244, 255, 253, 0.98)"
+                strokeWidth={isMenu ? 2 : 2.3}
                 strokeLinecap="round"
                 className={`tys2-roadmap-relay tys2-roadmap-relay-core tys2-relay-step-${arc.index}`}
               />
