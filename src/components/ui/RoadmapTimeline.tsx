@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ROUNDS_META } from '../../content/siteContent';
 import { useAppState } from '../../context/AppStateContext';
+import { useSectionInView } from '../../hooks/useSectionInView';
 import type { AppRoute, RoundMeta } from '../../types/app';
 
 interface Point {
@@ -156,6 +157,7 @@ export const RoadmapTimeline: React.FC<RoadmapTimelineProps> = ({
   const nodeRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [geometry, setGeometry] = useState<RoadmapGeometry | null>(null);
   const [isLit, setIsLit] = useState<boolean>(false);
+  const isInView = useSectionInView(containerRef, { rootMargin: '120px 0px', initialInView: !isMenu });
 
   const handleSelect = (
     target: AppRoute,
@@ -336,6 +338,7 @@ export const RoadmapTimeline: React.FC<RoadmapTimelineProps> = ({
   return (
     <div
       ref={containerRef}
+      data-inview={isMenu ? (active ? 'true' : 'false') : isInView ? 'true' : 'false'}
       className={`tys2-roadmap-stage relative mx-auto w-full ${
         isMenu ? 'tys2-roadmap-stage-menu px-2 py-2' : 'max-w-[1140px] px-2.5 py-2 sm:px-2 md:px-3 md:py-3'
       }`}

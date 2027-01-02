@@ -474,6 +474,12 @@
   - Cập nhật `buildRoadmapGeometry`: tách hai cung `180°` tiếp tuyến C1 ở **Vòng 1** và **Vòng 4** để dải sáng quét **trọn 1 vòng 360°** quanh Vòng 1 rồi mới chạy sang Vòng 2, và sau khi tới Vòng 4 cũng chạy **trọn 1 vòng 360°** rồi mới tan biến.
   - Cân chỉnh chu kỳ `tys2-roadmap-comet` (`5.4s` → `6.8s`) và độ dài vệt sáng (`spill 14 / bloom 10 / mid 9 / core 6`) cho mượt.
 
+## Lần 72 — Turn 72 (2027-01-02)
+- **Khóa cố định thanh địa chỉ & thanh công cụ trên mobile:** khóa `html, body, #root` ở `position: fixed; inset: 0; height: 100%; overflow: hidden` dưới `768px` (`src/index.css`) và chuyển cuộn trang sang khung cuộn nội bộ `#app-scroll-container` (`src/App.tsx`), giữ `<FlutedGlassBg>` cố định bên ngoài. Cập nhật `src/components/layout/Header.tsx` (lắng nghe cuộn + khóa cuộn menu trên `#app-scroll-container`) và `src/context/AppStateContext.tsx` (cuộn container về đầu trang khi chuyển route).
+- **Mobile Hoạt động nổi bật (`src/components/ui/YhrActivitiesShowcase.tsx`):** bật **`Autoplay`** (`3.2s`, `rewind`, tạm dừng khi rê chuột/ngoài màn hình) và hỗ trợ kéo/vuốt bằng chuột (`simulateTouch`, `allowTouchMove`, `touchEventsTarget="container"`, `grabCursor`, `select-none`).
+- **Tối ưu hiệu năng desktop (chỉ chạy effect khu vực đang xem):** thêm hook `src/hooks/useSectionInView.ts` (`IntersectionObserver`) để tạm dừng tự động mọi animation ngoài màn hình — Hero logo shine (`WordmarkSlot`), YHR marquee, TYS1 logo shine (`Tys1LogoSlot`), lắc biển báo TYS1, và đèn hắt/glow Lộ trình (`RoadmapTimeline`) — kèm tiết lưu `mousemove` bằng `requestAnimationFrame` trong `src/App.tsx`.
+- **Tải trước tài nguyên (`index.html`, `src/lib/preloadAssets.ts`, `src/App.tsx`, `src/components/layout/FlutedGlassBg.tsx`, `src/components/layout/BrandSlot.tsx`, `src/pages/MainPage.tsx`):** thêm `<link rel="preload" as="image">` cho ảnh nền/logo/tagline đầu trang (`fetchpriority="high"`), `loading="eager" decoding="async"`, và trình preload nền khi trình duyệt rảnh (`requestIdleCallback`) cho toàn bộ ảnh thương hiệu & hoạt động.
+
 
 
 

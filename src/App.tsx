@@ -18,6 +18,7 @@ import { InterviewPage } from './pages/InterviewPage';
 import { AssessmentPage } from './pages/AssessmentPage';
 import { FinalPage } from './pages/FinalPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { preloadBrandAssets } from './lib/preloadAssets';
 
 const AppShell: React.FC = () => {
   const { route } = useAppState();
@@ -25,21 +26,41 @@ const AppShell: React.FC = () => {
   const [pointerPos, setPointerPos] = useState<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
+    preloadBrandAssets();
+  }, []);
+
+  useEffect(() => {
     if (!isMain) {
       setPointerPos(null);
       return;
     }
 
+    let rafId: number | null = null;
+    let latest: { x: number; y: number } | null = null;
+
     const handleMouseMove = (e: MouseEvent) => {
-      setPointerPos({ x: e.clientX, y: e.clientY });
+      latest = { x: e.clientX, y: e.clientY };
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        if (latest) setPointerPos(latest);
+      });
     };
     const handleMouseLeave = () => {
+      latest = null;
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
       setPointerPos(null);
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
     return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);
     };
@@ -98,14 +119,17 @@ const AppShell: React.FC = () => {
 
   return (
     <>
-      <div className="relative z-30">
-        <InAppBrowserBanner />
-      </div>
-      <div className="relative flex min-h-[var(--locked-vh,100svh)] w-full flex-col overflow-x-clip">
-        <FlutedGlassBg
-          variant={isMain ? 'main' : 'subtle'}
-          pointerPos={isMain ? pointerPos : null}
-        />
+      <FlutedGlassBg
+        variant={isMain ? 'main' : 'subtle'}
+        pointerPos={isMain ? pointerPos : null}
+      />
+      <div
+        id="app-scroll-container"
+        className="tys2-scroll-root relative z-10 flex w-full flex-col overflow-x-clip max-md:fixed max-md:inset-0 max-md:h-full max-md:overflow-y-auto max-md:overscroll-y-contain max-md:[-webkit-overflow-scrolling:touch] md:min-h-[var(--locked-vh,100svh)]"
+      >
+        <div className="relative z-30">
+          <InAppBrowserBanner />
+        </div>
         <Header />
         <main className="relative z-10 min-w-0 flex-1 overflow-x-clip">{renderPage()}</main>
         <Footer />

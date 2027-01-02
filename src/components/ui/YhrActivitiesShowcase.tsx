@@ -1,11 +1,12 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { Swiper as SwiperInstance } from 'swiper';
-import { EffectCoverflow, Pagination } from 'swiper/modules';
+import { Autoplay, EffectCoverflow, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/effect-coverflow';
 import 'swiper/css/pagination';
 import { YHR_ACTIVITIES } from '../../content/siteContent';
+import { useSectionInView } from '../../hooks/useSectionInView';
 
 interface ActivityItem {
   id: string;
@@ -20,7 +21,8 @@ const ActivityCardFace: React.FC<{ item: ActivityItem }> = ({ item }) => (
       <img
         src={item.imageSrc}
         alt={`${item.title} — ${item.year}`}
-        loading="lazy"
+        loading="eager"
+        decoding="async"
         draggable={false}
         className="h-full w-full object-cover object-center select-none"
       />
@@ -38,9 +40,21 @@ const ActivityCardFace: React.FC<{ item: ActivityItem }> = ({ item }) => (
 
 export const YhrActivitiesShowcase: React.FC = () => {
   const items = YHR_ACTIVITIES.items;
+  const sectionRef = useRef<HTMLElement>(null);
   const swiperRef = useRef<SwiperInstance | null>(null);
   const c2cIndex = Math.max(0, items.findIndex((item) => item.id === 'yhr-c2c'));
   const [activeIndex, setActiveIndex] = useState<number>(c2cIndex);
+  const isInView = useSectionInView(sectionRef, { rootMargin: '120px 0px' });
+
+  useEffect(() => {
+    const swiper = swiperRef.current;
+    if (!swiper || !swiper.autoplay) return;
+    if (isInView) {
+      swiper.autoplay.start();
+    } else {
+      swiper.autoplay.stop();
+    }
+  }, [isInView]);
 
   const handleMobileSelect = (index: number) => {
     if (index !== activeIndex) {
@@ -50,6 +64,8 @@ export const YhrActivitiesShowcase: React.FC = () => {
 
   return (
     <section
+      ref={sectionRef}
+      data-inview={isInView ? 'true' : 'false'}
       aria-label={YHR_ACTIVITIES.heading}
       className="w-full overflow-x-clip pb-12 sm:pb-16 lg:pb-20"
     >
@@ -59,11 +75,20 @@ export const YhrActivitiesShowcase: React.FC = () => {
         </h2>
       </div>
 
-      {/* Mobile: Swiper 3D EffectCoverflow centered initially on C2C */}
-      <div className="w-full overflow-hidden md:hidden">
+      {/* Mobile: Swiper 3D EffectCoverflow centered initially on C2C with autoplay & mouse drag support */}
+      <div className="w-full select-none overflow-hidden md:hidden">
         <Swiper
           effect="coverflow"
           grabCursor
+          simulateTouch
+          allowTouchMove
+          touchEventsTarget="container"
+          rewind
+          autoplay={{
+            delay: 3200,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }}
           slidesPerView="auto"
           centeredSlides
           initialSlide={c2cIndex}
@@ -83,7 +108,7 @@ export const YhrActivitiesShowcase: React.FC = () => {
           onSlideChange={(instance) => {
             setActiveIndex(instance.activeIndex);
           }}
-          modules={[EffectCoverflow, Pagination]}
+          modules={[EffectCoverflow, Pagination, Autoplay]}
           className="yhr-activity-swiper"
         >
           {items.map((item, index) => (

@@ -26,10 +26,12 @@ export const PartnerLogoSlot: React.FC<PartnerLogoSlotProps> = ({ variant }) => 
 
 interface WordmarkSlotProps {
   size?: 'hero' | 'compact' | 'badge' | 'footer';
+  active?: boolean;
 }
 
 export const WordmarkSlot: React.FC<WordmarkSlotProps> = ({
   size = 'hero',
+  active = true,
 }) => {
   if (size === 'compact') {
     return (
@@ -66,14 +68,18 @@ export const WordmarkSlot: React.FC<WordmarkSlotProps> = ({
       <img
         src={BRAND_ASSETS.wordmarkSrc}
         alt={BRAND_ASSETS.wordmarkAlt}
+        loading="eager"
+        decoding="async"
+        fetchPriority="high"
         className="block h-full w-full object-contain select-none"
       />
-      <svg
-        viewBox="0 0 2219 1675"
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full"
-        preserveAspectRatio="xMidYMid meet"
-      >
+      {active && (
+        <svg
+          viewBox="0 0 2219 1675"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          preserveAspectRatio="xMidYMid meet"
+        >
         <defs>
           <mask
             id="tys2-wordmark-alpha-mask"
@@ -136,6 +142,7 @@ export const WordmarkSlot: React.FC<WordmarkSlotProps> = ({
           </g>
         </g>
       </svg>
+      )}
     </span>
   );
 };
@@ -144,7 +151,10 @@ export const WordmarkSlot: React.FC<WordmarkSlotProps> = ({
  * TYS1 recap logo with inline SVG alpha-masked shine sweep matching the TYS2 hero logo technique,
  * tuned to TYS1's warm yellow / crisp white / ice-blue / coral-red palette.
  */
-export const Tys1LogoSlot: React.FC<{ className?: string }> = ({ className = '' }) => {
+export const Tys1LogoSlot: React.FC<{ className?: string; active?: boolean }> = ({
+  className = '',
+  active = true,
+}) => {
   return (
     <span
       className={`relative inline-block leading-none aspect-[3473/1500] w-[min(78vw,290px)] sm:w-[340px] lg:w-[390px] max-w-full drop-shadow-[0_10px_28px_rgba(4,16,38,0.68)] ${className}`}
@@ -154,63 +164,67 @@ export const Tys1LogoSlot: React.FC<{ className?: string }> = ({ className = '' 
         alt={BRAND_ASSETS.tys1LogoAlt}
         width={3473}
         height={1500}
+        loading="eager"
+        decoding="async"
         className="block h-full w-full object-contain select-none"
       />
-      <svg
-        viewBox="0 0 3473 1500"
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full"
-        style={{ mixBlendMode: 'soft-light' }}
-        preserveAspectRatio="xMidYMid meet"
-      >
-        <defs>
-          <mask
-            id="tys1-logo-alpha-mask"
-            maskUnits="userSpaceOnUse"
-            x="0"
-            y="0"
-            width="3473"
-            height="1500"
-            style={{ maskType: 'alpha' }}
-          >
-            <image
-              href={BRAND_ASSETS.tys1LogoSrc}
+      {active && (
+        <svg
+          viewBox="0 0 3473 1500"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          style={{ mixBlendMode: 'soft-light' }}
+          preserveAspectRatio="xMidYMid meet"
+        >
+          <defs>
+            <mask
+              id="tys1-logo-alpha-mask"
+              maskUnits="userSpaceOnUse"
               x="0"
               y="0"
               width="3473"
               height="1500"
-              preserveAspectRatio="xMidYMid meet"
-            />
-          </mask>
+              style={{ maskType: 'alpha' }}
+            >
+              <image
+                href={BRAND_ASSETS.tys1LogoSrc}
+                x="0"
+                y="0"
+                width="3473"
+                height="1500"
+                preserveAspectRatio="xMidYMid meet"
+              />
+            </mask>
 
-          <linearGradient id="tys1-softlight-white" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
-            <stop offset="28%" stopColor="#ffffff" stopOpacity="0.18" />
-            <stop offset="50%" stopColor="#ffffff" stopOpacity="0.62" />
-            <stop offset="72%" stopColor="#ffffff" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-          </linearGradient>
-        </defs>
+            <linearGradient id="tys1-softlight-white" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
+              <stop offset="28%" stopColor="#ffffff" stopOpacity="0.18" />
+              <stop offset="50%" stopColor="#ffffff" stopOpacity="0.62" />
+              <stop offset="72%" stopColor="#ffffff" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            </linearGradient>
+          </defs>
 
-        <g mask="url(#tys1-logo-alpha-mask)">
-          <g>
-            <g transform="skewX(-22)">
-              <rect x="-1350" y="-250" width="1200" height="2000" fill="url(#tys1-softlight-white)" />
+          <g mask="url(#tys1-logo-alpha-mask)">
+            <g>
+              <g transform="skewX(-22)">
+                <rect x="-1350" y="-250" width="1200" height="2000" fill="url(#tys1-softlight-white)" />
+              </g>
+              <animateTransform
+                attributeName="transform"
+                type="translate"
+                from="0 0"
+                to="5800 0"
+                dur="4.2s"
+                repeatCount="indefinite"
+                calcMode="spline"
+                keyTimes="0;0.74;1"
+                keySplines="0.32 0.08 0.38 1;0 0 1 1"
+              />
             </g>
-            <animateTransform
-              attributeName="transform"
-              type="translate"
-              from="0 0"
-              to="5800 0"
-              dur="4.2s"
-              repeatCount="indefinite"
-              calcMode="spline"
-              keyTimes="0;0.74;1"
-              keySplines="0.32 0.08 0.38 1;0 0 1 1"
-            />
           </g>
-        </g>
-      </svg>
+        </svg>
+      )}
     </span>
   );
 };

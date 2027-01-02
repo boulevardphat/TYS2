@@ -194,6 +194,11 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           }
           setRoute('/main');
           window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+          document.getElementById('app-scroll-container')?.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: 'instant' as ScrollBehavior,
+          });
         }
         return;
       }
@@ -207,6 +212,11 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       }
       setRoute(target);
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+      document.getElementById('app-scroll-container')?.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: 'instant' as ScrollBehavior,
+      });
     },
     [getPhaseForRoute, pushToast, route]
   );

@@ -71,17 +71,25 @@ export const Header: React.FC = () => {
     return () => document.removeEventListener('mousedown', onDocClick);
   }, []);
 
-  // Lock body scroll and close on Escape when mobile drawer is open
+  // Lock scroll and close on Escape when mobile drawer is open
   useEffect(() => {
     if (!menuMounted) return;
     const prev = document.body.style.overflow;
+    const scrollEl = document.getElementById('app-scroll-container');
+    const prevContainerOverflow = scrollEl?.style.overflowY ?? '';
     document.body.style.overflow = 'hidden';
+    if (scrollEl) {
+      scrollEl.style.overflowY = 'hidden';
+    }
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeMobileMenu();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prev;
+      if (scrollEl) {
+        scrollEl.style.overflowY = prevContainerOverflow;
+      }
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [menuMounted]);
@@ -136,7 +144,9 @@ export const Header: React.FC = () => {
 
     evaluateLogoMode();
     const t = window.setTimeout(evaluateLogoMode, 120);
+    const scrollEl = document.getElementById('app-scroll-container');
     window.addEventListener('scroll', scheduleEvaluate, { passive: true });
+    scrollEl?.addEventListener('scroll', scheduleEvaluate, { passive: true });
     window.addEventListener('resize', scheduleEvaluate, { passive: true });
 
     return () => {
@@ -145,6 +155,7 @@ export const Header: React.FC = () => {
         window.cancelAnimationFrame(rafId);
       }
       window.removeEventListener('scroll', scheduleEvaluate);
+      scrollEl?.removeEventListener('scroll', scheduleEvaluate);
       window.removeEventListener('resize', scheduleEvaluate);
     };
   }, [route]);

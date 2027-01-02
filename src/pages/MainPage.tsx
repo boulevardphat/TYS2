@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Play } from 'lucide-react';
 import {
   ABOUT_CONTENT,
@@ -6,6 +6,7 @@ import {
   TYS1_RECAP_CONTENT,
 } from '../content/siteContent';
 import { useAppState } from '../context/AppStateContext';
+import { useSectionInView } from '../hooks/useSectionInView';
 import { PartnerLogoSlot, Tys1LogoSlot, WordmarkSlot } from '../components/layout/BrandSlot';
 import { RoadmapTimeline } from '../components/ui/RoadmapTimeline';
 import { YhrActivitiesShowcase } from '../components/ui/YhrActivitiesShowcase';
@@ -60,11 +61,18 @@ const IntroVideoFrame: React.FC = () => (
 
 export const MainPage: React.FC = () => {
   const { config, navigate } = useAppState();
+  const heroRef = useRef<HTMLElement>(null);
+  const tys1Ref = useRef<HTMLElement>(null);
+  const heroInView = useSectionInView(heroRef, { rootMargin: '80px 0px' });
+  const tys1InView = useSectionInView(tys1Ref, { rootMargin: '120px 0px', initialInView: false });
 
   return (
     <div className="w-full overflow-x-clip">
       {/* Zone 1: Full-tab viewport opening zone with background video frame */}
-      <section className="relative flex min-h-[calc(var(--locked-vh,100svh)-3.5rem)] w-full flex-col items-center justify-center overflow-hidden px-4 py-8 text-center sm:px-6 md:min-h-[calc(var(--locked-vh,100svh)-4rem)] lg:px-10">
+      <section
+        ref={heroRef}
+        className="relative flex min-h-[calc(var(--locked-vh,100svh)-3.5rem)] w-full flex-col items-center justify-center overflow-hidden px-4 py-8 text-center sm:px-6 md:min-h-[calc(var(--locked-vh,100svh)-4rem)] lg:px-10"
+      >
         {/* Background video frame (desktop behind logo; mobile behind logo + intro video) */}
         <div
           aria-hidden="true"
@@ -88,13 +96,16 @@ export const MainPage: React.FC = () => {
         <div className="relative z-10 flex w-full max-w-4xl flex-col items-center">
           <h1 className="sr-only">2nd The Ynsight</h1>
           <div data-brand-logo="hero" className="inline-flex justify-center">
-            <WordmarkSlot size="hero" />
+            <WordmarkSlot size="hero" active={heroInView} />
           </div>
 
           {config.show_tagline && (
             <img
               src={BRAND_ASSETS.taglineSrc}
               alt={BRAND_ASSETS.taglineAlt}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
               className="mt-1 sm:mt-0.5 h-auto w-[min(36vw,170px)] sm:w-[min(46vw,240px)] max-w-full object-contain select-none drop-shadow-[0_6px_20px_rgba(112,242,243,0.28)]"
             />
           )}
@@ -215,6 +226,8 @@ export const MainPage: React.FC = () => {
 
       {/* Full-bleed self-contained THE YNSIGHT #1 recap banner zone */}
       <section
+        ref={tys1Ref}
+        data-inview={tys1InView ? 'true' : 'false'}
         aria-label={TYS1_RECAP_CONTENT.bannerHeading}
         className="relative w-full overflow-hidden rounded-none border-y border-[var(--border-strong)] bg-[#041026]"
       >
@@ -235,7 +248,7 @@ export const MainPage: React.FC = () => {
             <h2 className="font-display text-lg sm:text-xl lg:text-2xl font-extrabold uppercase leading-[1.3] tracking-tight text-[var(--text-primary)] drop-shadow-[0_4px_18px_rgba(4,16,38,0.8)]">
               {TYS1_RECAP_CONTENT.bannerEyebrow}
             </h2>
-            <Tys1LogoSlot className="mt-2 sm:mt-2.5" />
+            <Tys1LogoSlot className="mt-2 sm:mt-2.5" active={tys1InView} />
           </div>
 
           {/* Mobile & Tablet (< lg): horizontal 3-column logo-colored metrics above poster */}
