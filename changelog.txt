@@ -519,3 +519,10 @@
 - **Căn giữa thanh điều hướng desktop ở đầu trang chính (`src/components/layout/Header.tsx`):** khi ở trang chính và logo hero đang hiện (`logoMode === "hidden"`), toàn bộ 6 nút mục trang chính (trừ nút profile/đăng nhập) nằm chính giữa header; khi cuộn xuống hoặc sang trang khác sẽ trượt mượt về sát bên phải cạnh nút profile/đăng nhập (tự đo chiều rộng bằng `ResizeObserver` để giữ khoảng cách đều).
 - **Menu mobile căn lề trên (`Header.tsx`):** chuyển `justify-center` sang `justify-start` (`pt-2 pb-6`) để danh sách mục bám gọn lên phía trên ngay dưới thanh tiêu đề menu.
 - **Đồng nhất logo nhỏ trên mọi trang phụ (`Header.tsx`):** đổi điều kiện `isRoundRoute` thành `!isMainRoute` (và khởi tạo `compact` thay vì `badge`) để cả 4 vòng thi lẫn trang hồ sơ `/profile` (và mọi trang ngoài trang chính) đều luôn hiển thị logo nhỏ cố định.
+
+## Lần 79 — Turn 79 (2027-01-02)
+- **Cập nhật mục Header & menu mobile (`src/content/siteContent.ts`):** bỏ nút `Hoạt động`, đổi `Lộ trình` thành **`Lộ trình TYS2`** (còn 5 mục gọn gàng: `Giới thiệu`, `CSSE & YHR`, `Nhìn lại TYS1`, `Lộ trình TYS2`, `Liên hệ`).
+- **Sửa hiệu ứng trượt nav desktop mượt 1 mạch (`src/components/layout/Header.tsx`):** thay kiểu animate kép `left` + `transform
+## Lần 79 — Turn 79 (2027-01-02)
+- **Cập nhật mục Header & menu mobile (`src/content/siteContent.ts`):** bỏ nút `Hoạt động`, đổi `Lộ trình` thành **`Lộ trình TYS2`** (còn 5 mục gọn gàng: `Giới thiệu`, `CSSE & YHR`, `Nhìn lại TYS1`, `Lộ trình TYS2`, `Liên hệ`).
+- **Sửa hiệu ứng trượt nav desktop mượt 1 mạch (`src/components/layout/Header.tsx`):** thay kiểu animate kép `left` + `transform%` (gây lệch trái rồi mới kéo phải) sang chỉ animate duy nhất `transform: translate3d(Xpx, -50%, 0)` dựa trên tọa độ pixel `centerX`/`rightX` đo qua `ResizeObserver`, giữ nguyên `left: 0` để trượt thẳng 1 chiều mượt mà từ giữa sang phải và ngược lại.

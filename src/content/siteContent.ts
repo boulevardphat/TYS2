@@ -114,10 +114,9 @@ export const ROUNDS_META: RoundMeta[] = [
 export const MAIN_NAV_SECTIONS = [
   { id: 'gioi-thieu', index: '01', label: 'Giới thiệu' },
   { id: 'don-vi-to-chuc', index: '02', label: 'CSSE & YHR' },
-  { id: 'hoat-dong', index: '03', label: 'Hoạt động' },
-  { id: 'tys1', index: '04', label: 'Nhìn lại TYS1' },
-  { id: 'lo-trinh', index: '05', label: 'Lộ trình' },
-  { id: 'lien-he', index: '06', label: 'Liên hệ' },
+  { id: 'tys1', index: '03', label: 'Nhìn lại TYS1' },
+  { id: 'lo-trinh', index: '04', label: 'Lộ trình TYS2' },
+  { id: 'lien-he', index: '05', label: 'Liên hệ' },
 ] as const;
 
 export type MainSectionId = (typeof MAIN_NAV_SECTIONS)[number]['id'];

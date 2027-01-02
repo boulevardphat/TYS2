@@ -23,10 +23,12 @@ export const Header: React.FC = () => {
   const [logoMode, setLogoMode] = useState<HeaderLogoMode>(() =>
     route === '/' || route === '/main' ? 'hidden' : 'compact'
   );
-  const [navRightInset, setNavRightInset] = useState<number>(128);
+  const [navPositions, setNavPositions] = useState<{ centerX: number; rightX: number } | null>(null);
+  const [navReady, setNavReady] = useState(false);
   const pendingSectionRef = useRef<MainSectionId | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const headerInnerRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const rightClusterRef = useRef<HTMLDivElement>(null);
   const accountRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<number | null>(null);
@@ -170,30 +172,48 @@ export const Header: React.FC = () => {
     };
   }, [isMainRoute, route]);
 
-  // Measure right profile/login cluster width so desktop nav slides cleanly to right side when scrolled
+  // Measure exact centerX and rightX pixel positions so desktop nav slides purely on transform: translate3d
   useEffect(() => {
-    const updateRightInset = () => {
+    const updatePositions = () => {
       const inner = headerInnerRef.current;
+      const nav = navRef.current;
       const right = rightClusterRef.current;
-      if (!inner || !right) return;
+      if (!inner || !nav || !right) return;
+      if (nav.offsetWidth === 0) return;
+
       const innerRect = inner.getBoundingClientRect();
       const rightRect = right.getBoundingClientRect();
+      const navWidth = nav.getBoundingClientRect().width;
       const gap = window.innerWidth >= 1024 ? 28 : 20;
-      const next = Math.max(0, Math.round(innerRect.right - rightRect.left + gap));
-      setNavRightInset((prev) => (prev === next ? prev : next));
+
+      const centerX = Math.round((innerRect.width - navWidth) / 2);
+      const rightX = Math.round(rightRect.left - innerRect.left - gap - navWidth);
+
+      setNavPositions((prev) =>
+        prev && prev.centerX === centerX && prev.rightX === rightX
+          ? prev
+          : { centerX, rightX }
+      );
     };
 
-    updateRightInset();
-    window.addEventListener('resize', updateRightInset, { passive: true });
+    updatePositions();
+    const rafEnable = window.requestAnimationFrame(() => {
+      updatePositions();
+      setNavReady(true);
+    });
+
+    window.addEventListener('resize', updatePositions, { passive: true });
     const observer =
-      typeof ResizeObserver !== 'undefined' && rightClusterRef.current
-        ? new ResizeObserver(updateRightInset)
-        : null;
-    if (observer && rightClusterRef.current) {
-      observer.observe(rightClusterRef.current);
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updatePositions) : null;
+    if (observer) {
+      if (headerInnerRef.current) observer.observe(headerInnerRef.current);
+      if (navRef.current) observer.observe(navRef.current);
+      if (rightClusterRef.current) observer.observe(rightClusterRef.current);
     }
+
     return () => {
-      window.removeEventListener('resize', updateRightInset);
+      window.cancelAnimationFrame(rafEnable);
+      window.removeEventListener('resize', updatePositions);
       observer?.disconnect();
     };
   }, [isAuthenticated, route]);
@@ -344,14 +364,28 @@ export const Header: React.FC = () => {
             </button>
           </div>
 
-          {/* Desktop nav: centered at top of MainPage, smoothly slides right beside profile when scrolled or on other pages */}
+          {/* Desktop nav: centered at top of MainPage, slides monotonically right on a single GPU transform */}
           <nav
+            ref={navRef}
             aria-label="Điều hướng các mục trên trang chính"
-            style={{
-              left: centerNav ? '50%' : `calc(100% - ${navRightInset}px)`,
-              transform: centerNav ? 'translate(-50%, -50%)' : 'translate(-100%, -50%)',
-            }}
-            className="absolute top-1/2 z-30 hidden md:flex items-center gap-3.5 lg:gap-6 xl:gap-7 transition-[left,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={
+              navPositions
+                ? {
+                    transform: `translate3d(${
+                      centerNav ? navPositions.centerX : navPositions.rightX
+                    }px, -50%, 0)`,
+                  }
+                : {
+                    left: '50%',
+                    transform: 'translate3d(-50%, -50%, 0)',
+                    visibility: 'hidden',
+                  }
+            }
+            className={`absolute left-0 top-1/2 z-30 hidden md:flex items-center gap-4 lg:gap-6 xl:gap-7 will-change-transform ${
+              navReady && navPositions
+                ? 'transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]'
+                : 'transition-none'
+            }`}
           >
             {MAIN_NAV_SECTIONS.map((section) => {
               const isActive = isMainRoute && activeSection === section.id;
