@@ -459,6 +459,14 @@
   - **Desktop (`md+`)**: bỏ hẳn hiệu ứng **bouncing** — xóa vòng tròn lan rộng `.tys2-roadmap-orb::after` (`tys2-orb-halo`) và bỏ phóng/nảy overshoot trong `tys2-orb-ignite` (`scale(1)` fade-in mượt); chỉ giữ lại **glow** (`tys2-orb-pulse`) và hiệu ứng **chạy idle** viền sáng đèn hắt sau đĩa `1 → 2 → 3 → 4`.
 - `src/pages/MainPage.tsx`: gỡ `overflow-x-clip` ở wrapper trong và `<section>` lộ trình (vẫn giữ `overflow-x-clip` ở khung ngoài `MainPage`) để không còn đường cắt dọc ngay mép `px-4` làm cụt glow của 4 vòng tròn.
 
+## Lần 70 — Turn 70 (2027-01-01)
+- `src/components/layout/Header.tsx`, `src/components/layout/BrandSlot.tsx`, `src/pages/MainPage.tsx`, `src/components/layout/Footer.tsx`:
+  - Gắn `data-brand-logo="hero"` cho **logo 2** (logo lớn ở Hero) và `data-brand-logo="footer"` cho **logo 3** (logo ở Footer mobile/desktop).
+  - Thêm cơ chế 3 trạng thái tự động cho **logo 1** (trên Header) theo vùng hiển thị thực tế khi cuộn/đổi trang:
+    - Khi **logo 2** còn trong màn hình → **logo 1** ẩn mượt (`opacity-0`, `pointer-events-none`).
+    - Khi **không có logo 2 lẫn logo 3** trong màn hình → **logo 1** mở lớn thành **ô vuông chứa trọn logo chương trình** nền xanh cobalt đậm viền mint mảnh (`78×78` mobile, `96×96` tablet, `104×104` desktop), **nhô ra dưới thanh header** mà không làm đội chiều cao header hay lệch bố cục.
+    - Khi **logo 3** ở footer xuất hiện → **logo 1** thu mượt lại kích thước nhỏ gọn như cũ nằm gọn trong thanh header.
+
 
 
 

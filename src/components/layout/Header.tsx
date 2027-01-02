@@ -6,6 +6,8 @@ import { formatVnDateShort } from '../../lib/validation';
 import { WordmarkSlot } from './BrandSlot';
 import { RoadmapTimeline } from '../ui/RoadmapTimeline';
 
+type HeaderLogoMode = 'hidden' | 'badge' | 'compact';
+
 export const Header: React.FC = () => {
   const {
     route,
@@ -20,6 +22,10 @@ export const Header: React.FC = () => {
   const [menuMounted, setMenuMounted] = useState(false);
   const [menuVisible, setMenuVisible] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [logoMode, setLogoMode] = useState<HeaderLogoMode>(() =>
+    route === '/' || route === '/main' ? 'hidden' : 'badge'
+  );
+  const headerRef = useRef<HTMLElement>(null);
   const accountRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<number | null>(null);
 
@@ -80,6 +86,69 @@ export const Header: React.FC = () => {
     };
   }, [menuMounted]);
 
+  // Track Logo 2 (hero) and Logo 3 (footer) visibility to drive Header Logo 1 states:
+  // - Logo 2 visible -> hide Logo 1
+  // - Logo 3 visible -> compact Logo 1 inside header bar
+  // - Neither visible -> larger square badge protruding below header bar
+  useEffect(() => {
+    let rafId: number | null = null;
+
+    const isElementInViewport = (el: Element, topBound: number, bottomBound: number) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return false;
+      return rect.bottom > topBound && rect.top < bottomBound;
+    };
+
+    const evaluateLogoMode = () => {
+      rafId = null;
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 64;
+
+      const heroLogos = document.querySelectorAll('[data-brand-logo="hero"]');
+      let heroVisible = false;
+      heroLogos.forEach((el) => {
+        if (isElementInViewport(el, headerHeight * 0.5, vh)) {
+          heroVisible = true;
+        }
+      });
+
+      if (heroVisible) {
+        setLogoMode((prev) => (prev === 'hidden' ? prev : 'hidden'));
+        return;
+      }
+
+      const footerLogos = document.querySelectorAll('[data-brand-logo="footer"]');
+      let footerVisible = false;
+      footerLogos.forEach((el) => {
+        if (isElementInViewport(el, 0, vh)) {
+          footerVisible = true;
+        }
+      });
+
+      const nextMode: HeaderLogoMode = footerVisible ? 'compact' : 'badge';
+      setLogoMode((prev) => (prev === nextMode ? prev : nextMode));
+    };
+
+    const scheduleEvaluate = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(evaluateLogoMode);
+    };
+
+    evaluateLogoMode();
+    const t = window.setTimeout(evaluateLogoMode, 120);
+    window.addEventListener('scroll', scheduleEvaluate, { passive: true });
+    window.addEventListener('resize', scheduleEvaluate, { passive: true });
+
+    return () => {
+      window.clearTimeout(t);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener('scroll', scheduleEvaluate);
+      window.removeEventListener('resize', scheduleEvaluate);
+    };
+  }, [route]);
+
   const handleNavClick = (target: typeof route) => {
     if (menuMounted) {
       closeMobileMenu();
@@ -89,17 +158,31 @@ export const Header: React.FC = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[#041026]/68 backdrop-blur-md">
+      <header
+        ref={headerRef}
+        className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[#041026]/68 backdrop-blur-md"
+      >
         <div className="mx-auto flex h-14 md:h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-          {/* Logo — returns to main home page (/) */}
-          <button
-            type="button"
-            onClick={() => handleNavClick('/')}
-            className="flex min-w-0 shrink items-center whitespace-nowrap py-1 transition-opacity hover:opacity-85 cursor-pointer"
-            aria-label="Về trang chính"
-          >
-            <WordmarkSlot size="compact" />
-          </button>
+          {/* Logo 1 slot — fixed header height placeholder so protruding square badge never shifts layout */}
+          <div className="relative h-14 w-[82px] shrink-0 md:h-16 md:w-[98px] lg:w-[106px]">
+            <button
+              type="button"
+              onClick={() => handleNavClick('/')}
+              aria-hidden={logoMode === 'hidden'}
+              tabIndex={logoMode === 'hidden' ? -1 : 0}
+              aria-label="Về trang chính"
+              data-logo-mode={logoMode}
+              className={`absolute left-0 top-0 z-40 flex cursor-pointer items-center justify-center rounded-none transition-[width,height,padding,opacity,transform,background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                logoMode === 'hidden'
+                  ? 'pointer-events-none h-14 w-[50px] scale-90 border border-t-0 border-transparent bg-transparent p-0 opacity-0 md:h-16 md:w-[56px]'
+                  : logoMode === 'badge'
+                  ? 'h-[78px] w-[78px] translate-y-0 scale-100 border border-t-0 border-[#6fe7c9]/40 bg-[linear-gradient(180deg,#082a60_0%,#041432_100%)] p-2 opacity-100 shadow-[0_14px_30px_-8px_rgba(2,10,28,0.88),0_0_22px_-10px_rgba(112,242,243,0.45)] hover:border-[#6fe7c9]/70 md:h-[96px] md:w-[96px] md:p-2.5 lg:h-[104px] lg:w-[104px]'
+                  : 'h-14 w-[50px] scale-100 border border-t-0 border-transparent bg-transparent p-0 opacity-100 hover:opacity-85 md:h-16 md:w-[56px]'
+              }`}
+            >
+              <WordmarkSlot size={logoMode === 'badge' ? 'badge' : 'compact'} />
+            </button>
+          </div>
 
           {/* Right cluster: 4 round buttons aligned right + square avatar at far right (desktop only) */}
           <div className="flex items-center gap-2.5 md:gap-5 lg:gap-7 shrink-0">

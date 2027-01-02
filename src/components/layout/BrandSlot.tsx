@@ -25,7 +25,7 @@ export const PartnerLogoSlot: React.FC<PartnerLogoSlotProps> = ({ variant }) => 
 };
 
 interface WordmarkSlotProps {
-  size?: 'hero' | 'compact' | 'footer';
+  size?: 'hero' | 'compact' | 'badge' | 'footer';
 }
 
 export const WordmarkSlot: React.FC<WordmarkSlotProps> = ({
@@ -36,7 +36,17 @@ export const WordmarkSlot: React.FC<WordmarkSlotProps> = ({
       <img
         src={BRAND_ASSETS.wordmarkSrc}
         alt={BRAND_ASSETS.wordmarkAlt}
-        className="h-9 sm:h-10 w-auto object-contain shrink-0 select-none"
+        className="h-9 sm:h-10 w-auto object-contain shrink-0 select-none transition-all duration-300"
+      />
+    );
+  }
+
+  if (size === 'badge') {
+    return (
+      <img
+        src={BRAND_ASSETS.wordmarkSrc}
+        alt={BRAND_ASSETS.wordmarkAlt}
+        className="h-full w-full object-contain select-none transition-all duration-300 drop-shadow-[0_4px_12px_rgba(112,242,243,0.28)]"
       />
     );
   }

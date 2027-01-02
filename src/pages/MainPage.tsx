@@ -87,7 +87,9 @@ export const MainPage: React.FC = () => {
 
         <div className="relative z-10 flex w-full max-w-4xl flex-col items-center">
           <h1 className="sr-only">2nd The Ynsight</h1>
-          <WordmarkSlot size="hero" />
+          <div data-brand-logo="hero" className="inline-flex justify-center">
+            <WordmarkSlot size="hero" />
+          </div>
 
           {config.show_tagline && (
             <img

@@ -74,6 +74,7 @@ export const Footer: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/')}
+              data-brand-logo="footer"
               className="shrink-0 transition-opacity hover:opacity-90 cursor-pointer"
               aria-label="Về trang chính"
             >
@@ -117,6 +118,7 @@ export const Footer: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/')}
+              data-brand-logo="footer"
               className="w-fit transition-opacity hover:opacity-90 cursor-pointer"
               aria-label="Về trang chính"
             >
