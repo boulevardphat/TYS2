@@ -21,10 +21,13 @@ export const Header: React.FC = () => {
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<MainSectionId>('gioi-thieu');
   const [logoMode, setLogoMode] = useState<HeaderLogoMode>(() =>
-    route === '/' || route === '/main' ? 'hidden' : 'badge'
+    route === '/' || route === '/main' ? 'hidden' : 'compact'
   );
+  const [navRightInset, setNavRightInset] = useState<number>(128);
   const pendingSectionRef = useRef<MainSectionId | null>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const headerInnerRef = useRef<HTMLDivElement>(null);
+  const rightClusterRef = useRef<HTMLDivElement>(null);
   const accountRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<number | null>(null);
 
@@ -93,19 +96,15 @@ export const Header: React.FC = () => {
     };
   }, [menuVisible]);
 
-  const isRoundRoute =
-    route === '/cv-apt' ||
-    route === '/interview' ||
-    route === '/assessment' ||
-    route === '/final';
+  const isMainRoute = route === '/' || route === '/main';
 
   // Track Logo 2 (hero) and Logo 3 (footer) visibility to drive Header Logo 1 states:
-  // - Round pages (1-4) -> always compact small header logo
+  // - All non-main pages -> always compact small header logo
   // - Logo 2 visible -> hide Logo 1
   // - Logo 3 visible -> compact Logo 1 inside header bar
   // - Neither visible -> larger square badge protruding below header bar
   useEffect(() => {
-    if (isRoundRoute) {
+    if (!isMainRoute) {
       setLogoMode('compact');
       return;
     }
@@ -169,9 +168,35 @@ export const Header: React.FC = () => {
       scrollEl?.removeEventListener('scroll', scheduleEvaluate);
       window.removeEventListener('resize', scheduleEvaluate);
     };
-  }, [isRoundRoute, route]);
+  }, [isMainRoute, route]);
 
-  const isMainRoute = route === '/' || route === '/main';
+  // Measure right profile/login cluster width so desktop nav slides cleanly to right side when scrolled
+  useEffect(() => {
+    const updateRightInset = () => {
+      const inner = headerInnerRef.current;
+      const right = rightClusterRef.current;
+      if (!inner || !right) return;
+      const innerRect = inner.getBoundingClientRect();
+      const rightRect = right.getBoundingClientRect();
+      const gap = window.innerWidth >= 1024 ? 28 : 20;
+      const next = Math.max(0, Math.round(innerRect.right - rightRect.left + gap));
+      setNavRightInset((prev) => (prev === next ? prev : next));
+    };
+
+    updateRightInset();
+    window.addEventListener('resize', updateRightInset, { passive: true });
+    const observer =
+      typeof ResizeObserver !== 'undefined' && rightClusterRef.current
+        ? new ResizeObserver(updateRightInset)
+        : null;
+    if (observer && rightClusterRef.current) {
+      observer.observe(rightClusterRef.current);
+    }
+    return () => {
+      window.removeEventListener('resize', updateRightInset);
+      observer?.disconnect();
+    };
+  }, [isAuthenticated, route]);
 
   const scrollToMainSection = useCallback((sectionId: MainSectionId) => {
     const el = document.getElementById(sectionId);
@@ -286,13 +311,18 @@ export const Header: React.FC = () => {
     }
   };
 
+  const centerNav = isMainRoute && logoMode === 'hidden';
+
   return (
     <>
       <header
         ref={headerRef}
         className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[#041026]/68 backdrop-blur-md"
       >
-        <div className="mx-auto flex h-14 md:h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+        <div
+          ref={headerInnerRef}
+          className="relative mx-auto flex h-14 md:h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-10"
+        >
           {/* Logo 1 slot — fixed header height placeholder so protruding square badge never shifts layout */}
           <div className="relative h-14 w-[82px] shrink-0 md:h-16 md:w-[98px] lg:w-[106px]">
             <button
@@ -314,32 +344,38 @@ export const Header: React.FC = () => {
             </button>
           </div>
 
-          {/* Right cluster: 4 round buttons aligned right + square avatar at far right (desktop only) */}
-          <div className="flex items-center gap-2.5 md:gap-5 lg:gap-7 shrink-0">
-            <nav
-              aria-label="Điều hướng các mục trên trang chính"
-              className="hidden md:flex items-center gap-3.5 lg:gap-6 xl:gap-7"
-            >
-              {MAIN_NAV_SECTIONS.map((section) => {
-                const isActive = isMainRoute && activeSection === section.id;
+          {/* Desktop nav: centered at top of MainPage, smoothly slides right beside profile when scrolled or on other pages */}
+          <nav
+            aria-label="Điều hướng các mục trên trang chính"
+            style={{
+              left: centerNav ? '50%' : `calc(100% - ${navRightInset}px)`,
+              transform: centerNav ? 'translate(-50%, -50%)' : 'translate(-100%, -50%)',
+            }}
+            className="absolute top-1/2 z-30 hidden md:flex items-center gap-3.5 lg:gap-6 xl:gap-7 transition-[left,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          >
+            {MAIN_NAV_SECTIONS.map((section) => {
+              const isActive = isMainRoute && activeSection === section.id;
 
-                return (
-                  <button
-                    key={section.id}
-                    type="button"
-                    onClick={() => handleSectionClick(section.id)}
-                    aria-current={isActive ? 'location' : undefined}
-                    className={`relative py-2 text-xs lg:text-[13px] xl:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                      isActive
-                        ? 'text-[var(--accent-mint)]'
-                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                    }`}
-                  >
-                    <span>{section.label}</span>
-                  </button>
-                );
-              })}
-            </nav>
+              return (
+                <button
+                  key={section.id}
+                  type="button"
+                  onClick={() => handleSectionClick(section.id)}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`relative py-2 text-xs lg:text-[13px] xl:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    isActive
+                      ? 'text-[var(--accent-mint)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  <span>{section.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Right cluster: profile/login button + mobile menu trigger */}
+          <div ref={rightClusterRef} className="flex items-center gap-2.5 md:gap-5 lg:gap-7 shrink-0">
 
             {/* Square avatar only at far right on desktop (already inside mobile menu on < md) */}
             {isAuthenticated ? (
@@ -465,7 +501,7 @@ export const Header: React.FC = () => {
 
             <nav
               aria-label="Các mục trên trang chính"
-              className="flex flex-1 flex-col justify-center overflow-y-auto overflow-x-hidden px-5 py-6"
+              className="flex flex-1 flex-col justify-start overflow-y-auto overflow-x-hidden px-5 pt-2 pb-6"
             >
               <ul className="divide-y divide-[var(--border-hairline)]">
                 {MAIN_NAV_SECTIONS.map((section, idx) => {
