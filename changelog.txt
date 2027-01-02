@@ -433,6 +433,12 @@
 - `src/components/ui/YhrActivitiesShowcase.tsx`: bỏ toàn bộ hiệu ứng hover và lớp phủ tối trên ảnh; chỉ giữ ảnh thuần tỷ lệ `4:5`, đưa 2 thông tin (tên chương trình & năm) xuống phía dưới ảnh và căn giữa; tắt `slideShadows` của Swiper mobile để bóng không đè vào vùng chữ bên dưới.
 - `src/index.css`: gỡ ghi đè `prefers-reduced-motion` làm tắt `.yhr-marquee-track` và bật `overflow-x: auto` (nguyên nhân xuất hiện thanh cuộn ngang xấu và mất hiệu ứng loop trên desktop), bỏ tạm dừng khi hover và đổi `.yhr-activity-swiper .swiper-slide` sang `height: auto`.
 
+## Lần 65 — Turn 65 (2027-01-01)
+- `src/content/siteContent.ts`: cập nhật đúng tên chương trình và thời gian thực tế cho 9 ảnh trong `YHR_ACTIVITIES` (theo đúng quy tắc tháng: tháng 1–2 giữ `0`, tháng 3–12 bỏ `0` đệm), xếp vòng tròn quanh **`Campus to Career 2026` (11–12/2026)** ở chính giữa (`index 4`), nối sang phải giảm dần theo thời gian (`Khảm Tích 10/2026` → `USSH Job Fair 2026 5/2026` → `Kết Nhịp 10/2025` → `Alumni Talk 2025 10/2025` → `USSH Job Fair 2025 5/2025` → `High-Key 10/2024` → `Newtopian 10/2023` → `Ngày hội Tuyển dụng 2023 5/2023`).
+- `src/components/ui/YhrActivitiesShowcase.tsx` & `src/index.css`: đặt `initialSlide` của mobile `Swiper` và điểm neo bắt đầu của chuỗi ảnh desktop (`.yhr-marquee-anchor`, 3 bản sao liền mạch) đúng chính giữa màn hình tại **`C2C`**.
+- Dọn sạch **25 file ảnh không dùng tới** (`19,86 MB`): 18 ảnh chụp/tải tạm cũ trong `public/assets/aistudio/` và 7 bản sao trùng ở gốc `public/brand/` (chỉ giữ lại 19 ảnh đang được dùng trong `/brand/TYS1/`, `/brand/TYS2/`, `/brand/YHR/`).
+
+
 
 
 

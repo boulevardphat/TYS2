@@ -39,8 +39,8 @@ const ActivityCardFace: React.FC<{ item: ActivityItem }> = ({ item }) => (
 export const YhrActivitiesShowcase: React.FC = () => {
   const items = YHR_ACTIVITIES.items;
   const swiperRef = useRef<SwiperInstance | null>(null);
-  const initialSlide = Math.floor(items.length / 2);
-  const [activeIndex, setActiveIndex] = useState<number>(initialSlide);
+  const c2cIndex = Math.max(0, items.findIndex((item) => item.id === 'yhr-c2c'));
+  const [activeIndex, setActiveIndex] = useState<number>(c2cIndex);
 
   const handleMobileSelect = (index: number) => {
     if (index !== activeIndex) {
@@ -59,14 +59,14 @@ export const YhrActivitiesShowcase: React.FC = () => {
         </h2>
       </div>
 
-      {/* Mobile: Swiper 3D EffectCoverflow matching TeammateGrid mechanism */}
+      {/* Mobile: Swiper 3D EffectCoverflow centered initially on C2C */}
       <div className="w-full overflow-hidden md:hidden">
         <Swiper
           effect="coverflow"
           grabCursor
           slidesPerView="auto"
           centeredSlides
-          initialSlide={initialSlide}
+          initialSlide={c2cIndex}
           spaceBetween={0}
           coverflowEffect={{
             rotate: 36,
@@ -101,25 +101,27 @@ export const YhrActivitiesShowcase: React.FC = () => {
         </Swiper>
       </div>
 
-      {/* Tablet & Desktop: Infinite smooth horizontal marquee loop (always running, no scrollbar, no hover) */}
-      <div className="yhr-marquee-viewport hidden w-full overflow-hidden py-2 md:block">
-        <div className="yhr-marquee-track flex w-max">
-          {[0, 1].map((dupIdx) => (
-            <div
-              key={dupIdx}
-              aria-hidden={dupIdx === 1}
-              className="flex shrink-0 items-start gap-5 pr-5 lg:gap-6 lg:pr-6"
-            >
-              {items.map((item) => (
-                <article
-                  key={`${dupIdx}-${item.id}`}
-                  className="w-[228px] shrink-0 lg:w-[264px] xl:w-[288px]"
-                >
-                  <ActivityCardFace item={item} />
-                </article>
-              ))}
-            </div>
-          ))}
+      {/* Tablet & Desktop: Infinite smooth horizontal marquee loop starting centered on C2C */}
+      <div
+        className="yhr-marquee-viewport hidden w-full overflow-hidden py-2 md:block"
+        style={{ ['--yhr-center-idx' as string]: c2cIndex }}
+      >
+        <div className="yhr-marquee-anchor">
+          <div className="yhr-marquee-track flex w-max">
+            {[0, 1, 2].map((dupIdx) => (
+              <div
+                key={dupIdx}
+                aria-hidden={dupIdx !== 0}
+                className="yhr-marquee-set flex shrink-0 items-start"
+              >
+                {items.map((item) => (
+                  <article key={`${dupIdx}-${item.id}`} className="yhr-marquee-card shrink-0">
+                    <ActivityCardFace item={item} />
+                  </article>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
