@@ -377,10 +377,10 @@ export const MainPage: React.FC = () => {
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-7xl overflow-x-clip px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
 
         {/* Diagonal Fishbone Luminous Timeline (scroll-triggered 1 -> 4 glow) */}
-        <section aria-label="Lộ trình THE YNSIGHT #2" className="overflow-x-clip py-10 sm:py-24">
+        <section aria-label="Lộ trình THE YNSIGHT #2" className="py-10 sm:py-24">
           <div className="mb-8 sm:mb-14 text-center">
             <h2 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-[var(--text-primary)]">
               LỘ TRÌNH THE YNSIGHT #2

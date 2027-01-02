@@ -833,129 +833,12 @@
   --comet-end: -111;
 }
 
-/* Mobile & Menu: synchronized sequential alternating rim handoff (1 → 2 → 3 → 4) */
-@keyframes tys2-relay-0 {
-  0% {
-    stroke-dashoffset: var(--relay-start, 42);
-    opacity: 0;
-  }
-  3% {
-    opacity: 1;
-  }
-  23% {
-    stroke-dashoffset: var(--relay-end, -100);
-    opacity: 1;
-  }
-  27%, 100% {
-    stroke-dashoffset: var(--relay-end, -100);
-    opacity: 0;
-  }
-}
-
-@keyframes tys2-relay-1 {
-  0%, 19% {
-    stroke-dashoffset: var(--relay-start, 42);
-    opacity: 0;
-  }
-  22% {
-    opacity: 1;
-  }
-  44% {
-    stroke-dashoffset: var(--relay-end, -100);
-    opacity: 1;
-  }
-  48%, 100% {
-    stroke-dashoffset: var(--relay-end, -100);
-    opacity: 0;
-  }
-}
-
-@keyframes tys2-relay-2 {
-  0%, 40% {
-    stroke-dashoffset: var(--relay-start, 42);
-    opacity: 0;
-  }
-  43% {
-    opacity: 1;
-  }
-  65% {
-    stroke-dashoffset: var(--relay-end, -100);
-    opacity: 1;
-  }
-  69%, 100% {
-    stroke-dashoffset: var(--relay-end, -100);
-    opacity: 0;
-  }
-}
-
-@keyframes tys2-relay-3 {
-  0%, 61% {
-    stroke-dashoffset: var(--relay-start, 42);
-    opacity: 0;
-  }
-  64% {
-    opacity: 1;
-  }
-  87% {
-    stroke-dashoffset: var(--relay-end, -100);
-    opacity: 1;
-  }
-  92%, 100% {
-    stroke-dashoffset: var(--relay-end, -100);
-    opacity: 0;
-  }
-}
-
-.tys2-roadmap-relay-spill {
-  stroke-dasharray: 42 150;
-  --relay-start: 42;
-  --relay-end: -100;
-}
-
-.tys2-roadmap-relay-bloom {
-  stroke-dasharray: 32 150;
-  --relay-start: 32;
-  --relay-end: -110;
-}
-
-.tys2-roadmap-relay-mid {
-  stroke-dasharray: 28 150;
-  --relay-start: 28;
-  --relay-end: -114;
-}
-
-.tys2-roadmap-relay-core {
-  stroke-dasharray: 18 150;
-  --relay-start: 18;
-  --relay-end: -124;
-}
-
-.tys2-relay-step-0 {
-  animation: tys2-relay-0 5s linear 600ms infinite both;
-}
-
-.tys2-relay-step-1 {
-  animation: tys2-relay-1 5s linear 600ms infinite both;
-}
-
-.tys2-relay-step-2 {
-  animation: tys2-relay-2 5s linear 600ms infinite both;
-}
-
-.tys2-relay-step-3 {
-  animation: tys2-relay-3 5s linear 600ms infinite both;
-}
-
+/* Smooth fade-in ignite with zero bounce/overshoot */
 @keyframes tys2-orb-ignite {
   0% {
     opacity: 0;
-    transform: scale(0.62);
-    filter: brightness(0.6) saturate(0.4);
-  }
-  55% {
-    opacity: 1;
-    transform: scale(1.06);
-    filter: brightness(1.25) saturate(1.15);
+    transform: scale(1);
+    filter: brightness(0.72) saturate(0.6);
   }
   100% {
     opacity: 1;
@@ -964,7 +847,25 @@
   }
 }
 
-/* Steady scale(1) glow breathing keeps the SVG rim soft-light locked pixel-tight on the orb edge */
+/* Mobile refined soft glow (fits comfortably inside screen edge with zero clipping) */
+@keyframes tys2-orb-pulse-mobile {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 0 1px rgba(217, 247, 233, 0.42),
+      0 0 10px rgba(112, 242, 243, 0.34),
+      0 0 20px rgba(26, 102, 164, 0.36);
+  }
+  50% {
+    transform: scale(1);
+    box-shadow:
+      0 0 0 1.5px rgba(217, 247, 233, 0.78),
+      0 0 16px rgba(112, 242, 243, 0.56),
+      0 0 28px rgba(111, 231, 201, 0.38);
+  }
+}
+
+/* Desktop steady scale(1) glow breathing keeps the SVG rim soft-light locked pixel-tight on the orb edge */
 @keyframes tys2-orb-pulse {
   0%, 100% {
     transform: scale(1);
@@ -982,17 +883,6 @@
   }
 }
 
-@keyframes tys2-orb-halo {
-  0% {
-    opacity: 0.68;
-    transform: scale(0.94);
-  }
-  72%, 100% {
-    opacity: 0;
-    transform: scale(1.36);
-  }
-}
-
 .tys2-roadmap-orb {
   position: relative;
   border-radius: 9999px;
@@ -1006,31 +896,32 @@
     rgba(217, 247, 233, 0.96) 100%
   );
   box-shadow:
-    0 0 0 1.5px rgba(217, 247, 233, 0.34),
-    0 0 18px rgba(26, 102, 164, 0.45);
+    0 0 0 1px rgba(217, 247, 233, 0.38),
+    0 0 12px rgba(112, 242, 243, 0.34),
+    0 0 22px rgba(26, 102, 164, 0.36);
   opacity: 0;
-  transform: scale(0.62);
+  transform: scale(1);
   transition: box-shadow 240ms ease;
-}
-
-.tys2-roadmap-orb::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border-radius: 9999px;
-  border: 1.5px solid rgba(112, 242, 243, 0.72);
-  pointer-events: none;
-  opacity: 0;
 }
 
 .tys2-roadmap-orb[data-lit='true'] {
   animation:
-    tys2-orb-ignite 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--ignite-delay, 0ms) both,
-    tys2-orb-pulse 3.2s ease-in-out var(--pulse-delay, 520ms) infinite;
+    tys2-orb-ignite 420ms ease-out var(--ignite-delay, 0ms) both,
+    tys2-orb-pulse-mobile 3.4s ease-in-out var(--pulse-delay, 520ms) infinite;
 }
 
-.tys2-roadmap-orb[data-lit='true']::after {
-  animation: tys2-orb-halo 3.2s ease-out var(--ignite-delay, 0ms) infinite;
+@media (min-width: 768px) {
+  .tys2-roadmap-orb {
+    box-shadow:
+      0 0 0 1.5px rgba(217, 247, 233, 0.34),
+      0 0 18px rgba(26, 102, 164, 0.45);
+  }
+
+  .tys2-roadmap-orb[data-lit='true'] {
+    animation:
+      tys2-orb-ignite 420ms ease-out var(--ignite-delay, 0ms) both,
+      tys2-orb-pulse 3.2s ease-in-out var(--pulse-delay, 520ms) infinite;
+  }
 }
 
 .tys2-roadmap-orb[data-active='true'] {

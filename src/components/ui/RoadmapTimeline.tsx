@@ -8,18 +8,11 @@ interface Point {
   y: number;
 }
 
-interface OrbArc {
-  d: string;
-  index: number;
-}
-
 interface RoadmapGeometry {
   width: number;
   height: number;
   /** Single C1-tangent continuous S-curve path hugging Orb 1 -> Bridge -> Orb 2 -> Bridge -> Orb 3 -> Bridge -> Orb 4 */
   continuousPath: string;
-  /** Individual rim arcs (used for mobile & menu where connector bridges are hidden) */
-  relayArcs: OrbArc[];
   /** Signature to avoid redundant state updates */
   key: string;
 }
@@ -50,7 +43,7 @@ const getLargeArcFlag = (from: number, to: number, sweepCW: boolean): 0 | 1 => {
   return delta > Math.PI ? 1 : 0;
 };
 
-/** Build a C1-smooth continuous belt-drive S-curve across all zigzag orbs + alternating relay arcs */
+/** Build a C1-smooth continuous belt-drive S-curve across all zigzag orbs */
 const buildRoadmapGeometry = (
   centers: Point[],
   radius: number,
@@ -88,7 +81,6 @@ const buildRoadmapGeometry = (
   exitAngles[count - 1] = (count - 1) % 2 === 1 ? Math.PI * 0.92 : Math.PI * 0.08;
 
   const pathParts: string[] = [];
-  const relayArcs: OrbArc[] = [];
 
   for (let i = 0; i < count; i++) {
     const c = centers[i];
@@ -106,13 +98,9 @@ const buildRoadmapGeometry = (
       pathParts.push(`L ${fmt(startPt.x)} ${fmt(startPt.y)}`);
     }
 
-    const arcSegment = `A ${fmt(r)} ${fmt(r)} 0 ${largeArc} ${sweepFlag} ${fmt(endPt.x)} ${fmt(endPt.y)}`;
-    pathParts.push(arcSegment);
-
-    relayArcs.push({
-      index: i,
-      d: `M ${fmt(startPt.x)} ${fmt(startPt.y)} ${arcSegment}`,
-    });
+    pathParts.push(
+      `A ${fmt(r)} ${fmt(r)} 0 ${largeArc} ${sweepFlag} ${fmt(endPt.x)} ${fmt(endPt.y)}`
+    );
   }
 
   const key = `${Math.round(width)}x${Math.round(height)}:${Math.round(r)}:${centers
@@ -123,7 +111,6 @@ const buildRoadmapGeometry = (
     width,
     height,
     continuousPath: pathParts.join(' '),
-    relayArcs,
     key,
   };
 };
@@ -332,7 +319,7 @@ export const RoadmapTimeline: React.FC<RoadmapTimelineProps> = ({
     <div
       ref={containerRef}
       className={`tys2-roadmap-stage relative mx-auto w-full ${
-        isMenu ? 'tys2-roadmap-stage-menu px-1.5 py-2' : 'max-w-[1140px] px-1.5 py-2 md:px-3 md:py-3'
+        isMenu ? 'tys2-roadmap-stage-menu px-2 py-2' : 'max-w-[1140px] px-2.5 py-2 sm:px-2 md:px-3 md:py-3'
       }`}
     >
       {/* Desktop/Tablet: single continuous C1-tangent rail base (behind orbs/cards) */}
@@ -442,7 +429,7 @@ export const RoadmapTimeline: React.FC<RoadmapTimelineProps> = ({
         })}
       </ol>
 
-      {/* Behind-the-disc blurred backlight spill (Desktop/Tablet continuous C1 circuit) */}
+      {/* Desktop/Tablet only: behind-the-disc blurred backlight spill (no idle running light on mobile/menu) */}
       {!isMenu && geometry && isLit && (
         <svg
           aria-hidden="true"
@@ -472,41 +459,7 @@ export const RoadmapTimeline: React.FC<RoadmapTimelineProps> = ({
         </svg>
       )}
 
-      {/* Behind-the-disc blurred backlight spill (Mobile & Menu sequential relay) */}
-      {geometry && isLit && (
-        <svg
-          aria-hidden="true"
-          viewBox={`0 0 ${geometry.width} ${geometry.height}`}
-          className={`tys2-roadmap-backlight-svg pointer-events-none absolute inset-0 z-[5] h-full w-full ${
-            isMenu ? 'block' : 'block md:hidden'
-          }`}
-        >
-          {geometry.relayArcs.map((arc) => (
-            <g key={`spill-${arc.index}`}>
-              <path
-                d={arc.d}
-                fill="none"
-                pathLength={100}
-                stroke="rgba(112, 242, 243, 0.68)"
-                strokeWidth={isMenu ? 15 : 19}
-                strokeLinecap="round"
-                className={`tys2-roadmap-relay tys2-roadmap-relay-spill tys2-relay-step-${arc.index}`}
-              />
-              <path
-                d={arc.d}
-                fill="none"
-                pathLength={100}
-                stroke="rgba(225, 255, 248, 0.88)"
-                strokeWidth={isMenu ? 8 : 10}
-                strokeLinecap="round"
-                className={`tys2-roadmap-relay tys2-roadmap-relay-bloom tys2-relay-step-${arc.index}`}
-              />
-            </g>
-          ))}
-        </svg>
-      )}
-
-      {/* Crisp luminous rim crescent hugging the exact outer edge of each disc (Desktop/Tablet) */}
+      {/* Desktop/Tablet only: crisp luminous rim crescent hugging the exact outer edge of each disc */}
       {!isMenu && geometry && isLit && (
         <svg
           aria-hidden="true"
@@ -533,40 +486,6 @@ export const RoadmapTimeline: React.FC<RoadmapTimelineProps> = ({
             strokeLinejoin="round"
             className="tys2-roadmap-comet tys2-roadmap-comet-core"
           />
-        </svg>
-      )}
-
-      {/* Crisp luminous rim crescent hugging the exact outer edge of each disc (Mobile & Menu) */}
-      {geometry && isLit && (
-        <svg
-          aria-hidden="true"
-          viewBox={`0 0 ${geometry.width} ${geometry.height}`}
-          className={`tys2-roadmap-rim-svg pointer-events-none absolute inset-0 z-30 h-full w-full ${
-            isMenu ? 'block' : 'block md:hidden'
-          }`}
-        >
-          {geometry.relayArcs.map((arc) => (
-            <g key={`rim-${arc.index}`}>
-              <path
-                d={arc.d}
-                fill="none"
-                pathLength={100}
-                stroke="rgba(112, 242, 243, 0.72)"
-                strokeWidth={isMenu ? 3.8 : 4.6}
-                strokeLinecap="round"
-                className={`tys2-roadmap-relay tys2-roadmap-relay-mid tys2-relay-step-${arc.index}`}
-              />
-              <path
-                d={arc.d}
-                fill="none"
-                pathLength={100}
-                stroke="rgba(244, 255, 253, 0.98)"
-                strokeWidth={isMenu ? 2 : 2.3}
-                strokeLinecap="round"
-                className={`tys2-roadmap-relay tys2-roadmap-relay-core tys2-relay-step-${arc.index}`}
-              />
-            </g>
-          ))}
         </svg>
       )}
     </div>

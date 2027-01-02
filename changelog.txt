@@ -453,6 +453,12 @@
   - Lớp sau đĩa (`z-[5]`, `.tys2-roadmap-backlight-svg`, `blur(9px)`): quầng sáng trắng–aqua dày tỏa ra phía sau mép đĩa tối.
   - Lớp viền trước (`z-30`, `.tys2-roadmap-rim-svg`): cung sáng mảnh sắc nét chạy đồng bộ sát khít viền ngoài 4 vòng tròn theo 1 mạch liền mạch `1 → 2 → 3 → 4` trên desktop (và truyền sáng nối tiếp trên mobile/menu).
 
+## Lần 69 — Turn 69 (2027-01-01)
+- `src/components/ui/RoadmapTimeline.tsx` & `src/index.css`:
+  - **Mobile (`< md`) & menu**: bỏ hẳn 2 lớp SVG chạy idle nối tiếp (`tys2-roadmap-relay`, `tys2-relay-0..3`); tăng nhẹ padding ngang (`px-2.5`) và thu gọn bán kính glow (`tys2-orb-pulse-mobile`: `10px–16px` / `20px–28px`) để quầng sáng mềm tròn đều, không cắt mép trái/phải.
+  - **Desktop (`md+`)**: bỏ hẳn hiệu ứng **bouncing** — xóa vòng tròn lan rộng `.tys2-roadmap-orb::after` (`tys2-orb-halo`) và bỏ phóng/nảy overshoot trong `tys2-orb-ignite` (`scale(1)` fade-in mượt); chỉ giữ lại **glow** (`tys2-orb-pulse`) và hiệu ứng **chạy idle** viền sáng đèn hắt sau đĩa `1 → 2 → 3 → 4`.
+- `src/pages/MainPage.tsx`: gỡ `overflow-x-clip` ở wrapper trong và `<section>` lộ trình (vẫn giữ `overflow-x-clip` ở khung ngoài `MainPage`) để không còn đường cắt dọc ngay mép `px-4` làm cụt glow của 4 vòng tròn.
+
 
 
 
