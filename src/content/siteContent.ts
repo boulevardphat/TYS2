@@ -90,7 +90,7 @@ export const ROUNDS_META: RoundMeta[] = [
     index: '03',
     navLabel: 'Vòng 3',
     title: 'Assessment Center',
-    titleVi: 'Trung tâm Đánh giá',
+    titleVi: 'Vòng thi nhóm',
     route: '/assessment',
     quotaLabel: 'Top 10 · 6 đội × 5',
     formatLabel: 'Nhóm & Cá nhân',

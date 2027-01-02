@@ -806,31 +806,31 @@
 }
 
 .tys2-roadmap-comet {
-  animation: tys2-roadmap-comet-flow 5.4s linear 950ms infinite both;
+  animation: tys2-roadmap-comet-flow 6.8s linear 950ms infinite both;
 }
 
 .tys2-roadmap-comet-spill {
-  stroke-dasharray: 18 130;
-  --comet-start: 18;
+  stroke-dasharray: 14 130;
+  --comet-start: 14;
   --comet-end: -100;
 }
 
 .tys2-roadmap-comet-bloom {
-  stroke-dasharray: 13 130;
-  --comet-start: 13;
-  --comet-end: -105;
+  stroke-dasharray: 10 130;
+  --comet-start: 10;
+  --comet-end: -104;
 }
 
 .tys2-roadmap-comet-mid {
-  stroke-dasharray: 11 130;
-  --comet-start: 11;
-  --comet-end: -107;
+  stroke-dasharray: 9 130;
+  --comet-start: 9;
+  --comet-end: -105;
 }
 
 .tys2-roadmap-comet-core {
-  stroke-dasharray: 7 130;
-  --comet-start: 7;
-  --comet-end: -111;
+  stroke-dasharray: 6 130;
+  --comet-start: 6;
+  --comet-end: -108;
 }
 
 /* Smooth fade-in ignite with zero bounce/overshoot */

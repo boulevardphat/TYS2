@@ -86,18 +86,36 @@ const buildRoadmapGeometry = (
     const c = centers[i];
     const sweepCW = i % 2 === 1;
     const sweepFlag = sweepCW ? 1 : 0;
+
+    if (i === 0) {
+      // Orb 1: traverse a full 360° loop ending right at exitAngles[0] before shooting onto the bridge to Orb 2
+      const exitA = exitAngles[0];
+      const pStart = ptOnCircle(c, r, exitA);
+      const pOpp = ptOnCircle(c, r, exitA + Math.PI);
+      pathParts.push(`M ${fmt(pStart.x)} ${fmt(pStart.y)}`);
+      pathParts.push(`A ${fmt(r)} ${fmt(r)} 0 0 ${sweepFlag} ${fmt(pOpp.x)} ${fmt(pOpp.y)}`);
+      pathParts.push(`A ${fmt(r)} ${fmt(r)} 0 0 ${sweepFlag} ${fmt(pStart.x)} ${fmt(pStart.y)}`);
+      continue;
+    }
+
+    if (i === count - 1) {
+      // Orb 4 (last): arrive at entryAngles[i], traverse a full 360° loop around the orb, then fade out cleanly
+      const entryA = entryAngles[i];
+      const pStart = ptOnCircle(c, r, entryA);
+      const pOpp = ptOnCircle(c, r, entryA + Math.PI);
+      pathParts.push(`L ${fmt(pStart.x)} ${fmt(pStart.y)}`);
+      pathParts.push(`A ${fmt(r)} ${fmt(r)} 0 0 ${sweepFlag} ${fmt(pOpp.x)} ${fmt(pOpp.y)}`);
+      pathParts.push(`A ${fmt(r)} ${fmt(r)} 0 0 ${sweepFlag} ${fmt(pStart.x)} ${fmt(pStart.y)}`);
+      continue;
+    }
+
     const startA = entryAngles[i];
     const endA = exitAngles[i];
     const startPt = ptOnCircle(c, r, startA);
     const endPt = ptOnCircle(c, r, endA);
     const largeArc = getLargeArcFlag(startA, endA, sweepCW);
 
-    if (i === 0) {
-      pathParts.push(`M ${fmt(startPt.x)} ${fmt(startPt.y)}`);
-    } else {
-      pathParts.push(`L ${fmt(startPt.x)} ${fmt(startPt.y)}`);
-    }
-
+    pathParts.push(`L ${fmt(startPt.x)} ${fmt(startPt.y)}`);
     pathParts.push(
       `A ${fmt(r)} ${fmt(r)} 0 ${largeArc} ${sweepFlag} ${fmt(endPt.x)} ${fmt(endPt.y)}`
     );
@@ -322,12 +340,71 @@ export const RoadmapTimeline: React.FC<RoadmapTimelineProps> = ({
         isMenu ? 'tys2-roadmap-stage-menu px-2 py-2' : 'max-w-[1140px] px-2.5 py-2 sm:px-2 md:px-3 md:py-3'
       }`}
     >
-      {/* Desktop/Tablet: single continuous C1-tangent rail base (behind orbs/cards) */}
+      {/* Desktop/Tablet only: softlight comet running STRICTLY BEHIND rail line (z-[2]), cards (z-10), and orbs (z-20) */}
+      {!isMenu && geometry && isLit && (
+        <>
+          <svg
+            aria-hidden="true"
+            viewBox={`0 0 ${geometry.width} ${geometry.height}`}
+            className="tys2-roadmap-backlight-svg pointer-events-none absolute inset-0 z-0 hidden h-full w-full md:block"
+          >
+            <path
+              d={geometry.continuousPath}
+              fill="none"
+              pathLength={100}
+              stroke="rgba(112, 242, 243, 0.72)"
+              strokeWidth={30}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="tys2-roadmap-comet tys2-roadmap-comet-spill"
+            />
+            <path
+              d={geometry.continuousPath}
+              fill="none"
+              pathLength={100}
+              stroke="rgba(225, 255, 248, 0.90)"
+              strokeWidth={16}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="tys2-roadmap-comet tys2-roadmap-comet-bloom"
+            />
+          </svg>
+
+          <svg
+            aria-hidden="true"
+            viewBox={`0 0 ${geometry.width} ${geometry.height}`}
+            className="tys2-roadmap-rim-svg pointer-events-none absolute inset-0 z-[1] hidden h-full w-full md:block"
+          >
+            <path
+              d={geometry.continuousPath}
+              fill="none"
+              pathLength={100}
+              stroke="rgba(112, 242, 243, 0.78)"
+              strokeWidth={10}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="tys2-roadmap-comet tys2-roadmap-comet-mid"
+            />
+            <path
+              d={geometry.continuousPath}
+              fill="none"
+              pathLength={100}
+              stroke="rgba(244, 255, 253, 0.98)"
+              strokeWidth={5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="tys2-roadmap-comet tys2-roadmap-comet-core"
+            />
+          </svg>
+        </>
+      )}
+
+      {/* Desktop/Tablet: single continuous C1-tangent rail base (in front of softlight, behind orbs/cards) */}
       {!isMenu && geometry && (
         <svg
           aria-hidden="true"
           viewBox={`0 0 ${geometry.width} ${geometry.height}`}
-          className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full md:block"
+          className="pointer-events-none absolute inset-0 z-[2] hidden h-full w-full md:block"
         >
           <defs>
             <linearGradient id={svgGradId} x1="0%" y1="0%" x2="100%" y2="100%">
@@ -428,66 +505,6 @@ export const RoadmapTimeline: React.FC<RoadmapTimelineProps> = ({
           );
         })}
       </ol>
-
-      {/* Desktop/Tablet only: behind-the-disc blurred backlight spill (no idle running light on mobile/menu) */}
-      {!isMenu && geometry && isLit && (
-        <svg
-          aria-hidden="true"
-          viewBox={`0 0 ${geometry.width} ${geometry.height}`}
-          className="tys2-roadmap-backlight-svg pointer-events-none absolute inset-0 z-[5] hidden h-full w-full md:block"
-        >
-          <path
-            d={geometry.continuousPath}
-            fill="none"
-            pathLength={100}
-            stroke="rgba(112, 242, 243, 0.68)"
-            strokeWidth={28}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="tys2-roadmap-comet tys2-roadmap-comet-spill"
-          />
-          <path
-            d={geometry.continuousPath}
-            fill="none"
-            pathLength={100}
-            stroke="rgba(225, 255, 248, 0.88)"
-            strokeWidth={14}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="tys2-roadmap-comet tys2-roadmap-comet-bloom"
-          />
-        </svg>
-      )}
-
-      {/* Desktop/Tablet only: crisp luminous rim crescent hugging the exact outer edge of each disc */}
-      {!isMenu && geometry && isLit && (
-        <svg
-          aria-hidden="true"
-          viewBox={`0 0 ${geometry.width} ${geometry.height}`}
-          className="tys2-roadmap-rim-svg pointer-events-none absolute inset-0 z-30 hidden h-full w-full md:block"
-        >
-          <path
-            d={geometry.continuousPath}
-            fill="none"
-            pathLength={100}
-            stroke="rgba(112, 242, 243, 0.72)"
-            strokeWidth={6}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="tys2-roadmap-comet tys2-roadmap-comet-mid"
-          />
-          <path
-            d={geometry.continuousPath}
-            fill="none"
-            pathLength={100}
-            stroke="rgba(244, 255, 253, 0.98)"
-            strokeWidth={2.75}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="tys2-roadmap-comet tys2-roadmap-comet-core"
-          />
-        </svg>
-      )}
     </div>
   );
 };

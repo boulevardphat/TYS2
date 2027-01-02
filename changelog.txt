@@ -467,6 +467,13 @@
     - Khi **không có logo 2 lẫn logo 3** trong màn hình → **logo 1** mở lớn thành **ô vuông chứa trọn logo chương trình** nền xanh cobalt đậm viền mint mảnh (`78×78` mobile, `96×96` tablet, `104×104` desktop), **nhô ra dưới thanh header** mà không làm đội chiều cao header hay lệch bố cục.
     - Khi **logo 3** ở footer xuất hiện → **logo 1** thu mượt lại kích thước nhỏ gọn như cũ nằm gọn trong thanh header.
 
+## Lần 71 — Turn 71 (2027-01-02)
+- `src/content/siteContent.ts`: đổi tên tiếng Việt của Vòng 3 từ `Trung tâm Đánh giá` thành **`Vòng thi nhóm`**.
+- `src/components/ui/RoadmapTimeline.tsx` & `src/index.css`:
+  - Đưa toàn bộ hiệu ứng **soft-light chạy idle** trên desktop (`tys2-roadmap-backlight-svg` `z-0`, `tys2-roadmap-rim-svg` `z-[1]`) ra **phía sau** cả đường nối (`z-[2]`), thẻ (`z-10`) lẫn 4 vòng tròn (`z-20`).
+  - Cập nhật `buildRoadmapGeometry`: tách hai cung `180°` tiếp tuyến C1 ở **Vòng 1** và **Vòng 4** để dải sáng quét **trọn 1 vòng 360°** quanh Vòng 1 rồi mới chạy sang Vòng 2, và sau khi tới Vòng 4 cũng chạy **trọn 1 vòng 360°** rồi mới tan biến.
+  - Cân chỉnh chu kỳ `tys2-roadmap-comet` (`5.4s` → `6.8s`) và độ dài vệt sáng (`spill 14 / bloom 10 / mid 9 / core 6`) cho mượt.
+
 
 
 
