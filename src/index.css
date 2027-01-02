@@ -54,17 +54,20 @@
     font-family: var(--font-body);
     color-scheme: dark;
     scroll-behavior: smooth;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     margin: 0;
-    min-height: 100svh;
+    min-height: var(--locked-vh, 100svh);
     background-color: transparent;
     color: var(--text-primary);
     letter-spacing: 0.01em;
-    overflow-x: hidden;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -232,6 +235,35 @@
 .tys2-idle-softlight-sweep {
   mix-blend-mode: soft-light;
   animation: tys2-idle-softlight-sweep 5.6s ease-in-out infinite;
+}
+
+/* TYS1 signpost realistic idle wind sway anchored at base */
+@keyframes tys2-signpost-breeze {
+  0%, 100% {
+    transform: rotate(7deg);
+  }
+  18% {
+    transform: rotate(9.3deg);
+  }
+  34% {
+    transform: rotate(5.9deg);
+  }
+  52% {
+    transform: rotate(8.4deg);
+  }
+  68% {
+    transform: rotate(6.3deg);
+  }
+  84% {
+    transform: rotate(7.7deg);
+  }
+}
+
+.tys2-signpost-sway {
+  transform-origin: 50% 98%;
+  transform: rotate(7deg);
+  will-change: transform;
+  animation: tys2-signpost-breeze 5.8s cubic-bezier(0.42, 0, 0.58, 1) infinite;
 }
 
 /* Hero logo container supporting SVG alpha-masked metallic chrome shine */
@@ -528,6 +560,49 @@
   transform: rotateY(180deg);
 }
 
+/* YHR Activities Showcase: Mobile Swiper Coverflow + Desktop Infinite Marquee */
+.yhr-activity-swiper {
+  width: 100%;
+  padding-top: 10px;
+  padding-bottom: 46px;
+}
+
+.yhr-activity-swiper .swiper-slide {
+  width: 248px;
+  height: auto;
+}
+
+.yhr-activity-swiper .swiper-pagination-bullet {
+  background-color: rgba(217, 247, 233, 0.42);
+  opacity: 1;
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.yhr-activity-swiper .swiper-pagination-bullet-active {
+  background-color: #6fe7c9;
+  transform: scale(1.2);
+}
+
+.yhr-marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+@keyframes tys2-yhr-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.yhr-marquee-track {
+  will-change: transform;
+  animation: tys2-yhr-marquee 42s linear infinite;
+}
+
 /* Round 4 Final Night luminous vertical timeline */
 .tys2-timeline-rail {
   width: 1.5px;
@@ -681,9 +756,157 @@
   --hug-r: 38px;
 }
 
-.tys2-roadmap-diag-line {
-  filter: drop-shadow(0 0 8px rgba(112, 242, 243, 0.72));
-  transition: stroke-dashoffset 360ms cubic-bezier(0.22, 1, 0.36, 1);
+.tys2-roadmap-continuous-base {
+  filter: drop-shadow(0 0 8px rgba(112, 242, 243, 0.58));
+  transition: stroke-dashoffset 1350ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+}
+
+/* Continuous C1-tangent soft-light comet flowing 1 → 2 → 3 → 4 on desktop/tablet */
+@keyframes tys2-roadmap-comet-flow {
+  0% {
+    stroke-dashoffset: var(--comet-start, 14);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  78% {
+    stroke-dashoffset: var(--comet-end, -100);
+    opacity: 1;
+  }
+  86%, 100% {
+    stroke-dashoffset: var(--comet-end, -100);
+    opacity: 0;
+  }
+}
+
+.tys2-roadmap-comet {
+  animation: tys2-roadmap-comet-flow 5.4s linear 950ms infinite both;
+}
+
+.tys2-roadmap-comet-wide {
+  stroke-dasharray: 14 130;
+  --comet-start: 14;
+  --comet-end: -100;
+}
+
+.tys2-roadmap-comet-mid {
+  stroke-dasharray: 8.5 130;
+  --comet-start: 8.5;
+  --comet-end: -105.5;
+}
+
+.tys2-roadmap-comet-core {
+  stroke-dasharray: 4 130;
+  --comet-start: 4;
+  --comet-end: -110;
+}
+
+/* Mobile & Menu: synchronized sequential alternating rim handoff (1 → 2 → 3 → 4) */
+@keyframes tys2-relay-0 {
+  0% {
+    stroke-dashoffset: var(--relay-start, 32);
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  23% {
+    stroke-dashoffset: var(--relay-end, -100);
+    opacity: 1;
+  }
+  27%, 100% {
+    stroke-dashoffset: var(--relay-end, -100);
+    opacity: 0;
+  }
+}
+
+@keyframes tys2-relay-1 {
+  0%, 19% {
+    stroke-dashoffset: var(--relay-start, 32);
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  44% {
+    stroke-dashoffset: var(--relay-end, -100);
+    opacity: 1;
+  }
+  48%, 100% {
+    stroke-dashoffset: var(--relay-end, -100);
+    opacity: 0;
+  }
+}
+
+@keyframes tys2-relay-2 {
+  0%, 40% {
+    stroke-dashoffset: var(--relay-start, 32);
+    opacity: 0;
+  }
+  43% {
+    opacity: 1;
+  }
+  65% {
+    stroke-dashoffset: var(--relay-end, -100);
+    opacity: 1;
+  }
+  69%, 100% {
+    stroke-dashoffset: var(--relay-end, -100);
+    opacity: 0;
+  }
+}
+
+@keyframes tys2-relay-3 {
+  0%, 61% {
+    stroke-dashoffset: var(--relay-start, 32);
+    opacity: 0;
+  }
+  64% {
+    opacity: 1;
+  }
+  87% {
+    stroke-dashoffset: var(--relay-end, -100);
+    opacity: 1;
+  }
+  92%, 100% {
+    stroke-dashoffset: var(--relay-end, -100);
+    opacity: 0;
+  }
+}
+
+.tys2-roadmap-relay-wide {
+  stroke-dasharray: 34 140;
+  --relay-start: 34;
+  --relay-end: -100;
+}
+
+.tys2-roadmap-relay-mid {
+  stroke-dasharray: 22 140;
+  --relay-start: 22;
+  --relay-end: -112;
+}
+
+.tys2-roadmap-relay-core {
+  stroke-dasharray: 11 140;
+  --relay-start: 11;
+  --relay-end: -123;
+}
+
+.tys2-relay-step-0 {
+  animation: tys2-relay-0 5s linear 600ms infinite both;
+}
+
+.tys2-relay-step-1 {
+  animation: tys2-relay-1 5s linear 600ms infinite both;
+}
+
+.tys2-relay-step-2 {
+  animation: tys2-relay-2 5s linear 600ms infinite both;
+}
+
+.tys2-relay-step-3 {
+  animation: tys2-relay-3 5s linear 600ms infinite both;
 }
 
 @keyframes tys2-orb-ignite {
@@ -694,8 +917,8 @@
   }
   55% {
     opacity: 1;
-    transform: scale(1.09);
-    filter: brightness(1.3) saturate(1.2);
+    transform: scale(1.06);
+    filter: brightness(1.25) saturate(1.15);
   }
   100% {
     opacity: 1;
@@ -704,31 +927,32 @@
   }
 }
 
+/* Steady scale(1) glow breathing keeps the SVG rim soft-light locked pixel-tight on the orb edge */
 @keyframes tys2-orb-pulse {
   0%, 100% {
-    transform: scale(0.985);
+    transform: scale(1);
     box-shadow:
       0 0 0 1.5px rgba(217, 247, 233, 0.44),
-      0 0 22px rgba(112, 242, 243, 0.42),
-      0 0 48px rgba(26, 102, 164, 0.56);
+      0 0 22px rgba(112, 242, 243, 0.40),
+      0 0 44px rgba(26, 102, 164, 0.52);
   }
   50% {
-    transform: scale(1.03);
+    transform: scale(1);
     box-shadow:
-      0 0 0 2px rgba(217, 247, 233, 0.88),
-      0 0 36px rgba(112, 242, 243, 0.78),
-      0 0 68px rgba(111, 231, 201, 0.58);
+      0 0 0 2px rgba(217, 247, 233, 0.86),
+      0 0 34px rgba(112, 242, 243, 0.72),
+      0 0 60px rgba(111, 231, 201, 0.54);
   }
 }
 
 @keyframes tys2-orb-halo {
   0% {
-    opacity: 0.72;
-    transform: scale(0.9);
+    opacity: 0.68;
+    transform: scale(0.94);
   }
   72%, 100% {
     opacity: 0;
-    transform: scale(1.48);
+    transform: scale(1.36);
   }
 }
 
@@ -807,12 +1031,12 @@
 
 /* Cards bloom outward away from their orb center */
 .tys2-hug-shell-left {
-  transform: translateX(28px) scale(0.94);
+  transform: translateX(18px) scale(0.95);
   transform-origin: right center;
 }
 
 .tys2-hug-shell-right {
-  transform: translateX(-28px) scale(0.94);
+  transform: translateX(-18px) scale(0.95);
   transform-origin: left center;
 }
 
@@ -942,22 +1166,32 @@
   .tys2-idle-glow,
   .tys2-idle-softlight,
   .tys2-idle-softlight-sweep,
+  .tys2-signpost-sway,
   .tys2-shine-idle::after,
   .tys2-timeline-node,
   .tys2-timeline-node::after,
   .tys2-roadmap-orb,
-  .tys2-roadmap-orb::after {
+  .tys2-roadmap-orb::after,
+  .tys2-roadmap-comet,
+  .tys2-roadmap-relay {
     animation: none !important;
+  }
+  .tys2-roadmap-comet,
+  .tys2-roadmap-relay {
+    opacity: 0 !important;
   }
   .tys2-roadmap-orb,
   .tys2-hug-card-shell {
     opacity: 1 !important;
     transform: none !important;
   }
+  .tys2-signpost-sway {
+    transform: rotate(7deg) !important;
+  }
   .tys2-shine::after,
   .tys2-timeline-card,
   .tys2-roadmap-orb,
-  .tys2-roadmap-diag-line,
+  .tys2-roadmap-continuous-base,
   .tys2-hug-card-shell,
   .tys2-drawer-backdrop,
   .tys2-drawer-panel,

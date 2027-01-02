@@ -158,6 +158,66 @@ export const ABOUT_CONTENT = {
   },
 };
 
+export const YHR_ACTIVITIES = {
+  heading: 'HOẠT ĐỘNG NỔI BẬT',
+  items: [
+    {
+      id: 'yhr-alumni-talk',
+      imageSrc: '/brand/YHR/Alumni%20talk.webp',
+      title: 'Lorem ipsum',
+      year: 'Lorem ipsum',
+    },
+    {
+      id: 'yhr-c2c',
+      imageSrc: '/brand/YHR/C2C.webp',
+      title: 'Lorem ipsum',
+      year: 'Lorem ipsum',
+    },
+    {
+      id: 'yhr-jobfair-23',
+      imageSrc: '/brand/YHR/Jobfair23.png',
+      title: 'Lorem ipsum',
+      year: 'Lorem ipsum',
+    },
+    {
+      id: 'yhr-jobfair-25',
+      imageSrc: '/brand/YHR/Jobfair25.webp',
+      title: 'Lorem ipsum',
+      year: 'Lorem ipsum',
+    },
+    {
+      id: 'yhr-jobfair-26',
+      imageSrc: '/brand/YHR/Jobfair26.webp',
+      title: 'Lorem ipsum',
+      year: 'Lorem ipsum',
+    },
+    {
+      id: 'yhr-ttv-14',
+      imageSrc: '/brand/YHR/TTV14.webp',
+      title: 'Lorem ipsum',
+      year: 'Lorem ipsum',
+    },
+    {
+      id: 'yhr-ttv-15',
+      imageSrc: '/brand/YHR/TTV15.webp',
+      title: 'Lorem ipsum',
+      year: 'Lorem ipsum',
+    },
+    {
+      id: 'yhr-ttv-16',
+      imageSrc: '/brand/YHR/TTV16.webp',
+      title: 'Lorem ipsum',
+      year: 'Lorem ipsum',
+    },
+    {
+      id: 'yhr-ttv-17',
+      imageSrc: '/brand/YHR/TTV17.webp',
+      title: 'Lorem ipsum',
+      year: 'Lorem ipsum',
+    },
+  ],
+};
+
 export const TYS1_RECAP_CONTENT = {
   bannerHeading: 'Nhìn lại THE YNSIGHT #1 — Làm nghề cho ra tiếng',
   bannerEyebrow: 'NHÌN LẠI THE YNSIGHT #1',

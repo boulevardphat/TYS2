@@ -45,6 +45,37 @@ const AppShell: React.FC = () => {
     };
   }, [isMain]);
 
+  // Lock viewport height in px so mobile address bar / toolbar hide-show never shifts layout
+  useEffect(() => {
+    let lastWidth = window.innerWidth;
+    const lockViewportHeight = () => {
+      document.documentElement.style.setProperty('--locked-vh', `${window.innerHeight}px`);
+    };
+    lockViewportHeight();
+
+    const handleResize = () => {
+      const nextWidth = window.innerWidth;
+      if (Math.abs(nextWidth - lastWidth) >= 40) {
+        lastWidth = nextWidth;
+        lockViewportHeight();
+      }
+    };
+
+    const handleOrientation = () => {
+      window.setTimeout(() => {
+        lastWidth = window.innerWidth;
+        lockViewportHeight();
+      }, 150);
+    };
+
+    window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener('orientationchange', handleOrientation);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('orientationchange', handleOrientation);
+    };
+  }, []);
+
   const renderPage = () => {
     switch (route) {
       case '/':
@@ -70,13 +101,13 @@ const AppShell: React.FC = () => {
       <div className="relative z-30">
         <InAppBrowserBanner />
       </div>
-      <div className="relative flex min-h-screen flex-col">
+      <div className="relative flex min-h-[var(--locked-vh,100svh)] w-full flex-col overflow-x-clip">
         <FlutedGlassBg
           variant={isMain ? 'main' : 'subtle'}
           pointerPos={isMain ? pointerPos : null}
         />
         <Header />
-        <main className="relative z-10 flex-1">{renderPage()}</main>
+        <main className="relative z-10 min-w-0 flex-1 overflow-x-clip">{renderPage()}</main>
         <Footer />
       </div>
 
@@ -103,7 +134,7 @@ class AppErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-[100svh] flex-col items-center justify-center bg-[#041026] px-6 text-center text-[#f0faf8]">
+        <div className="flex min-h-[var(--locked-vh,100svh)] flex-col items-center justify-center bg-[#041026] px-6 text-center text-[#f0faf8]">
           <p className="font-mono-tabular text-xs tracking-[0.18em] text-[#6fe7c9]">
             THE YNSIGHT #2
           </p>

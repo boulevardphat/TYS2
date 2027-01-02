@@ -95,7 +95,7 @@ export const Header: React.FC = () => {
           <button
             type="button"
             onClick={() => handleNavClick('/')}
-            className="flex items-center whitespace-nowrap shrink-0 py-1 transition-opacity hover:opacity-85 cursor-pointer"
+            className="flex min-w-0 shrink items-center whitespace-nowrap py-1 transition-opacity hover:opacity-85 cursor-pointer"
             aria-label="Về trang chính"
           >
             <WordmarkSlot size="compact" />
@@ -239,7 +239,7 @@ export const Header: React.FC = () => {
             role="dialog"
             aria-modal="true"
             aria-label="Menu di động"
-            className={`tys2-drawer-panel absolute inset-y-0 right-0 flex h-[100svh] w-[88vw] max-w-[360px] flex-col border-l border-[var(--border-strong)] bg-[#041026]/96 backdrop-blur-md ${
+            className={`tys2-drawer-panel absolute inset-y-0 right-0 flex w-[88vw] max-w-[360px] flex-col overflow-hidden border-l border-[var(--border-strong)] bg-[#041026]/96 backdrop-blur-md ${
               menuVisible ? 'translate-x-0' : 'translate-x-full'
             }`}
           >
@@ -267,7 +267,7 @@ export const Header: React.FC = () => {
 
             <nav
               aria-label="Lộ trình và điều hướng di động"
-              className="flex flex-1 flex-col justify-center overflow-y-auto px-4 py-6"
+              className="flex flex-1 flex-col justify-center overflow-y-auto overflow-x-hidden px-4 py-6"
             >
               <RoadmapTimeline
                 variant="menu"

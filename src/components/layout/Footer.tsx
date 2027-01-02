@@ -23,7 +23,7 @@ export const Footer: React.FC = () => {
     route !== '/final';
 
   return (
-    <div className="relative z-10 mt-auto">
+    <div className="relative z-10 mt-auto overflow-x-clip">
       {showPartnerBands && (
         <>
           {/* Organizer logos (bare, no banner frame, no names) */}
@@ -111,9 +111,9 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Desktop 2-column Footer (md+): Program Logo + Contact Channels */}
-        <div className="mx-auto hidden max-w-7xl grid-cols-2 md:grid">
-          <div className="flex flex-col items-start justify-center px-6 py-9 lg:px-10">
+        {/* Desktop 2-column Footer (md+): Centered Logo + Contact Channels */}
+        <div className="mx-auto hidden max-w-5xl items-center justify-center gap-16 px-6 py-10 md:flex lg:gap-28 lg:px-10">
+          <div className="flex shrink-0 items-center justify-center">
             <button
               type="button"
               onClick={() => navigate('/')}
@@ -124,11 +124,11 @@ export const Footer: React.FC = () => {
             </button>
           </div>
 
-          <div className="flex flex-col gap-3 px-6 py-9 lg:px-10">
+          <div className="flex flex-col justify-center gap-3">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
               {FOOTER_CONTENT.contactHeading}
             </h3>
-            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 text-sm text-[var(--text-secondary)]">
+            <ul className="flex flex-col gap-2.5 text-sm text-[var(--text-secondary)]">
               {FOOTER_CONTENT.contacts.map((contact) => {
                 const Icon = CONTACT_ICONS[contact.id];
                 return (

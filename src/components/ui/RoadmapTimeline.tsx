@@ -8,12 +8,20 @@ interface Point {
   y: number;
 }
 
-interface Segment {
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
-  length: number;
+interface OrbArc {
+  d: string;
+  index: number;
+}
+
+interface RoadmapGeometry {
+  width: number;
+  height: number;
+  /** Single C1-tangent continuous S-curve path hugging Orb 1 -> Bridge -> Orb 2 -> Bridge -> Orb 3 -> Bridge -> Orb 4 */
+  continuousPath: string;
+  /** Individual rim arcs (used for mobile & menu where connector bridges are hidden) */
+  relayArcs: OrbArc[];
+  /** Signature to avoid redundant state updates */
+  key: string;
 }
 
 interface RoadmapTimelineProps {
@@ -24,6 +32,101 @@ interface RoadmapTimelineProps {
   /** Optional navigation interceptor (e.g. close mobile menu drawer on click) */
   onSelectRound?: (route: AppRoute) => void;
 }
+
+const TWO_PI = Math.PI * 2;
+
+const ptOnCircle = (c: Point, r: number, angle: number): Point => ({
+  x: c.x + r * Math.cos(angle),
+  y: c.y + r * Math.sin(angle),
+});
+
+const fmt = (n: number) => n.toFixed(2);
+
+/** Compute positive angular sweep delta in [0, 2π] and return SVG large-arc flag */
+const getLargeArcFlag = (from: number, to: number, sweepCW: boolean): 0 | 1 => {
+  const delta = sweepCW
+    ? (((to - from) % TWO_PI) + TWO_PI) % TWO_PI
+    : (((from - to) % TWO_PI) + TWO_PI) % TWO_PI;
+  return delta > Math.PI ? 1 : 0;
+};
+
+/** Build a C1-smooth continuous belt-drive S-curve across all zigzag orbs + alternating relay arcs */
+const buildRoadmapGeometry = (
+  centers: Point[],
+  radius: number,
+  width: number,
+  height: number
+): RoadmapGeometry => {
+  const count = centers.length;
+  const r = Math.max(8, radius - 0.75);
+  const entryAngles = new Array<number>(count).fill(0);
+  const exitAngles = new Array<number>(count).fill(0);
+
+  for (let i = 0; i < count - 1; i++) {
+    const a = centers[i];
+    const b = centers[i + 1];
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const dist = Math.hypot(dx, dy);
+    const theta = Math.atan2(dy, dx);
+    const isEven = i % 2 === 0; // Left orb sweeps CCW (0), Right orb sweeps CW (1)
+
+    if (dist > 2 * r + 2) {
+      const beta = Math.acos((2 * r) / dist);
+      // Internal bitangent: tangent to BOTH circles with 0° kink
+      exitAngles[i] = isEven ? theta + beta : theta - beta;
+      entryAngles[i + 1] = exitAngles[i] + Math.PI;
+    } else {
+      exitAngles[i] = theta;
+      entryAngles[i + 1] = theta + Math.PI;
+    }
+  }
+
+  // Graceful open start on Orb 1 (right-side rim sweeping CCW over top → left → bottom)
+  entryAngles[0] = 0.22;
+  // Graceful finish on last Orb (wrapping CW over right → bottom → inner-left)
+  exitAngles[count - 1] = (count - 1) % 2 === 1 ? Math.PI * 0.92 : Math.PI * 0.08;
+
+  const pathParts: string[] = [];
+  const relayArcs: OrbArc[] = [];
+
+  for (let i = 0; i < count; i++) {
+    const c = centers[i];
+    const sweepCW = i % 2 === 1;
+    const sweepFlag = sweepCW ? 1 : 0;
+    const startA = entryAngles[i];
+    const endA = exitAngles[i];
+    const startPt = ptOnCircle(c, r, startA);
+    const endPt = ptOnCircle(c, r, endA);
+    const largeArc = getLargeArcFlag(startA, endA, sweepCW);
+
+    if (i === 0) {
+      pathParts.push(`M ${fmt(startPt.x)} ${fmt(startPt.y)}`);
+    } else {
+      pathParts.push(`L ${fmt(startPt.x)} ${fmt(startPt.y)}`);
+    }
+
+    const arcSegment = `A ${fmt(r)} ${fmt(r)} 0 ${largeArc} ${sweepFlag} ${fmt(endPt.x)} ${fmt(endPt.y)}`;
+    pathParts.push(arcSegment);
+
+    relayArcs.push({
+      index: i,
+      d: `M ${fmt(startPt.x)} ${fmt(startPt.y)} ${arcSegment}`,
+    });
+  }
+
+  const key = `${Math.round(width)}x${Math.round(height)}:${Math.round(r)}:${centers
+    .map((c) => `${Math.round(c.x)},${Math.round(c.y)}`)
+    .join('|')}`;
+
+  return {
+    width,
+    height,
+    continuousPath: pathParts.join(' '),
+    relayArcs,
+    key,
+  };
+};
 
 const renderRoundTitle = (round: RoundMeta) => {
   if (round.id === 'r1') {
@@ -46,7 +149,7 @@ export const RoadmapTimeline: React.FC<RoadmapTimelineProps> = ({
   const { route, navigate } = useAppState();
   const containerRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const [segments, setSegments] = useState<Segment[]>([]);
+  const [geometry, setGeometry] = useState<RoadmapGeometry | null>(null);
   const [isLit, setIsLit] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -65,78 +168,62 @@ export const RoadmapTimeline: React.FC<RoadmapTimelineProps> = ({
     navigate(target);
   };
 
-  const measureConnectors = useCallback(() => {
-    if (isMenu) return;
+  const measureGeometry = useCallback(() => {
     const container = containerRef.current;
     if (!container) return;
     const containerRect = container.getBoundingClientRect();
     if (containerRect.width === 0 || containerRect.height === 0) return;
+
     const centers: Point[] = [];
+    let unscaledRadius = 0;
 
     for (let i = 0; i < ROUNDS_META.length; i++) {
       const node = nodeRefs.current[i];
       if (!node) return;
       const rect = node.getBoundingClientRect();
+      // Center stays accurate under center-origin scale transform; offsetWidth gives exact final unscaled diameter
       centers.push({
         x: rect.left - containerRect.left + rect.width / 2,
         y: rect.top - containerRect.top + rect.height / 2,
       });
-    }
-
-    const nextSegments: Segment[] = [];
-    for (let i = 0; i < centers.length - 1; i++) {
-      const a = centers[i];
-      const b = centers[i + 1];
-      const dx = b.x - a.x;
-      const dy = b.y - a.y;
-      nextSegments.push({
-        x1: a.x,
-        y1: a.y,
-        x2: b.x,
-        y2: b.y,
-        length: Math.hypot(dx, dy),
-      });
-    }
-
-    setSegments((prev) => {
-      if (
-        prev.length === nextSegments.length &&
-        prev.every(
-          (s, idx) =>
-            Math.abs(s.x1 - nextSegments[idx].x1) < 0.5 &&
-            Math.abs(s.y1 - nextSegments[idx].y1) < 0.5 &&
-            Math.abs(s.x2 - nextSegments[idx].x2) < 0.5 &&
-            Math.abs(s.y2 - nextSegments[idx].y2) < 0.5
-        )
-      ) {
-        return prev;
+      if (i === 0) {
+        unscaledRadius = (node.offsetWidth || rect.width) / 2;
       }
-      return nextSegments;
-    });
-  }, [isMenu]);
+    }
+
+    if (unscaledRadius <= 0) return;
+
+    const next = buildRoadmapGeometry(
+      centers,
+      unscaledRadius,
+      containerRect.width,
+      containerRect.height
+    );
+
+    setGeometry((prev) => (prev?.key === next.key ? prev : next));
+  }, []);
 
   useLayoutEffect(() => {
-    if (isMenu) return;
-    measureConnectors();
+    measureGeometry();
     const container = containerRef.current;
     if (!container) return;
 
-    const rafId = window.requestAnimationFrame(measureConnectors);
+    const rafId = window.requestAnimationFrame(measureGeometry);
     const resizeObserver =
-      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measureConnectors) : null;
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measureGeometry) : null;
     resizeObserver?.observe(container);
-    window.addEventListener('resize', measureConnectors);
+    window.addEventListener('resize', measureGeometry);
 
     if (typeof document !== 'undefined' && 'fonts' in document) {
-      document.fonts.ready.then(measureConnectors).catch(() => {});
+      document.fonts.ready.then(measureGeometry).catch(() => {});
     }
 
     return () => {
       window.cancelAnimationFrame(rafId);
       resizeObserver?.disconnect();
-      window.removeEventListener('resize', measureConnectors);
+      window.removeEventListener('resize', measureGeometry);
     };
-  }, [isMenu, measureConnectors]);
+  }, [measureGeometry]);
 
   // Menu variant: wait until drawer visibly slides in, then ignite 1 -> 4 crisply
   useEffect(() => {
@@ -157,10 +244,11 @@ export const RoadmapTimeline: React.FC<RoadmapTimelineProps> = ({
 
     const timer = window.setTimeout(() => {
       setIsLit(true);
+      measureGeometry();
     }, 180);
 
     return () => window.clearTimeout(timer);
-  }, [active, isMenu]);
+  }, [active, isMenu, measureGeometry]);
 
   // Page variant: ignite sequentially 1 -> 4 once scrolled into view
   useEffect(() => {
@@ -195,9 +283,9 @@ export const RoadmapTimeline: React.FC<RoadmapTimelineProps> = ({
     };
   }, [isLit, isMenu]);
 
-  const stepDelayMs = isMenu ? 120 : 280;
+  const stepDelayMs = isMenu ? 120 : 260;
   const cardOffsetDelayMs = isMenu ? 65 : 110;
-  const lineOffsetDelayMs = 180;
+  const svgGradId = isMenu ? 'tys2-roadmap-stream-grad-menu' : 'tys2-roadmap-stream-grad-page';
 
   const renderCard = (round: RoundMeta, isLeft: boolean, cardDelayMs: number) => {
     const isActive = isMenu && route === round.route;
@@ -256,54 +344,44 @@ export const RoadmapTimeline: React.FC<RoadmapTimelineProps> = ({
     <div
       ref={containerRef}
       className={`tys2-roadmap-stage relative mx-auto w-full ${
-        isMenu ? 'tys2-roadmap-stage-menu' : 'max-w-[1140px]'
+        isMenu ? 'tys2-roadmap-stage-menu px-1.5 py-2' : 'max-w-[1140px] px-1.5 py-2 md:px-3 md:py-3'
       }`}
     >
-      {/* Desktop/Tablet diagonal luminous connectors (hidden on mobile & inside mobile menu) */}
-      {!isMenu && segments.length > 0 && (
+      {/* Desktop/Tablet: single continuous C1-tangent rail base (behind orbs/cards) */}
+      {!isMenu && geometry && (
         <svg
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full overflow-visible md:block"
+          viewBox={`0 0 ${geometry.width} ${geometry.height}`}
+          className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full md:block"
         >
           <defs>
-            <linearGradient id="tys2-roadmap-line-grad-page" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient id={svgGradId} x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="rgba(217, 247, 233, 0.96)" />
-              <stop offset="50%" stopColor="rgba(112, 242, 243, 0.94)" />
+              <stop offset="50%" stopColor="rgba(112, 242, 243, 0.95)" />
               <stop offset="100%" stopColor="rgba(111, 231, 201, 0.96)" />
             </linearGradient>
           </defs>
 
-          {segments.map((seg, idx) => {
-            const lineDelayMs = idx * stepDelayMs + lineOffsetDelayMs;
-            return (
-              <g key={`seg-${idx}`}>
-                <line
-                  x1={seg.x1}
-                  y1={seg.y1}
-                  x2={seg.x2}
-                  y2={seg.y2}
-                  stroke="rgba(150, 213, 204, 0.16)"
-                  strokeWidth={2.5}
-                  strokeLinecap="round"
-                />
-                <line
-                  x1={seg.x1}
-                  y1={seg.y1}
-                  x2={seg.x2}
-                  y2={seg.y2}
-                  stroke="url(#tys2-roadmap-line-grad-page)"
-                  strokeWidth={3}
-                  strokeLinecap="round"
-                  strokeDasharray={seg.length}
-                  strokeDashoffset={isLit ? 0 : seg.length}
-                  className="tys2-roadmap-diag-line"
-                  style={{
-                    transitionDelay: isLit ? `${lineDelayMs}ms` : '0ms',
-                  }}
-                />
-              </g>
-            );
-          })}
+          <path
+            d={geometry.continuousPath}
+            fill="none"
+            stroke="rgba(150, 213, 204, 0.16)"
+            strokeWidth={2.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d={geometry.continuousPath}
+            fill="none"
+            pathLength={100}
+            stroke={`url(#${svgGradId})`}
+            strokeWidth={2.75}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeDasharray={100}
+            strokeDashoffset={isLit ? 0 : 100}
+            className="tys2-roadmap-continuous-base"
+          />
         </svg>
       )}
 
@@ -375,6 +453,96 @@ export const RoadmapTimeline: React.FC<RoadmapTimelineProps> = ({
           );
         })}
       </ol>
+
+      {/* Desktop/Tablet: continuous soft-light comet gliding seamlessly 1 → 2 → 3 → 4 around every rim */}
+      {!isMenu && geometry && isLit && (
+        <svg
+          aria-hidden="true"
+          viewBox={`0 0 ${geometry.width} ${geometry.height}`}
+          className="pointer-events-none absolute inset-0 z-30 hidden h-full w-full md:block"
+          style={{ mixBlendMode: 'screen' }}
+        >
+          <path
+            d={geometry.continuousPath}
+            fill="none"
+            pathLength={100}
+            stroke="rgba(112, 242, 243, 0.28)"
+            strokeWidth={13}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="tys2-roadmap-comet tys2-roadmap-comet-wide"
+          />
+          <path
+            d={geometry.continuousPath}
+            fill="none"
+            pathLength={100}
+            stroke="rgba(111, 231, 201, 0.62)"
+            strokeWidth={5.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="tys2-roadmap-comet tys2-roadmap-comet-mid"
+          />
+          <path
+            d={geometry.continuousPath}
+            fill="none"
+            pathLength={100}
+            stroke="rgba(236, 255, 250, 0.96)"
+            strokeWidth={2.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="tys2-roadmap-comet tys2-roadmap-comet-core"
+          />
+        </svg>
+      )}
+
+      {/* Mobile & Menu: alternating sequential soft-light relay around orb rims (no diagonal bridges shown) */}
+      {geometry && isLit && (
+        <svg
+          aria-hidden="true"
+          viewBox={`0 0 ${geometry.width} ${geometry.height}`}
+          className={`pointer-events-none absolute inset-0 z-30 h-full w-full ${
+            isMenu ? 'block' : 'block md:hidden'
+          }`}
+          style={{ mixBlendMode: 'screen' }}
+        >
+          {geometry.relayArcs.map((arc) => (
+            <g
+              key={arc.index}
+              className="tys2-roadmap-relay-group"
+              data-step={arc.index}
+            >
+              <path
+                d={arc.d}
+                fill="none"
+                pathLength={100}
+                stroke="rgba(112, 242, 243, 0.30)"
+                strokeWidth={isMenu ? 7.5 : 9}
+                strokeLinecap="round"
+                className={`tys2-roadmap-relay tys2-roadmap-relay-wide tys2-relay-step-${arc.index}`}
+              />
+              <path
+                d={arc.d}
+                fill="none"
+                pathLength={100}
+                stroke="rgba(111, 231, 201, 0.65)"
+                strokeWidth={isMenu ? 3.5 : 4.2}
+                strokeLinecap="round"
+                className={`tys2-roadmap-relay tys2-roadmap-relay-mid tys2-relay-step-${arc.index}`}
+              />
+              <path
+                d={arc.d}
+                fill="none"
+                pathLength={100}
+                stroke="rgba(236, 255, 250, 0.96)"
+                strokeWidth={isMenu ? 1.8 : 2.1}
+                strokeLinecap="round"
+                className={`tys2-roadmap-relay tys2-roadmap-relay-core tys2-relay-step-${arc.index}`}
+              />
+            </g>
+          ))}
+        </svg>
+      )}
     </div>
   );
 };
+

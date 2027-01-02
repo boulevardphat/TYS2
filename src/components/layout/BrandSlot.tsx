@@ -46,7 +46,7 @@ export const WordmarkSlot: React.FC<WordmarkSlotProps> = ({
       <img
         src={BRAND_ASSETS.wordmarkSrc}
         alt={BRAND_ASSETS.wordmarkAlt}
-        className="h-14 w-auto object-contain shrink-0 select-none"
+        className="h-28 lg:h-32 w-auto object-contain shrink-0 select-none"
       />
     );
   }

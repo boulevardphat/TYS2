@@ -403,15 +403,35 @@
 - `src/components/ui/RoadmapTimeline.tsx`: bổ sung `pointer-events-auto`, `touch-manipulation`, `z-10/z-20`, `e.stopPropagation()` cho cả thẻ lẫn nút tròn `1 → 4` và thêm bộ đếm dự phòng `1200ms` cho `IntersectionObserver` để lộ trình không bao giờ bị kẹt ẩn trong iframe.
 - `src/context/AppStateContext.tsx`: đổi `window.scrollTo` khi chuyển trang sang cuộn tức thì về đầu trang (`behavior: 'auto'`, kèm đặt trực tiếp `documentElement.scrollTop = 0`) để khi bấm nút vòng thi ở cuối trang chính sẽ hiện ngay giao diện vòng đích.
 
+## Lần 60 — Turn 60 (2027-01-01)
+- `src/pages/MainPage.tsx` & `src/index.css`: thêm hiệu ứng idle nghiêng nhẹ theo gió ngoài đời cho biển báo `Element TYS1.webp` (`.tys2-signpost-sway` + `@keyframes tys2-signpost-breeze`, trục xoay sát chân đế `50% 98%`, chu kỳ `5.8s` quanh góc gốc `7deg`, tôn trọng `prefers-reduced-motion`).
+- `src/components/ui/RoadmapTimeline.tsx` & `src/index.css`:
+  - **Desktop/Tablet (`md+`)**: dựng lại toàn bộ đường nối + viền tròn thành **1 đường cong tiếp tuyến C1 liền mạch duy nhất** (internal bitangent `cos(β) = 2r/d` không gấp khúc) ôm vòng ngoài **1 → 2 → 3 → 4** xen kẽ **CCW → CW → CCW → CW**, đo bằng đường kính thực chưa scale (`node.offsetWidth / 2`) và giữ nút tròn ổn định ở `scale(1)` khi thở sáng để vệt **soft-light comet** 3 lớp chạy mượt sát khít viền tròn như một mạch liền duy nhất.
+  - **Mobile & Menu mobile**: ẩn cầu nối chéo đúng thiết kế cũ và chạy chuỗi **soft-light relay** lệch pha nối tiếp đồng bộ (`1 → 2 → 3 → 4`, đảo chiều xen kẽ **CCW → CW → CCW → CW**).
+- **Khóa bố cục mobile khi ẩn/hiện thanh địa chỉ & chống tràn ngang:**
+  - `index.html`: bổ sung `viewport-fit=cover, interactive-widget=resizes-visual`.
+  - `src/App.tsx`: khóa biến pixel `--locked-vh` theo `window.innerHeight` (chỉ cập nhật khi bề rộng màn hình đổi `>= 40px` hoặc đổi hướng, bỏ qua co giãn dọc do thanh địa chỉ/công cụ trình duyệt mobile); đổi `min-h-screen` sang `min-h-[var(--locked-vh,100svh)]` và bọc `overflow-x-clip` quanh khung ứng dụng & `<main>`.
+  - `src/components/layout/FlutedGlassBg.tsx`: đổi khung nền sang `h-[100lvh] min-h-full` và các dải sáng từ `vh`/`vw` sang `%` để không giật khi thanh công cụ ẩn/hiện.
+  - `src/components/layout/Header.tsx`: bỏ `h-[100svh]` trong ngăn kéo mobile (giữ `inset-y-0`), thêm `overflow-x-hidden` cho vùng cuộn sơ đồ trong menu, `overflow-hidden` trên `<aside>`, và `min-w-0 shrink` cho nút logo header.
+  - `src/pages/MainPage.tsx`, `src/components/layout/Footer.tsx`, `src/index.css`: đổi chiều cao hero sang `calc(var(--locked-vh,100svh)-...)`, khóa `overflow-x: clip` + `overscroll-behavior-x: none` trên `html`/`body` (giữ nguyên `position: sticky`), bọc `overflow-x-clip` cho mục lộ trình & footer, giảm `halo scale(1.48 → 1.36)` và `translateX(±28px → ±18px)` để không vùng hiệu ứng nào làm phình chiều ngang trang.
 
+## Lần 61 — Turn 61 (2027-01-01)
+- `src/components/layout/Footer.tsx`: trên footer desktop (`md+`), chuyển danh sách 5 kênh liên hệ từ lưới 2 cột (`sm:grid-cols-2`) sang xếp dọc 1 cột (`flex flex-col gap-2.5`).
+- `src/components/layout/BrandSlot.tsx`: tăng kích thước logo chương trình ở footer desktop (`h-14` → `h-24 lg:h-28`) để cân đối với 5 dòng liên hệ.
 
+## Lần 62 — Turn 62 (2027-01-01)
+- `src/components/layout/Footer.tsx`: căn giữa đối xứng cụm logo chương trình và cột 5 kênh liên hệ trên footer desktop (`max-w-5xl md:flex items-center justify-center gap-16 lg:gap-28`), bỏ khoảng trống lệch giữa hai nửa màn hình và thẳng trục dọc với 2 mục phía trên.
+- `src/components/layout/BrandSlot.tsx`: nhích nhẹ logo footer desktop (`h-28 lg:h-32`) để cân đúng chiều cao khối `KÊNH LIÊN HỆ`.
 
+## Lần 63 — Turn 63 (2027-01-01)
+- `src/content/siteContent.ts`: bổ sung `YHR_ACTIVITIES` chứa đủ 9 ảnh hoạt động trong `/brand/YHR/` (`Alumni talk.webp`, `C2C.webp`, `Jobfair23.png`, `Jobfair25.webp`, `Jobfair26.webp`, `TTV14–17.webp`), mỗi mục có 2 trường tạm `Lorem ipsum` (tên chương trình & năm).
+- `src/components/ui/YhrActivitiesShowcase.tsx`, `src/pages/MainPage.tsx`, `src/index.css`: thêm khu vực `HOẠT ĐỘNG NỔI BẬT` nằm giữa phần giới thiệu **CSSE & YHR** và **Nhìn lại THE YNSIGHT #1**:
+  - **Mobile (`< md`)**: carousel 3D `Swiper EffectCoverflow` đồng bộ cơ chế thẻ `Teammate` (tỷ lệ `4:5` khớp ảnh gốc, pagination tông mint, vuốt trái/phải & chạm chuyển thẻ giữa).
+  - **Desktop/Tablet (`md+`)**: chuỗi ảnh chạy loop vô hạn mượt mà (`translate3d`), mờ nhẹ hai mép, tạm dừng khi rê chuột để xem rõ tên chương trình và năm; hỗ trợ `prefers-reduced-motion`.
 
-
-
-
-
-
+## Lần 64 — Turn 64 (2027-01-01)
+- `src/components/ui/YhrActivitiesShowcase.tsx`: bỏ toàn bộ hiệu ứng hover và lớp phủ tối trên ảnh; chỉ giữ ảnh thuần tỷ lệ `4:5`, đưa 2 thông tin (tên chương trình & năm) xuống phía dưới ảnh và căn giữa; tắt `slideShadows` của Swiper mobile để bóng không đè vào vùng chữ bên dưới.
+- `src/index.css`: gỡ ghi đè `prefers-reduced-motion` làm tắt `.yhr-marquee-track` và bật `overflow-x: auto` (nguyên nhân xuất hiện thanh cuộn ngang xấu và mất hiệu ứng loop trên desktop), bỏ tạm dừng khi hover và đổi `.yhr-activity-swiper .swiper-slide` sang `height: auto`.
 
 
 

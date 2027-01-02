@@ -8,6 +8,7 @@ import {
 import { useAppState } from '../context/AppStateContext';
 import { PartnerLogoSlot, Tys1LogoSlot, WordmarkSlot } from '../components/layout/BrandSlot';
 import { RoadmapTimeline } from '../components/ui/RoadmapTimeline';
+import { YhrActivitiesShowcase } from '../components/ui/YhrActivitiesShowcase';
 
 // Archived temporarily — set to true to restore the Hero Round 1 CTA button later
 const SHOW_HERO_R1_CTA = false;
@@ -61,9 +62,9 @@ export const MainPage: React.FC = () => {
   const { config, navigate } = useAppState();
 
   return (
-    <div className="w-full">
+    <div className="w-full overflow-x-clip">
       {/* Zone 1: Full-tab viewport opening zone with background video frame */}
-      <section className="relative flex min-h-[calc(100svh-3.5rem)] w-full flex-col items-center justify-center overflow-hidden px-4 py-8 text-center sm:px-6 md:min-h-[calc(100svh-4rem)] lg:px-10">
+      <section className="relative flex min-h-[calc(var(--locked-vh,100svh)-3.5rem)] w-full flex-col items-center justify-center overflow-hidden px-4 py-8 text-center sm:px-6 md:min-h-[calc(var(--locked-vh,100svh)-4rem)] lg:px-10">
         {/* Background video frame (desktop behind logo; mobile behind logo + intro video) */}
         <div
           aria-hidden="true"
@@ -206,6 +207,9 @@ export const MainPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* YHR Activities showcase (mobile Swiper Coverflow, desktop infinite horizontal loop) */}
+      <YhrActivitiesShowcase />
 
       {/* Full-bleed self-contained THE YNSIGHT #1 recap banner zone */}
       <section
@@ -359,24 +363,24 @@ export const MainPage: React.FC = () => {
                 className="relative z-10 block aspect-[2600/3000] h-auto w-[66%] shrink-0 rounded-[var(--radius-panel)] object-contain select-none drop-shadow-[0_24px_56px_rgba(2,10,28,0.88)] lg:w-full"
               />
 
-              {/* Tilted stylized signpost aligned flush with poster bottom edge */}
+              {/* Tilted stylized signpost aligned flush with poster bottom edge + real-world idle sway */}
               <img
                 src={BRAND_ASSETS.tys1ElementSrc}
                 alt={BRAND_ASSETS.tys1ElementAlt}
                 width={1500}
                 height={2045}
                 loading="lazy"
-                className="pointer-events-none relative z-20 -ml-[5%] mb-0 aspect-[1500/2045] h-auto w-[34%] shrink-0 origin-bottom rotate-[7deg] object-contain select-none drop-shadow-[0_18px_36px_rgba(2,10,28,0.8)] lg:absolute lg:left-[calc(100%-26px)] lg:bottom-0 lg:ml-0 lg:w-[185px] xl:left-[calc(100%-30px)] xl:w-[215px]"
+                className="tys2-signpost-sway pointer-events-none relative z-20 -ml-[5%] mb-0 aspect-[1500/2045] h-auto w-[34%] shrink-0 object-contain select-none drop-shadow-[0_18px_36px_rgba(2,10,28,0.8)] lg:absolute lg:left-[calc(100%-26px)] lg:bottom-0 lg:ml-0 lg:w-[185px] xl:left-[calc(100%-30px)] xl:w-[215px]"
               />
             </div>
           </div>
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto w-full max-w-7xl overflow-x-clip px-4 sm:px-6 lg:px-10">
 
         {/* Diagonal Fishbone Luminous Timeline (scroll-triggered 1 -> 4 glow) */}
-        <section aria-label="Lộ trình THE YNSIGHT #2" className="py-10 sm:py-24">
+        <section aria-label="Lộ trình THE YNSIGHT #2" className="overflow-x-clip py-10 sm:py-24">
           <div className="mb-8 sm:mb-14 text-center">
             <h2 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-[var(--text-primary)]">
               LỘ TRÌNH THE YNSIGHT #2
