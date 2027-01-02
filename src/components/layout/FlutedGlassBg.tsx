@@ -29,44 +29,45 @@ export const FlutedGlassBg: React.FC<FlutedGlassBgProps> = ({
         className="absolute inset-0 h-full w-full object-cover object-center select-none"
       />
 
-      {/* Soft-light atmospheric drift beams (hidden on mobile temporarily for review) */}
+      {/* Desktop soft-light atmospheric drift beams (never shown on mobile) */}
       <div
         className="tys2-softlight-beam hidden md:block absolute -left-[12%] -top-[10%] h-[82%] w-[68%]"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(112, 242, 243, 0.72) 0%, rgba(111, 231, 201, 0.34) 38%, transparent 72%)',
+            'radial-gradient(circle at center, rgba(112, 242, 243, 0.54) 0%, rgba(111, 231, 201, 0.24) 36%, transparent 66%)',
         }}
       />
       <div
         className="tys2-softlight-beam-alt hidden md:block absolute -bottom-[14%] -right-[8%] h-[76%] w-[64%]"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(72, 182, 230, 0.56) 0%, rgba(111, 231, 201, 0.24) 42%, transparent 72%)',
+            'radial-gradient(circle at center, rgba(72, 182, 230, 0.44) 0%, rgba(111, 231, 201, 0.18) 38%, transparent 66%)',
         }}
       />
 
-      {/* Strong fast idle soft-light wash on both Starting Zone (hero) and MainPage (main) — desktop only temporarily */}
+      {/* Desktop: backlit eclipse disc rim glow ("đèn hắt sau cái đĩa") behind main focal zone */}
       {(isHero || isMain) && (
         <>
           <div
-            className="tys2-idle-softlight hidden md:block absolute left-1/2 top-[10%] h-[74%] w-[min(96%,1080px)]"
+            className="hidden md:block absolute left-1/2 top-[44%] aspect-square w-[min(62vw,560px)] -translate-x-1/2 -translate-y-1/2"
+          >
+            <div className="tys2-eclipse-halo h-full w-full" />
+          </div>
+
+          <div
+            className="tys2-idle-glow hidden md:block absolute left-1/2 top-[44%] aspect-square w-[min(78vw,680px)] -translate-y-1/2"
             style={{
               background:
-                'radial-gradient(ellipse at center, rgba(235, 252, 246, 0.68) 0%, rgba(112, 242, 243, 0.42) 34%, rgba(111, 231, 201, 0.16) 58%, transparent 78%)',
+                'radial-gradient(circle at center, rgba(112, 242, 243, 0.28) 0%, rgba(111, 231, 201, 0.13) 34%, rgba(26, 102, 164, 0.05) 52%, transparent 68%)',
             }}
           />
+
+          {/* Mobile: NO idle softlight sweep — only a clean circular glow sized well inside screen width so edges never clip */}
           <div
-            className="tys2-idle-softlight-sweep hidden md:block absolute inset-y-0 left-1/2 w-[58vw] min-w-[260px] -translate-x-1/2"
+            className="tys2-mobile-glow block md:hidden absolute left-1/2 top-[38%] aspect-square w-[min(86vw,340px)] -translate-x-1/2 -translate-y-1/2"
             style={{
               background:
-                'linear-gradient(90deg, transparent 0%, rgba(217, 247, 233, 0.26) 36%, rgba(112, 242, 243, 0.58) 50%, rgba(111, 231, 201, 0.34) 64%, transparent 100%)',
-            }}
-          />
-          <div
-            className="tys2-idle-glow hidden md:block absolute left-1/2 top-[44%] h-[420px] w-[min(90vw,740px)] -translate-y-1/2"
-            style={{
-              background:
-                'radial-gradient(ellipse at center, rgba(112, 242, 243, 0.36) 0%, rgba(111, 231, 201, 0.16) 44%, transparent 74%)',
+                'radial-gradient(circle at center, rgba(112, 242, 243, 0.34) 0%, rgba(111, 231, 201, 0.16) 34%, rgba(26, 102, 164, 0.06) 52%, transparent 68%)',
             }}
           />
         </>
@@ -81,7 +82,7 @@ export const FlutedGlassBg: React.FC<FlutedGlassBgProps> = ({
             top: `${pointerPos.y}px`,
             mixBlendMode: 'screen',
             background:
-              'radial-gradient(circle, rgba(112, 242, 243, 0.36) 0%, rgba(111, 231, 201, 0.16) 34%, transparent 70%)',
+              'radial-gradient(circle, rgba(112, 242, 243, 0.34) 0%, rgba(111, 231, 201, 0.14) 34%, transparent 68%)',
           }}
         />
       )}

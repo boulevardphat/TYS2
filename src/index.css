@@ -187,54 +187,102 @@
   animation: tys2-softlight-drift-alt 6.6s ease-in-out infinite;
 }
 
-/* Intense idle ambient glow */
+/* Desktop idle glow breathing (kept inside viewport bounds) */
 @keyframes tys2-idle-breathe {
   0%, 100% {
-    opacity: 0.44;
-    transform: translate3d(-50%, 0, 0) scale(0.9);
+    opacity: 0.42;
+    transform: translate3d(-50%, 0, 0) scale(0.94);
   }
   50% {
-    opacity: 0.88;
-    transform: translate3d(-50%, 0, 0) scale(1.16);
+    opacity: 0.82;
+    transform: translate3d(-50%, 0, 0) scale(1.02);
   }
 }
 
 .tys2-idle-glow {
   mix-blend-mode: screen;
-  animation: tys2-idle-breathe 3.8s ease-in-out infinite;
+  animation: tys2-idle-breathe 4.4s ease-in-out infinite;
 }
 
-/* Starting Zone & MainPage fast, vivid idle soft-light wash */
-@keyframes tys2-idle-softlight-pulse {
+/* Mobile clean circular glow (never exceeds container width so left/right edges never clip) */
+@keyframes tys2-mobile-glow-breathe {
   0%, 100% {
-    opacity: 0.36;
-    transform: translate3d(-50%, -6%, 0) scale(0.92);
+    opacity: 0.55;
+    transform: scale(0.92);
   }
   50% {
-    opacity: 0.86;
-    transform: translate3d(-50%, 5%, 0) scale(1.16);
+    opacity: 0.92;
+    transform: scale(1);
   }
 }
 
-.tys2-idle-softlight {
-  mix-blend-mode: soft-light;
-  animation: tys2-idle-softlight-pulse 4.2s ease-in-out infinite;
+.tys2-mobile-glow {
+  mix-blend-mode: screen;
+  animation: tys2-mobile-glow-breathe 4.8s ease-in-out infinite;
 }
 
-@keyframes tys2-idle-softlight-sweep {
-  0%, 100% {
-    opacity: 0.28;
-    transform: translate3d(-38%, 0, 0) skewX(-10deg);
+/* Desktop backlit eclipse rim ("đèn hắt sau cái đĩa") */
+@keyframes tys2-eclipse-rotate {
+  0% {
+    transform: rotate(0deg);
   }
-  50% {
-    opacity: 0.72;
-    transform: translate3d(38%, 0, 0) skewX(-10deg);
+  100% {
+    transform: rotate(360deg);
   }
 }
 
-.tys2-idle-softlight-sweep {
-  mix-blend-mode: soft-light;
-  animation: tys2-idle-softlight-sweep 5.6s ease-in-out infinite;
+.tys2-eclipse-halo {
+  position: relative;
+  border-radius: 9999px;
+}
+
+.tys2-eclipse-halo::before {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(112, 242, 243, 0.02) 0deg,
+    rgba(112, 242, 243, 0.14) 65deg,
+    rgba(217, 247, 233, 0.58) 124deg,
+    rgba(255, 255, 255, 0.82) 146deg,
+    rgba(111, 231, 201, 0.48) 174deg,
+    rgba(26, 102, 164, 0.12) 228deg,
+    rgba(112, 242, 243, 0.02) 360deg
+  );
+  filter: blur(42px);
+  opacity: 0.68;
+  mix-blend-mode: screen;
+  animation: tys2-eclipse-rotate 11s linear infinite;
+}
+
+.tys2-eclipse-halo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  padding: 2.5px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(112, 242, 243, 0.05) 0deg,
+    rgba(112, 242, 243, 0.24) 80deg,
+    rgba(235, 255, 250, 0.94) 142deg,
+    rgba(112, 242, 243, 0.72) 170deg,
+    rgba(111, 231, 201, 0.18) 222deg,
+    rgba(112, 242, 243, 0.04) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  filter: blur(0.6px);
+  opacity: 0.8;
+  mix-blend-mode: screen;
+  animation: tys2-eclipse-rotate 11s linear infinite;
 }
 
 /* TYS1 signpost realistic idle wind sway anchored at base */
