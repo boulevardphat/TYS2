@@ -150,11 +150,7 @@ export const RoadmapTimeline: React.FC<RoadmapTimelineProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [geometry, setGeometry] = useState<RoadmapGeometry | null>(null);
-  const [isLit, setIsLit] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    return isMenu ? reduced && active : reduced;
-  });
+  const [isLit, setIsLit] = useState<boolean>(false);
 
   const handleSelect = (
     target: AppRoute,
@@ -228,17 +224,9 @@ export const RoadmapTimeline: React.FC<RoadmapTimelineProps> = ({
   // Menu variant: wait until drawer visibly slides in, then ignite 1 -> 4 crisply
   useEffect(() => {
     if (!isMenu) return;
-    const reduced =
-      typeof window !== 'undefined' &&
-      (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
 
     if (!active) {
       setIsLit(false);
-      return;
-    }
-
-    if (reduced) {
-      setIsLit(true);
       return;
     }
 

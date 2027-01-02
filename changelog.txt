@@ -438,6 +438,11 @@
 - `src/components/ui/YhrActivitiesShowcase.tsx` & `src/index.css`: đặt `initialSlide` của mobile `Swiper` và điểm neo bắt đầu của chuỗi ảnh desktop (`.yhr-marquee-anchor`, 3 bản sao liền mạch) đúng chính giữa màn hình tại **`C2C`**.
 - Dọn sạch **25 file ảnh không dùng tới** (`19,86 MB`): 18 ảnh chụp/tải tạm cũ trong `public/assets/aistudio/` và 7 bản sao trùng ở gốc `public/brand/` (chỉ giữ lại 19 ảnh đang được dùng trong `/brand/TYS1/`, `/brand/TYS2/`, `/brand/YHR/`).
 
+## Lần 66 — Turn 66 (2027-01-01)
+- **Khôi phục toàn bộ hiệu ứng động trên desktop:** gỡ khối `@media (prefers-reduced-motion: reduce)` trong `src/index.css` và các nhánh bỏ qua animation theo `prefers-reduced-motion` trong `src/components/ui/RoadmapTimeline.tsx`, `src/components/ui/TiltedCard.tsx` (do trình duyệt/Windows trên desktop bật chế độ giảm chuyển động khiến mọi hiệu ứng softlight, lắc biển báo, đường sáng lộ trình, nút sáng Vòng 4 và tilt 3D đều bị tắt trong khi mobile vẫn chạy).
+- `src/components/layout/FlutedGlassBg.tsx`: tạm thời ẩn toàn bộ lớp **soft-light**, **idle soft-light**, **sweep** và **glow** trên mobile (`hidden md:block`) để kiểm tra lại nền gốc sạch trên điện thoại.
+
+
 
 
 
