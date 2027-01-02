@@ -5,11 +5,8 @@ export const FinalPage: React.FC = () => {
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-20 lg:px-10">
       <div className="border-b border-[var(--border-strong)] pb-7 sm:pb-10">
-        <p className="font-mono-tabular text-xs tracking-[0.2em] text-[var(--accent-mint)]">
-          VÒNG 04
-        </p>
         <h1
-          className="mt-2 font-display font-extrabold tracking-[-0.03em] text-[var(--text-primary)] leading-[0.98]"
+          className="font-display font-extrabold tracking-[-0.03em] text-[var(--text-primary)] leading-[0.98]"
           style={{ fontSize: 'clamp(2.4rem, 11vw, 5.5rem)' }}
         >
           Final Night

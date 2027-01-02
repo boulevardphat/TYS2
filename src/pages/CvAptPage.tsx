@@ -14,9 +14,9 @@ import type { CvMode } from '../types/app';
 type Round1Step = 'cv' | 'apt' | 'done';
 
 const STEP_ITEMS: { id: Round1Step; num: string; label: string }[] = [
-  { id: 'cv', num: '01', label: 'Nộp CV' },
-  { id: 'apt', num: '02', label: 'Aptitude Test' },
-  { id: 'done', num: '03', label: 'Xác nhận' },
+  { id: 'cv', num: '1', label: 'Nộp CV' },
+  { id: 'apt', num: '2', label: 'Aptitude Test' },
+  { id: 'done', num: '3', label: 'Xác nhận' },
 ];
 
 export const CvAptPage: React.FC = () => {
@@ -131,37 +131,69 @@ export const CvAptPage: React.FC = () => {
   const isExpired = !Number.isNaN(deadlineTs) && Date.now() >= deadlineTs;
   const isClosed = config.phase_r1 === 'closed' || isExpired;
 
+  const activeStepIndex = STEP_ITEMS.findIndex((item) => item.id === step);
+  const progressPct =
+    STEP_ITEMS.length > 1 ? (activeStepIndex / (STEP_ITEMS.length - 1)) * 100 : 0;
+
   const stepBar = isAuthenticated ? (
-    <div
-      role="tablist"
-      aria-label="Các bước Vòng 1"
-      className="inline-grid w-full grid-cols-3 gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[#041026]/55 p-1 backdrop-blur-md sm:w-auto"
+    <nav
+      aria-label="Tiến trình Vòng 1"
+      className="mx-auto w-full max-w-[460px] px-2 sm:max-w-[520px]"
     >
-      {STEP_ITEMS.map((item) => {
-        const isCurrent = step === item.id;
-        const canOpen = item.id === 'cv' || Boolean(application);
-        return (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            aria-selected={isCurrent}
-            disabled={!canOpen}
-            onClick={() => canOpen && setStep(item.id)}
-            className={`flex min-h-[42px] items-center justify-center gap-1.5 rounded-[calc(var(--radius-control)-3px)] px-2.5 py-2 text-xs font-semibold transition-all whitespace-nowrap sm:px-5 ${
-              isCurrent
-                ? 'bg-[var(--accent-mint)] text-[#041026] shadow-sm cursor-pointer'
-                : canOpen
-                ? 'text-[var(--text-secondary)] hover:bg-white/10 hover:text-[var(--text-primary)] cursor-pointer'
-                : 'text-[var(--text-muted)] opacity-55 cursor-not-allowed'
-            }`}
-          >
-            <span className="font-mono-tabular opacity-80">{item.num}</span>
-            <span className="truncate">{item.label}</span>
-          </button>
-        );
-      })}
-    </div>
+      <div className="relative grid grid-cols-3 items-start">
+        {/* Horizontal luminous rail positioned behind the center of the circles */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[16.666%] right-[16.666%] top-[20px] sm:top-[22px] h-[2px] -translate-y-1/2 rounded-full bg-[rgba(150,213,204,0.22)]"
+        >
+          <div
+            className="h-full rounded-full bg-gradient-to-r from-[#d9f7e9] via-[#70f2f3] to-[#6fe7c9] shadow-[0_0_12px_rgba(112,242,243,0.65)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{ width: `${progressPct}%` }}
+          />
+        </div>
+
+        {STEP_ITEMS.map((item, idx) => {
+          const isCurrent = idx === activeStepIndex;
+          const isCompleted = idx < activeStepIndex;
+          const isLit = isCurrent || isCompleted;
+          const canOpen = item.id === 'cv' || Boolean(application);
+
+          return (
+            <button
+              key={item.id}
+              type="button"
+              aria-current={isCurrent ? 'step' : undefined}
+              disabled={!canOpen}
+              onClick={() => canOpen && setStep(item.id)}
+              className={`group relative z-10 flex flex-col items-center gap-2 focus-visible:outline-none ${
+                canOpen ? 'cursor-pointer' : 'cursor-not-allowed'
+              }`}
+            >
+              <span
+                className={`flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full font-display tabular-nums text-sm sm:text-base font-extrabold transition-all duration-300 ${
+                  isCurrent
+                    ? 'tys2-timeline-node text-[#f4fffb] ring-2 ring-[#d9f7e9]/80'
+                    : isCompleted
+                    ? 'border border-[#d9f7e9]/85 bg-[radial-gradient(circle_at_50%_50%,#041026_0%,#0c3b7a_52%,#1a66a4_78%,#6fe7c9_100%)] text-[#f4fffb] shadow-[0_0_16px_rgba(112,242,243,0.45)]'
+                    : 'border border-[rgba(150,213,204,0.32)] bg-[#061836] text-[var(--text-muted)] group-hover:border-[rgba(112,242,243,0.55)] group-hover:text-[var(--text-primary)]'
+                }`}
+              >
+                {item.num}
+              </span>
+              <span
+                className={`text-[11px] sm:text-xs font-semibold leading-tight tracking-tight text-center transition-colors ${
+                  isLit
+                    ? 'text-[var(--text-primary)]'
+                    : 'text-[var(--text-muted)] group-hover:text-[var(--text-secondary)]'
+                }`}
+              >
+                {item.label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </nav>
   ) : undefined;
 
   const infoColumn = (
@@ -234,9 +266,7 @@ export const CvAptPage: React.FC = () => {
 
   return (
     <SplitRoundLayout
-      kicker="VÒNG 01"
       title="CV Application & Aptitude Test"
-      meta="Hồ sơ CV & Kiểm tra Năng lực · Cá nhân · Top 50"
       belowMasthead={stepBar}
       infoColumn={infoColumn}
     >

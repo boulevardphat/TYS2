@@ -94,11 +94,23 @@ export const Header: React.FC = () => {
     };
   }, [menuMounted]);
 
+  const isRoundRoute =
+    route === '/cv-apt' ||
+    route === '/interview' ||
+    route === '/assessment' ||
+    route === '/final';
+
   // Track Logo 2 (hero) and Logo 3 (footer) visibility to drive Header Logo 1 states:
+  // - Round pages (1-4) -> always compact small header logo
   // - Logo 2 visible -> hide Logo 1
   // - Logo 3 visible -> compact Logo 1 inside header bar
   // - Neither visible -> larger square badge protruding below header bar
   useEffect(() => {
+    if (isRoundRoute) {
+      setLogoMode('compact');
+      return;
+    }
+
     let rafId: number | null = null;
 
     const isElementInViewport = (el: Element, topBound: number, bottomBound: number) => {
@@ -158,7 +170,7 @@ export const Header: React.FC = () => {
       scrollEl?.removeEventListener('scroll', scheduleEvaluate);
       window.removeEventListener('resize', scheduleEvaluate);
     };
-  }, [route]);
+  }, [isRoundRoute, route]);
 
   const handleNavClick = (target: typeof route) => {
     if (menuMounted) {

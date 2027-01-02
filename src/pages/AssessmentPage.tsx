@@ -128,9 +128,7 @@ export const AssessmentPage: React.FC = () => {
 
   return (
     <SplitRoundLayout
-      kicker="VÒNG 03"
       title="Assessment Center"
-      meta="Vòng thi nhóm · 18/4/2027 · 6 đội × 5"
       asideSpan={5}
       stretch
       infoColumn={roundInfo}

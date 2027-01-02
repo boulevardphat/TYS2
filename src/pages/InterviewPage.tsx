@@ -122,9 +122,7 @@ export const InterviewPage: React.FC = () => {
 
   return (
     <SplitRoundLayout
-      kicker="VÒNG 02"
       title="Individual Interview"
-      meta="Phỏng vấn Cá nhân · Top 50 → Top 30"
       infoColumn={infoColumn}
     >
       {!isAuthenticated ? (

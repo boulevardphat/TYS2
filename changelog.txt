@@ -487,6 +487,11 @@
   - `src/pages/InterviewPage.tsx` (Vòng 2): đồng bộ bảng thông tin vòng bên trái, đổi nhãn `FULL` thành `Hết chỗ`, hiển thị rõ số lượng khung giờ và gộp thanh xác nhận cạnh 1 nút chính `Xác nhận lịch`.
   - `src/pages/AssessmentPage.tsx` (Vòng 3): đồng bộ lưới `5/7` cân bằng như `FinalPage` (trái: `THÔNG TIN ĐỘI`, phải: `ĐỀ BÀI`), thay `<h1>` thành `Assessment Center`, bỏ chữ kỹ thuật `(Signed)`, ẩn hoàn toàn chuỗi `Lorem ipsum` khỏi giao diện và tách đúng 1 nút chính theo trạng thái (`Mở đề` / `Tải đề bài PDF`), đổi tiêu đề dưới thành `THÀNH VIÊN ĐỘI`.
 
+## Lần 74 — Turn 74 (2027-01-02)
+- **Tối giản tiêu đề cả 4 vòng (`SplitRoundLayout.tsx`, `CvAptPage.tsx`, `InterviewPage.tsx`, `AssessmentPage.tsx`, `FinalPage.tsx`):** bỏ toàn bộ nhãn phụ `VÒNG 01`–`04` và dòng metadata dưới tiêu đề, chỉ giữ duy nhất `<h1>` lớn đặt trực tiếp trên nền kính sọc phía trên đường kẻ mảnh.
+- **Stepper Vòng 1 (`src/pages/CvAptPage.tsx`):** chuyển sang dạng vòng tròn nối ngang căn giữa màn hình (`1 — 2 — 3`, `Nộp CV` / `Aptitude Test` / `Xác nhận`), dùng đúng ngôn ngữ nút tròn sáng và thanh nối gradient của timeline **Final Night** (`tys2-timeline-node`).
+- **Logo Header cố định ở cả 4 vòng (`src/components/layout/Header.tsx`):** khi ở `/cv-apt`, `/interview`, `/assessment`, `/final`, logo chương trình trên header luôn giữ nguyên kích thước nhỏ gọn (`compact`), không đổi sang ô vuông nhô xuống hay ẩn đi.
+
 
 
 

@@ -40,13 +40,13 @@ export const SplitRoundLayout: React.FC<SplitRoundLayoutProps> = ({
       {(kicker || title) && (
         <header className="border-b border-[var(--border-strong)] pb-6 sm:pb-9">
           {kicker && (
-            <p className="font-mono-tabular text-xs tracking-[0.2em] text-[var(--accent-mint)]">
+            <p className="mb-2 font-mono-tabular text-xs tracking-[0.2em] text-[var(--accent-mint)]">
               {kicker}
             </p>
           )}
           {title && (
             <h1
-              className="mt-2 font-display font-extrabold leading-[1.02] tracking-[-0.03em] text-[var(--text-primary)]"
+              className="font-display font-extrabold leading-[1.02] tracking-[-0.03em] text-[var(--text-primary)]"
               style={{ fontSize: 'clamp(2.1rem, 7vw, 4.75rem)', textWrap: 'balance' }}
             >
               {title}
@@ -57,9 +57,10 @@ export const SplitRoundLayout: React.FC<SplitRoundLayoutProps> = ({
               {meta}
             </p>
           )}
-          {belowMasthead && <div className="mt-6">{belowMasthead}</div>}
         </header>
       )}
+
+      {belowMasthead && <div className="mt-6 sm:mt-8">{belowMasthead}</div>}
 
       <div
         className={`mt-6 grid grid-cols-1 gap-6 sm:mt-8 sm:gap-8 lg:grid-cols-12 lg:gap-10 ${
