@@ -480,6 +480,13 @@
 - **Tối ưu hiệu năng desktop (chỉ chạy effect khu vực đang xem):** thêm hook `src/hooks/useSectionInView.ts` (`IntersectionObserver`) để tạm dừng tự động mọi animation ngoài màn hình — Hero logo shine (`WordmarkSlot`), YHR marquee, TYS1 logo shine (`Tys1LogoSlot`), lắc biển báo TYS1, và đèn hắt/glow Lộ trình (`RoadmapTimeline`) — kèm tiết lưu `mousemove` bằng `requestAnimationFrame` trong `src/App.tsx`.
 - **Tải trước tài nguyên (`index.html`, `src/lib/preloadAssets.ts`, `src/App.tsx`, `src/components/layout/FlutedGlassBg.tsx`, `src/components/layout/BrandSlot.tsx`, `src/pages/MainPage.tsx`):** thêm `<link rel="preload" as="image">` cho ảnh nền/logo/tagline đầu trang (`fetchpriority="high"`), `loading="eager" decoding="async"`, và trình preload nền khi trình duyệt rảnh (`requestIdleCallback`) cho toàn bộ ảnh thương hiệu & hoạt động.
 
+## Lần 73 — Turn 73 (2027-01-02)
+- Đồng bộ hệ thống phân cấp thị giác, độ dễ đọc, hành động rõ ràng và loại bỏ câu sáo rỗng/filler cho **Vòng 1–3** theo chuẩn **`MainPage` & `FinalPage` (Vòng 4)**:
+  - `src/components/layout/SplitRoundLayout.tsx`: chuyển sang đúng cấu trúc `FinalPage` gồm tiêu đề lớn trực tiếp trên nền kính sọc (`VÒNG 0X` + `<h1>` + dòng metadata ngăn cách bằng `·` không dùng pill + đường kẻ mảnh dưới), bên dưới là lưới 2 thẻ `.glass-plane` (`divide-y`, `tabular-nums`).
+  - `src/pages/CvAptPage.tsx` (Vòng 1): bổ sung thanh 3 bước trực quan (`01 Nộp CV`, `02 Aptitude Test`, `03 Xác nhận`), gom thông tin vòng & mã thí sinh về thẻ trái, làm thoáng form và cắt bỏ các câu mô tả thừa/trùng.
+  - `src/pages/InterviewPage.tsx` (Vòng 2): đồng bộ bảng thông tin vòng bên trái, đổi nhãn `FULL` thành `Hết chỗ`, hiển thị rõ số lượng khung giờ và gộp thanh xác nhận cạnh 1 nút chính `Xác nhận lịch`.
+  - `src/pages/AssessmentPage.tsx` (Vòng 3): đồng bộ lưới `5/7` cân bằng như `FinalPage` (trái: `THÔNG TIN ĐỘI`, phải: `ĐỀ BÀI`), thay `<h1>` thành `Assessment Center`, bỏ chữ kỹ thuật `(Signed)`, ẩn hoàn toàn chuỗi `Lorem ipsum` khỏi giao diện và tách đúng 1 nút chính theo trạng thái (`Mở đề` / `Tải đề bài PDF`), đổi tiêu đề dưới thành `THÀNH VIÊN ĐỘI`.
+
 
 
 

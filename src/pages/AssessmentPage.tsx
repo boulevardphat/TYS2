@@ -1,5 +1,6 @@
 import React from 'react';
 import { Download } from 'lucide-react';
+import { SplitRoundLayout } from '../components/layout/SplitRoundLayout';
 import { TeammateGrid } from '../components/ui/TeammateGrid';
 import { useAppState } from '../context/AppStateContext';
 import { formatVnDateTime, triggerTextDownload } from '../lib/validation';
@@ -21,8 +22,8 @@ export const AssessmentPage: React.FC = () => {
     if (!res.ok) {
       pushToast(
         res.error === 'UNAUTHORIZED'
-          ? 'Vui lòng đăng nhập để mở đề thi của đội.'
-          : 'Không thể mở đề thi lúc này.',
+          ? 'Vui lòng đăng nhập để mở đề.'
+          : 'Không thể mở đề lúc này.',
         'danger'
       );
       return;
@@ -47,104 +48,165 @@ export const AssessmentPage: React.FC = () => {
       textContent,
       'text/plain;charset=utf-8'
     );
-    pushToast('Đã tải tệp đề bài.', 'success');
+    pushToast('Đã tải đề bài.', 'success');
   };
 
-  if (!isAuthenticated) {
-    return (
-      <div className="mx-auto max-w-4xl px-4 py-20 sm:px-6">
-        <div className="glass-plane rounded-[var(--radius-panel)] border border-[var(--border-hairline)] p-10 text-center">
-          <p className="font-mono-tabular text-xs font-semibold text-[var(--status-warning)]">
+  const roundInfo = (
+    <div>
+      <h2 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">
+        {isAuthenticated ? 'THÔNG TIN ĐỘI' : 'THÔNG TIN VÒNG'}
+      </h2>
+      <dl className="mt-4 divide-y divide-[var(--border-hairline)] text-sm">
+        {isAuthenticated ? (
+          <>
+            <div className="py-3.5 first:pt-1">
+              <dt className="text-xs text-[var(--text-muted)]">Đội</dt>
+              <dd className="mt-1 font-display text-base font-bold text-[var(--text-primary)]">
+                {team.team_code} · {team.team_name}
+              </dd>
+            </div>
+            <div className="py-3.5">
+              <dt className="text-xs text-[var(--text-muted)]">Trạng thái đề</dt>
+              <dd className="mt-1 font-semibold text-[var(--text-primary)]">
+                {caseUnlock ? 'Đã mở' : 'Chưa mở'}
+              </dd>
+            </div>
+            <div className="py-3.5">
+              <dt className="text-xs text-[var(--text-muted)]">Cập nhật</dt>
+              <dd className="mt-1 tabular-nums text-[var(--text-secondary)]">
+                {caseUnlock
+                  ? `${formatVnDateTime(caseUnlock.opened_at)} · ${caseUnlock.opened_by_name}`
+                  : 'Mọi thành viên đều có quyền mở đề'}
+              </dd>
+            </div>
+            <div className="py-3.5 last:pb-1">
+              <dt className="text-xs text-[var(--text-muted)]">Thời gian</dt>
+              <dd className="mt-1 tabular-nums font-semibold text-[var(--text-primary)]">
+                18/4/2027 (dự kiến)
+              </dd>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="py-3.5 first:pt-1">
+              <dt className="text-xs text-[var(--text-muted)]">Thời gian</dt>
+              <dd className="mt-1 tabular-nums font-semibold text-[var(--text-primary)]">
+                18/4/2027 (dự kiến)
+              </dd>
+            </div>
+            <div className="py-3.5">
+              <dt className="text-xs text-[var(--text-muted)]">Hình thức</dt>
+              <dd className="mt-1 font-semibold text-[var(--text-primary)]">
+                Group Discussion Case &amp; Individual Case
+              </dd>
+            </div>
+            <div className="py-3.5 last:pb-1">
+              <dt className="text-xs text-[var(--text-muted)]">Quy mô</dt>
+              <dd className="mt-1 font-semibold text-[var(--text-primary)]">
+                Top 30 · 6 đội × 5 thành viên
+              </dd>
+            </div>
+          </>
+        )}
+      </dl>
+    </div>
+  );
+
+  const teammateSection = isAuthenticated ? (
+    <section aria-label="Thành viên đội">
+      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-hairline)] pb-4">
+        <h2 className="font-display text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-[var(--text-primary)]">
+          THÀNH VIÊN ĐỘI
+        </h2>
+        <span className="font-mono-tabular text-xs text-[var(--text-secondary)]">
+          {team.members.length} thành viên · {team.team_code}
+        </span>
+      </div>
+      <TeammateGrid members={team.members} currentUserId={user.id} />
+    </section>
+  ) : undefined;
+
+  return (
+    <SplitRoundLayout
+      kicker="VÒNG 03"
+      title="Assessment Center"
+      meta="Vòng thi nhóm · 18/4/2027 · 6 đội × 5"
+      asideSpan={5}
+      stretch
+      infoColumn={roundInfo}
+      afterGrid={teammateSection}
+    >
+      {!isAuthenticated ? (
+        <div className="my-auto py-6 sm:py-10">
+          <h2 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[var(--status-warning)]">
             YÊU CẦU ĐĂNG NHẬP
-          </p>
-          <h1 className="mt-3 font-display text-3xl font-bold text-[var(--text-primary)]">
-            Assessment Center
-          </h1>
-          <p className="mt-2 text-sm text-[var(--text-secondary)]">
-            18/4/2027 (dự kiến) · Top 30 chia thành 06 đội tham gia Group Discussion Case &amp; Individual Case.
+          </h2>
+          <p className="mt-3 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+            Đăng nhập để xem đội và mở đề thi
           </p>
           <button
             type="button"
             onClick={() => setAuthModalOpen(true)}
-            className="tys2-shine mt-8 rounded-[var(--radius-button)] bg-[#0b7a68] px-7 py-3 text-sm font-semibold text-white hover:bg-[#096456] cursor-pointer"
+            className="tys2-shine mt-6 min-h-[48px] rounded-[var(--radius-button)] bg-[#0b7a68] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#096456] cursor-pointer"
           >
             Đăng nhập bằng Google
           </button>
         </div>
-      </div>
-    );
-  }
+      ) : (
+        <div className="flex h-full flex-col justify-between gap-6">
+          <div>
+            <h2
+              className={`font-display text-xs font-bold uppercase tracking-[0.18em] ${
+                caseUnlock ? 'text-[var(--accent-mint)]' : 'text-[var(--text-muted)]'
+              }`}
+            >
+              {caseUnlock ? `ĐỀ BÀI · ${caseStudy.code}` : 'ĐỀ BÀI'}
+            </h2>
 
-  return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-10">
-      <div className="flex flex-col gap-3 border-b border-[var(--border-hairline)] pb-8 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="font-mono-tabular text-xs tracking-[0.16em] text-[var(--accent-mint)]">
-            VÒNG 03
-          </p>
-          <h1 className="mt-2 font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">
-            Đội {team.team_code} — {team.team_name}
-          </h1>
-        </div>
-        <p className="max-w-sm text-xs sm:text-sm text-[var(--text-secondary)] sm:text-right">
-          {caseUnlock
-            ? `Mở lúc ${formatVnDateTime(caseUnlock.opened_at)} bởi ${caseUnlock.opened_by_name}`
-            : 'Ai trong đội cũng có quyền mở đề.'}
-        </p>
-      </div>
+            <p className="mt-3 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
+              {caseUnlock ? 'Group Discussion Case' : 'Đề bài chưa mở'}
+            </p>
 
-      <div className="mt-10 space-y-12">
-        <article className="glass-plane rounded-[var(--radius-panel)] border border-[var(--border-hairline)] p-6 sm:p-10">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0">
-              <p
-                className={`font-mono-tabular text-xs font-semibold tracking-[0.16em] ${
-                  caseUnlock ? 'text-[var(--accent-mint)]' : 'text-[var(--text-muted)]'
-                }`}
+            {caseUnlock && (
+              <dl className="mt-5 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] text-sm">
+                <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+                  <dt className="text-xs text-[var(--text-muted)]">Tệp đề bài</dt>
+                  <dd className="font-mono-tabular font-semibold text-[var(--text-primary)]">
+                    {caseStudy.pdf_file_name}
+                  </dd>
+                </div>
+                <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+                  <dt className="text-xs text-[var(--text-muted)]">Mở bởi</dt>
+                  <dd className="font-semibold text-[var(--text-primary)]">
+                    {caseUnlock.opened_by_name}
+                  </dd>
+                </div>
+              </dl>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[var(--border-hairline)] pt-5">
+            {!caseUnlock ? (
+              <button
+                type="button"
+                onClick={handleUnlock}
+                className="tys2-shine tys2-shine-idle min-h-[48px] w-full sm:w-auto rounded-[var(--radius-button)] bg-[#0b7a68] px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#096456] cursor-pointer"
               >
-                {caseUnlock ? caseStudy.code : 'CHƯA MỞ ĐỀ'}
-              </p>
-              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
-                {caseUnlock ? caseStudy.title : 'Đề bài chưa được mở'}
-              </h2>
-            </div>
-
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center shrink-0">
-              {!caseUnlock && (
-                <button
-                  type="button"
-                  onClick={handleUnlock}
-                  className="tys2-shine tys2-shine-idle inline-flex items-center justify-center rounded-[var(--radius-button)] border border-[#0b7a68] bg-[#0b7a68] px-5 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#096456] whitespace-nowrap cursor-pointer"
-                >
-                  Mở đề
-                </button>
-              )}
-
+                Mở đề
+              </button>
+            ) : (
               <button
                 type="button"
                 onClick={handleDownloadBrief}
-                disabled={!caseUnlock}
-                aria-disabled={!caseUnlock}
-                className={`inline-flex items-center justify-center gap-2 rounded-[var(--radius-button)] border px-5 py-3 text-xs font-semibold whitespace-nowrap ${
-                  caseUnlock
-                    ? 'tys2-shine border-[#0b7a68] bg-[#0b7a68] text-white hover:bg-[#096456] cursor-pointer'
-                    : 'border-[var(--border-hairline)] bg-[#dce5ec] text-[#6d8299] opacity-80 cursor-not-allowed'
-                }`}
+                className="tys2-shine inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-[var(--radius-button)] bg-[#0b7a68] px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#096456] cursor-pointer"
               >
-                <Download size={15} strokeWidth={1.75} aria-hidden="true" />
-                <span>Tải PDF đề bài (Signed)</span>
+                <Download size={16} strokeWidth={1.75} aria-hidden="true" />
+                <span>Tải đề bài PDF</span>
               </button>
-            </div>
+            )}
           </div>
-        </article>
-
-        <section aria-label="Thông tin 5 thành viên đội">
-          <h2 className="mb-5 font-display text-xl font-bold text-[var(--text-primary)]">
-            Teammate · Đội {team.team_code}
-          </h2>
-          <TeammateGrid members={team.members} currentUserId={user.id} />
-        </section>
-      </div>
-    </div>
+        </div>
+      )}
+    </SplitRoundLayout>
   );
 };

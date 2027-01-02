@@ -55,24 +55,22 @@ export const InterviewPage: React.FC = () => {
 
   const handleConfirm = () => {
     if (!selectedSlotId) {
-      pushToast('Vui lòng chọn một khung giờ phỏng vấn.', 'warning');
+      pushToast('Vui lòng chọn một khung giờ.', 'warning');
       return;
     }
     const result = bookInterviewSlot(selectedSlotId);
     if (!result.ok) {
       const errorText =
         result.error === 'SLOT_FULL'
-          ? 'Khung giờ vừa chọn đã đủ chỗ. Vui lòng chọn slot khác.'
+          ? 'Khung giờ vừa chọn đã hết chỗ.'
           : result.error === 'NOT_ELIGIBLE'
-          ? 'Tài khoản của bạn chưa thuộc danh sách đủ điều kiện Vòng 2.'
-          : 'Không thể xác nhận lịch phỏng vấn lúc này.';
+          ? 'Tài khoản chưa đủ điều kiện đặt lịch Vòng 2.'
+          : 'Không thể xác nhận lịch lúc này.';
       pushToast(errorText, 'danger');
       return;
     }
     pushToast(
-      result.changed
-        ? 'Đã xác nhận khung giờ phỏng vấn thành công.'
-        : 'Bạn đang giữ khung giờ này.',
+      result.changed ? 'Đã xác nhận lịch phỏng vấn.' : 'Bạn đang giữ khung giờ này.',
       'success'
     );
     setEditing(false);
@@ -89,106 +87,109 @@ export const InterviewPage: React.FC = () => {
       endTime: bookedSlot.end_time,
     });
     triggerTextDownload(`TYS2_Interview_${user.candidate_code}.ics`, ics, 'text/calendar;charset=utf-8');
-    pushToast('Đã tải tệp lịch phỏng vấn (.ics) để thêm vào Google Calendar.', 'success');
+    pushToast('Đã tải tệp lịch (.ics).', 'success');
   };
 
   const infoColumn = (
-    <div className="flex flex-col gap-5">
-      <div>
-        <p className="font-mono-tabular text-xs text-[var(--accent-mint)]">VÒNG 02</p>
-        <h1 className="mt-1.5 font-display text-2xl font-bold text-[var(--text-primary)]">
-          Individual Interview
-        </h1>
-        <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-          05/4 – 08/4/2027 (dự kiến) · Top 50 thí sinh phỏng vấn trực tiếp cùng Ban Giám khảo để đánh giá giao tiếp, tư duy và định hướng nghề Nhân sự. Chọn Top 30 vào Vòng 3.
-        </p>
-      </div>
-
-      <div className="space-y-2.5 border-t border-[var(--border-hairline)] pt-4 text-xs text-[var(--text-secondary)]">
-        <div className="flex items-center justify-between">
-          <span className="text-[var(--text-muted)]">Ngôn ngữ</span>
-          <span className="text-[var(--text-primary)]">Tiếng Việt</span>
+    <div>
+      <h2 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">
+        THÔNG TIN VÒNG
+      </h2>
+      <dl className="mt-4 divide-y divide-[var(--border-hairline)] text-sm">
+        <div className="py-3.5 first:pt-1">
+          <dt className="text-xs text-[var(--text-muted)]">Thời gian</dt>
+          <dd className="mt-1 tabular-nums font-semibold text-[var(--text-primary)]">
+            05/4 – 08/4/2027 (dự kiến)
+          </dd>
         </div>
-        <div className="flex items-center justify-between">
-          <span className="text-[var(--text-muted)]">Hình thức</span>
-          <span className="text-[var(--text-primary)]">Phỏng vấn cá nhân</span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-[var(--text-muted)]">Hạn đổi lịch</span>
-          <span className="font-mono-tabular text-[var(--text-primary)]">
+        <div className="py-3.5">
+          <dt className="text-xs text-[var(--text-muted)]">Hạn đổi lịch</dt>
+          <dd className="mt-1 tabular-nums font-semibold text-[var(--text-primary)]">
             {formatVnDateTime(config.deadline_r2)}
-          </span>
+          </dd>
         </div>
-      </div>
+        <div className="py-3.5">
+          <dt className="text-xs text-[var(--text-muted)]">Ngôn ngữ</dt>
+          <dd className="mt-1 font-semibold text-[var(--text-primary)]">Tiếng Việt</dd>
+        </div>
+        <div className="py-3.5 last:pb-1">
+          <dt className="text-xs text-[var(--text-muted)]">Chỉ tiêu</dt>
+          <dd className="mt-1 font-semibold text-[var(--text-primary)]">Top 30 vào Vòng 3</dd>
+        </div>
+      </dl>
     </div>
   );
 
   return (
-    <SplitRoundLayout infoColumn={infoColumn}>
+    <SplitRoundLayout
+      kicker="VÒNG 02"
+      title="Individual Interview"
+      meta="Phỏng vấn Cá nhân · Top 50 → Top 30"
+      infoColumn={infoColumn}
+    >
       {!isAuthenticated ? (
-        <div className="py-8">
-          <p className="font-mono-tabular text-xs text-[var(--status-warning)]">
+        <div className="py-6 sm:py-10">
+          <h2 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[var(--status-warning)]">
             YÊU CẦU ĐĂNG NHẬP
-          </p>
-          <h2 className="mt-2 font-display text-xl font-bold text-[var(--text-primary)]">
-            Đăng nhập để kiểm tra quyền đặt lịch Vòng 2
           </h2>
+          <p className="mt-3 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+            Đăng nhập để chọn khung giờ phỏng vấn
+          </p>
           <button
             type="button"
             onClick={() => setAuthModalOpen(true)}
-            className="tys2-shine mt-6 rounded-[var(--radius-button)] bg-[#0b7a68] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#096456] cursor-pointer"
+            className="tys2-shine mt-6 min-h-[48px] rounded-[var(--radius-button)] bg-[#0b7a68] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#096456] cursor-pointer"
           >
             Đăng nhập bằng Google
           </button>
         </div>
       ) : !isEligible ? (
-        <div className="py-8">
-          <p className="font-mono-tabular text-xs text-[var(--text-muted)]">
+        <div className="py-6 sm:py-10">
+          <h2 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">
             CHƯA ĐỦ ĐIỀU KIỆN
-          </p>
-          <h2 className="mt-2 font-display text-xl font-bold text-[var(--text-primary)]">
-            Tài khoản chưa được cấp quyền đặt lịch phỏng vấn
           </h2>
-          <p className="mt-2 max-w-lg text-sm leading-relaxed text-[var(--text-secondary)]">
-            Vòng 2 — Individual Interview chỉ mở đặt lịch cho thí sinh thuộc Top 50 vượt qua Vòng 1. Vui lòng kiểm tra lại email hoặc liên hệ BTC nếu có nhầm lẫn.
+          <p className="mt-3 font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+            Tài khoản này chưa được mở đặt lịch
+          </p>
+          <p className="mt-2 text-sm text-[var(--text-secondary)]">
+            Dành cho thí sinh Top 50 sau Vòng 1.
           </p>
         </div>
       ) : bookedSlot && !editing ? (
-        <div className="space-y-6 py-2">
-          <div>
-            <p className="font-mono-tabular text-xs text-[var(--accent-mint)]">ĐÃ XÁC NHẬN</p>
-            <h2 className="mt-1 font-display text-2xl font-bold text-[var(--text-primary)]">
-              Cảm ơn {user.full_name}!
+        <div className="space-y-6">
+          <div className="border-b border-[var(--border-hairline)] pb-4">
+            <h2 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent-mint)]">
+              ĐÃ XÁC NHẬN
             </h2>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
-              Lịch phỏng vấn Vòng 2 của bạn đã được ghi nhận:
+            <p className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+              Lịch phỏng vấn của {user.full_name}
             </p>
           </div>
 
-          <div className="divide-y divide-[var(--border-hairline)] rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-white/85 px-5 text-sm">
-            <div className="flex flex-col sm:flex-row sm:justify-between gap-1 py-3.5">
-              <span className="text-[var(--text-muted)]">Ngày giờ</span>
-              <span className="font-mono-tabular font-semibold text-[var(--text-primary)]">
+          <dl className="divide-y divide-[var(--border-hairline)] rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-white/90 px-5 text-sm">
+            <div className="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <dt className="text-xs text-[var(--text-muted)]">Thời gian</dt>
+              <dd className="font-mono-tabular font-semibold text-[var(--text-primary)]">
                 {bookedSlot.start_time}–{bookedSlot.end_time} · {formatSlotDateDisplay(bookedSlot.slot_date)}
-              </span>
+              </dd>
             </div>
-            <div className="flex flex-col sm:flex-row sm:justify-between gap-1 py-3.5">
-              <span className="text-[var(--text-muted)]">Hội đồng / Tag</span>
-              <span className="text-[var(--text-primary)]">{bookedSlot.panel_tag}</span>
+            <div className="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <dt className="text-xs text-[var(--text-muted)]">Hội đồng</dt>
+              <dd className="font-semibold text-[var(--text-primary)]">{bookedSlot.panel_tag}</dd>
             </div>
-            <div className="flex flex-col sm:flex-row sm:justify-between gap-1 py-3.5">
-              <span className="text-[var(--text-muted)]">Phòng / Link</span>
-              <span className="text-[var(--text-primary)]">
+            <div className="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <dt className="text-xs text-[var(--text-muted)]">Hình thức &amp; Địa điểm</dt>
+              <dd className="font-semibold text-[var(--text-primary)]">
                 {bookedSlot.format} · {bookedSlot.location}
-              </span>
+              </dd>
             </div>
-          </div>
+          </dl>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4 border-t border-[var(--border-hairline)] pt-5">
             <button
               type="button"
               onClick={handleDownloadCalendar}
-              className="tys2-shine inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-[var(--radius-button)] bg-[#0b7a68] px-5 py-3 text-sm font-semibold text-white hover:bg-[#096456] cursor-pointer"
+              className="tys2-shine inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-[var(--radius-button)] bg-[#0b7a68] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#096456] cursor-pointer"
             >
               <CalendarPlus size={16} strokeWidth={1.75} aria-hidden="true" />
               <span>Thêm vào Google Calendar</span>
@@ -200,26 +201,23 @@ export const InterviewPage: React.FC = () => {
                 setSelectedSlotId(bookedSlot.id);
                 setEditing(true);
               }}
-              className="border-b border-[var(--border-strong)] pb-0.5 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+              className="min-h-[44px] px-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
             >
-              Đổi lịch phỏng vấn
+              Đổi lịch
             </button>
           </div>
-          <p className="text-xs text-[var(--text-muted)]">
-            Cho phép đổi lịch trước {formatVnDateTime(config.deadline_r2)}.
-          </p>
         </div>
       ) : (
         <div className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
-            <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
-              Chọn khung giờ phỏng vấn
+            <h2 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">
+              CHỌN KHUNG GIỜ PHỎNG VẤN
             </h2>
             {editing && (
               <button
                 type="button"
                 onClick={() => setEditing(false)}
-                className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                className="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
               >
                 Huỷ đổi lịch
               </button>
@@ -253,28 +251,33 @@ export const InterviewPage: React.FC = () => {
             })}
           </div>
 
-          <div>
-            <label
-              htmlFor="panel-filter"
-              className="block text-xs font-medium text-[var(--text-secondary)]"
-            >
-              Tag / Phòng phỏng vấn
-            </label>
-            <select
-              id="panel-filter"
-              value={panelFilter}
-              onChange={(e) => setPanelFilter(e.target.value)}
-              className="mt-1.5 min-h-[46px] w-full sm:max-w-xs rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none"
-            >
-              {panelTags.map((tag) => (
-                <option key={tag} value={tag}>
-                  {tag}
-                </option>
-              ))}
-            </select>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="w-full sm:w-auto">
+              <label
+                htmlFor="panel-filter"
+                className="block text-xs font-medium text-[var(--text-secondary)]"
+              >
+                Hội đồng
+              </label>
+              <select
+                id="panel-filter"
+                value={panelFilter}
+                onChange={(e) => setPanelFilter(e.target.value)}
+                className="mt-1.5 min-h-[44px] w-full sm:min-w-[240px] rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-white px-3.5 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-mint)] focus:outline-none"
+              >
+                {panelTags.map((tag) => (
+                  <option key={tag} value={tag}>
+                    {tag}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <p className="font-mono-tabular text-xs text-[var(--text-muted)]">
+              {visibleSlots.length} khung giờ
+            </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
             {visibleSlots.map((slot) => {
               const isMine = booking?.slot_id === slot.id;
               const isFull = slot.booked_count >= slot.capacity && !isMine;
@@ -286,20 +289,20 @@ export const InterviewPage: React.FC = () => {
                   type="button"
                   disabled={isFull}
                   onClick={() => setSelectedSlotId(slot.id)}
-                  className={`flex min-h-[84px] flex-col items-start justify-between rounded-[var(--radius-card)] border p-3.5 sm:p-4 text-left transition-all ${
+                  className={`flex min-h-[88px] flex-col items-start justify-between rounded-[var(--radius-card)] border p-3.5 sm:p-4 text-left transition-all ${
                     isFull
-                      ? 'border-[var(--border-hairline)] bg-[#e9f0f5]/70 opacity-50 cursor-not-allowed'
+                      ? 'border-[var(--border-hairline)] bg-[#e9f0f5]/70 opacity-55 cursor-not-allowed'
                       : isSelected
                       ? 'border-[#0b7a68] bg-[#e6f7f3] shadow-sm cursor-pointer'
-                      : 'border-[var(--border-hairline)] bg-white/85 hover:border-[#0b7a68]/50 hover:bg-white cursor-pointer'
+                      : 'border-[var(--border-hairline)] bg-white/90 hover:border-[#0b7a68]/50 hover:bg-white cursor-pointer'
                   }`}
                 >
                   <div className="flex w-full items-baseline justify-between gap-2">
-                    <span className="font-mono-tabular text-[17px] sm:text-base font-bold text-[var(--text-primary)]">
+                    <span className="font-mono-tabular text-base font-bold text-[var(--text-primary)] whitespace-nowrap">
                       {slot.start_time}
                     </span>
                     <span
-                      className={`font-mono-tabular text-[11px] sm:text-xs font-semibold ${
+                      className={`font-mono-tabular text-[11px] font-semibold whitespace-nowrap ${
                         isFull
                           ? 'text-[var(--status-danger)]'
                           : isMine
@@ -307,13 +310,16 @@ export const InterviewPage: React.FC = () => {
                           : 'text-[var(--text-secondary)]'
                       }`}
                     >
-                      {isFull ? 'FULL' : `${slot.booked_count}/${slot.capacity}`}
+                      {isFull ? 'Hết chỗ' : `${slot.booked_count}/${slot.capacity}`}
                     </span>
                   </div>
-                  <div className="mt-2">
-                    <p className="truncate text-xs text-[var(--text-secondary)]">{slot.panel_tag}</p>
+                  <div className="mt-2 w-full">
+                    <p className="truncate text-xs font-medium text-[var(--text-primary)]">
+                      {slot.panel_tag}
+                    </p>
                     <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
-                      {slot.format} {isMine ? '· Đang giữ' : ''}
+                      {slot.format}
+                      {isMine ? ' · Đang giữ' : ''}
                     </p>
                   </div>
                 </button>
@@ -321,24 +327,26 @@ export const InterviewPage: React.FC = () => {
             })}
           </div>
 
-          {selectedSlot && (
-            <div className="rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-white/85 px-4 py-3 text-xs text-[var(--text-secondary)]">
-              Đã chọn:{' '}
-              <strong className="font-mono-tabular text-[var(--text-primary)]">
-                {selectedSlot.start_time}–{selectedSlot.end_time} ({formatSlotDateDisplay(selectedSlot.slot_date)})
-              </strong>{' '}
-              · {selectedSlot.panel_tag}
-            </div>
-          )}
-
-          <div className="flex justify-end pt-1">
+          <div className="flex flex-col gap-3 border-t border-[var(--border-hairline)] pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+              {selectedSlot ? (
+                <>
+                  <span className="font-mono-tabular font-semibold text-[var(--text-primary)]">
+                    {selectedSlot.start_time}–{selectedSlot.end_time} · {formatSlotDateDisplay(selectedSlot.slot_date)}
+                  </span>{' '}
+                  · {selectedSlot.panel_tag}
+                </>
+              ) : (
+                'Chưa chọn khung giờ.'
+              )}
+            </p>
             <button
               type="button"
               onClick={handleConfirm}
               disabled={!selectedSlotId}
-              className="tys2-shine min-h-[50px] w-full sm:w-auto rounded-[var(--radius-button)] bg-[#0b7a68] px-6 py-3 text-sm font-semibold text-white hover:bg-[#096456] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+              className="tys2-shine min-h-[48px] w-full sm:w-auto shrink-0 rounded-[var(--radius-button)] bg-[#0b7a68] px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#096456] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
             >
-              Xác nhận lịch phỏng vấn
+              Xác nhận lịch
             </button>
           </div>
         </div>
