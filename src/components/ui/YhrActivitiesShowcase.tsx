@@ -15,30 +15,43 @@ interface ActivityItem {
   year: string;
 }
 
-const ActivityCardFace: React.FC<{ item: ActivityItem }> = ({ item }) => (
-  <div className="flex w-full flex-col items-center">
-    <div className="aspect-[4/5] w-full overflow-hidden rounded-[15px] bg-[#041026] shadow-[0_18px_40px_-20px_rgba(2,10,28,0.72)]">
-      <img
-        src={item.imageSrc}
-        alt={`${item.title} — ${item.year}`}
-        loading="eager"
-        decoding="async"
-        draggable={false}
-        className="h-full w-full object-cover object-center select-none"
-      />
-    </div>
-    <div className="mt-3 flex flex-col items-center px-1 text-center">
-      <h3 className="font-display text-sm font-extrabold leading-snug tracking-tight text-[var(--text-primary)] sm:text-base">
-        {item.title}
-      </h3>
-      <p className="mt-0.5 font-mono-tabular text-[11px] font-medium tracking-[0.12em] text-[var(--text-secondary)]">
-        {item.year}
-      </p>
-    </div>
-  </div>
-);
+const renderTitleLines = (title: string) => {
+  const lines = title.split('\n');
+  return lines.map((line, idx) => (
+    <React.Fragment key={idx}>
+      {idx > 0 && <br />}
+      {line}
+    </React.Fragment>
+  ));
+};
 
-export const YhrActivitiesShowcase: React.FC = () => {
+const ActivityCardFace: React.FC<{ item: ActivityItem }> = ({ item }) => {
+  const plainTitle = item.title.replace(/\n/g, ' ');
+  return (
+    <div className="flex w-full flex-col items-center">
+      <div className="aspect-[4/5] w-full overflow-hidden rounded-[15px] bg-[#041026] shadow-[0_18px_40px_-20px_rgba(2,10,28,0.72)]">
+        <img
+          src={item.imageSrc}
+          alt={`${plainTitle} — ${item.year}`}
+          loading="eager"
+          decoding="async"
+          draggable={false}
+          className="h-full w-full object-cover object-center select-none"
+        />
+      </div>
+      <div className="mt-3 flex flex-col items-center px-1 text-center">
+        <h3 className="font-display text-sm font-extrabold leading-snug tracking-tight text-balance text-[var(--text-primary)] sm:text-base">
+          {renderTitleLines(item.title)}
+        </h3>
+        <p className="mt-0.5 font-mono-tabular text-[11px] font-medium tracking-[0.12em] text-[var(--text-secondary)]">
+          {item.year}
+        </p>
+      </div>
+    </div>
+  );
+};
+
+export const YhrActivitiesShowcase: React.FC<{ sectionId?: string }> = ({ sectionId }) => {
   const items = YHR_ACTIVITIES.items;
   const sectionRef = useRef<HTMLElement>(null);
   const swiperRef = useRef<SwiperInstance | null>(null);
@@ -64,13 +77,14 @@ export const YhrActivitiesShowcase: React.FC = () => {
 
   return (
     <section
+      id={sectionId}
       ref={sectionRef}
       data-inview={isInView ? 'true' : 'false'}
       aria-label={YHR_ACTIVITIES.heading}
-      className="w-full overflow-x-clip pb-12 sm:pb-16 lg:pb-20"
+      className="w-full scroll-mt-14 md:scroll-mt-16 overflow-x-clip pb-12 pt-4 sm:pb-16 lg:pb-20"
     >
       <div className="mx-auto mb-8 max-w-7xl px-4 text-center sm:mb-10 sm:px-6 lg:px-10">
-        <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-4xl">
+        <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-balance text-[var(--text-primary)] sm:text-3xl lg:text-4xl">
           {YHR_ACTIVITIES.heading}
         </h2>
       </div>

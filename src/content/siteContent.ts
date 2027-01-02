@@ -8,25 +8,25 @@ import type {
 } from '../types/app';
 
 export const BRAND_ASSETS = {
-  wordmarkSrc: '/brand/TYS2/logo-tys2.webp',
+  wordmarkSrc: '/brand/tys2/tys2-logo-tys2.webp',
   wordmarkAlt: '2nd THE YNSIGHT',
-  taglineSrc: '/brand/TYS2/tagline-be-the-starter.webp',
+  taglineSrc: '/brand/tys2/tys2-tagline-be-the-starter.webp',
   taglineAlt: 'Be the Starter',
-  clubLogoSrc: '/brand/TYS2/logo-yhr.webp',
+  clubLogoSrc: '/brand/tys2/tys2-logo-yhr.webp',
   clubLogoAlt: 'Logo YHR',
-  csseLogoSrc: '/brand/TYS2/logo-csse.webp',
+  csseLogoSrc: '/brand/tys2/tys2-logo-csse.webp',
   csseLogoAlt: 'Logo CSSE',
-  csseYhrBannerSrc: '/brand/TYS2/Banner%20CSSE%20YHR.webp',
+  csseYhrBannerSrc: '/brand/tys2/tys2-banner-csse-yhr.webp',
   csseYhrBannerAlt: 'Banner CSSE & YHR',
-  tys1BannerSrc: '/brand/TYS1/Banner%20TYS1.webp',
+  tys1BannerSrc: '/brand/tys1/tys1-banner.webp',
   tys1BannerAlt: 'Banner THE YNSIGHT #1 - Làm nghề cho ra tiếng',
-  tys1LogoSrc: '/brand/TYS1/Logo%20TYS1.webp',
+  tys1LogoSrc: '/brand/tys1/tys1-logo.webp',
   tys1LogoAlt: 'THE YNSIGHT #1 — Làm nghề cho ra tiếng',
-  tys1PosterSrc: '/brand/TYS1/Poster%20TYS1.webp',
+  tys1PosterSrc: '/brand/tys1/tys1-poster.webp',
   tys1PosterAlt: 'Poster THE YNSIGHT #1 — Làm nghề cho ra tiếng',
-  tys1ElementSrc: '/brand/TYS1/Element%20TYS1.webp',
+  tys1ElementSrc: '/brand/tys1/tys1-element.webp',
   tys1ElementAlt: 'Biển báo cách điệu THE YNSIGHT #1',
-  backgroundSrc: '/brand/TYS2/background.webp',
+  backgroundSrc: '/brand/tys2/tys2-bg.webp',
 };
 
 export const INITIAL_CONFIG: AppConfig = {
@@ -111,50 +111,65 @@ export const ROUNDS_META: RoundMeta[] = [
   },
 ];
 
+export const MAIN_NAV_SECTIONS = [
+  { id: 'gioi-thieu', index: '01', label: 'Giới thiệu' },
+  { id: 'don-vi-to-chuc', index: '02', label: 'CSSE & YHR' },
+  { id: 'hoat-dong', index: '03', label: 'Hoạt động' },
+  { id: 'tys1', index: '04', label: 'Nhìn lại TYS1' },
+  { id: 'lo-trinh', index: '05', label: 'Lộ trình' },
+  { id: 'lien-he', index: '06', label: 'Liên hệ' },
+] as const;
+
+export type MainSectionId = (typeof MAIN_NAV_SECTIONS)[number]['id'];
+
 export const ABOUT_CONTENT = {
   heroSubtitle:
     'Cuộc thi mô phỏng quy trình tuyển dụng thực tế ngành Nhân sự (HR) theo định hướng Management Trainee, do CLB Nguồn Nhân Lực Trẻ (YHR) trực thuộc Trung tâm Hỗ trợ Người học và Khởi nghiệp (CSSE) tổ chức.',
+  heroSubtitleSegments: [
+    'Cuộc thi mô phỏng quy trình tuyển dụng',
+    'thực tế ngành Nhân sự (HR)',
+    'theo định hướng Management Trainee,',
+    'do CLB Nguồn Nhân Lực Trẻ (YHR)',
+    'trực thuộc Trung tâm Hỗ trợ Người học',
+    'và Khởi nghiệp (CSSE) tổ chức.',
+  ] as const,
   yhr: {
     title: 'CLB Nguồn Nhân Lực Trẻ',
-    subtitle: 'Trực thuộc Trung tâm Hỗ trợ Người học và Khởi nghiệp',
+    subtitleLines: [
+      'Trực thuộc Trung tâm Hỗ trợ',
+      'Người học và Khởi nghiệp',
+    ] as const,
     stats: [
       {
         value: '16+',
-        label: 'NĂM PHÁT TRIỂN',
-        caption: 'Kết nối sinh viên với doanh nghiệp qua các chương trình chuyên môn',
+        labelLines: ['NĂM PHÁT TRIỂN'] as const,
+        caption: 'Kết nối sinh\u00a0viên với doanh\u00a0nghiệp qua các chương\u00a0trình chuyên\u00a0môn',
       },
       {
         value: '200+',
-        label: 'ĐỐI TÁC DOANH NGHIỆP',
-        caption: 'Đồng hành qua các tọa đàm và hội thảo thực tiễn',
+        labelLines: ['ĐỐI TÁC', 'DOANH NGHIỆP'] as const,
+        caption: 'Đồng\u00a0hành qua các tọa\u00a0đàm và hội\u00a0thảo thực\u00a0tiễn',
       },
       {
         value: '5.000+',
-        label: 'NGƯỜI THAM GIA MỖI NĂM',
-        caption: 'Sân chơi giúp sinh viên nâng cao năng lực đáp ứng nhà tuyển dụng',
+        labelLines: ['NGƯỜI THAM GIA', 'MỖI NĂM'] as const,
+        caption: 'Sân\u00a0chơi giúp sinh\u00a0viên nâng\u00a0cao năng\u00a0lực đáp\u00a0ứng nhà\u00a0tuyển\u00a0dụng',
       },
     ],
   },
   csse: {
-    title: 'Trung tâm Hỗ trợ Người học & Khởi nghiệp',
-    subtitle: 'Trực thuộc Phòng Công tác sinh viên · ĐH KHXH&NV, ĐHQG-HCM',
-    pillars: [
-      {
-        value: 'LOREM',
-        label: 'IPSUM DOLOR',
-        caption: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-      },
-      {
-        value: 'SIT AMET',
-        label: 'CONSECTETUR',
-        caption: 'Sed do eiusmod tempor incididunt ut labore et dolore.',
-      },
-      {
-        value: 'ADIPISCING',
-        label: 'ELIT SED DO',
-        caption: 'Ut enim ad minim veniam, quis nostrud exercitation.',
-      },
-    ],
+    titleLines: [
+      'Trung tâm Hỗ trợ',
+      'Người học & Khởi nghiệp',
+    ] as const,
+    subtitleLines: [
+      'Trực thuộc Phòng Công tác sinh viên',
+      'ĐH KHXH&NV, ĐHQG-HCM',
+    ] as const,
+    paragraphs: [
+      'Đơn vị trực thuộc Phòng\u00a0Công\u00a0tác\u00a0sinh\u00a0viên, Trường\u00a0Đại\u00a0học Khoa\u00a0học Xã\u00a0hội và\u00a0Nhân\u00a0văn, ĐHQG-HCM.',
+      'Phụ trách hỗ\u00a0trợ người\u00a0học, tư\u00a0vấn hướng\u00a0nghiệp, kết\u00a0nối doanh\u00a0nghiệp – việc\u00a0làm và thúc\u00a0đẩy khởi\u00a0nghiệp trong cộng\u00a0đồng sinh\u00a0viên.',
+    ] as const,
   },
 };
 
@@ -162,58 +177,112 @@ export const YHR_ACTIVITIES = {
   heading: 'HOẠT ĐỘNG NỔI BẬT',
   items: [
     {
-      id: 'yhr-jobfair-25',
-      imageSrc: '/brand/YHR/Jobfair25.webp',
-      title: 'USSH Job Fair 2025',
-      year: '5/2025',
+      id: 'yhr-asean-24',
+      imageSrc: '/brand/yhr/yhr-2024-11-viec-lam-trong-asean.webp',
+      title: 'Việc làm trong ASEAN:\nCơ hội và thách thức',
+      year: '11/2024',
     },
     {
       id: 'yhr-ttv-15',
-      imageSrc: '/brand/YHR/TTV15.webp',
-      title: 'Thế hệ 15: High-Key',
+      imageSrc: '/brand/yhr/yhr-2024-10-ttv15-high-key.webp',
+      title: 'Thế hệ 15:\nHigh-Key',
       year: '10/2024',
     },
     {
+      id: 'yhr-envisioning-24',
+      imageSrc: '/brand/yhr/yhr-2024-09-envisioning-your-sound.webp',
+      title: 'Talkshow\nEnvisioning Your Sound',
+      year: '9/2024',
+    },
+    {
+      id: 'yhr-jobfair-24',
+      imageSrc: '/brand/yhr/yhr-2024-05-job-fair-2024.webp',
+      title: 'USSH Job Fair 2024',
+      year: '5/2024',
+    },
+    {
+      id: 'yhr-xoay-23',
+      imageSrc: '/brand/yhr/yhr-2023-12-talkshow-xoay.webp',
+      title: 'Talkshow Xoay',
+      year: '12/2023',
+    },
+    {
       id: 'yhr-ttv-14',
-      imageSrc: '/brand/YHR/TTV14.webp',
-      title: 'Thế hệ 14: Newtopian',
+      imageSrc: '/brand/yhr/yhr-2023-10-ttv14-newtopian.webp',
+      title: 'Thế hệ 14:\nNewtopian',
       year: '10/2023',
     },
     {
+      id: 'yhr-sv-truyen-thong-23',
+      imageSrc: '/brand/yhr/yhr-2023-09-sinh-vien-lam-them-truyen-thong.webp',
+      title: 'Sinh viên làm thêm\ntrong ngành truyền thông:\nDễ hay khó?',
+      year: '9/2023',
+    },
+    {
       id: 'yhr-jobfair-23',
-      imageSrc: '/brand/YHR/Jobfair23.png',
-      title: 'Ngày hội Tuyển dụng 2023',
+      imageSrc: '/brand/yhr/yhr-2023-05-job-fair-2023.png',
+      title: 'USSH Job Fair 2023',
       year: '5/2023',
     },
     {
+      id: 'yhr-social-so-sau-23',
+      imageSrc: '/brand/yhr/yhr-2023-04-social-khong-so-sau.webp',
+      title: 'Talkshow Social\nkhông “So sầu”',
+      year: '4/2023',
+    },
+    {
       id: 'yhr-c2c',
-      imageSrc: '/brand/YHR/C2C.webp',
+      imageSrc: '/brand/yhr/yhr-2026-11-campus-to-career.webp',
       title: 'Campus to Career 2026',
       year: '11–12/2026',
     },
     {
       id: 'yhr-ttv-17',
-      imageSrc: '/brand/YHR/TTV17.webp',
-      title: 'Thế hệ 17: Khảm Tích',
+      imageSrc: '/brand/yhr/yhr-2026-10-ttv17-kham-tich.webp',
+      title: 'Thế hệ 17:\nKhảm Tích',
       year: '10/2026',
     },
     {
       id: 'yhr-jobfair-26',
-      imageSrc: '/brand/YHR/Jobfair26.webp',
+      imageSrc: '/brand/yhr/yhr-2026-05-job-fair-2026.webp',
       title: 'USSH Job Fair 2026',
       year: '5/2026',
     },
     {
-      id: 'yhr-ttv-16',
-      imageSrc: '/brand/YHR/TTV16.webp',
-      title: 'Thế hệ 16: Kết Nhịp',
+      id: 'yhr-alumni-talk',
+      imageSrc: '/brand/yhr/yhr-2025-10-alumni-talk-nghe-truyen-thong.webp',
+      title: 'Alumni Talk:\nNghề truyền thông',
       year: '10/2025',
     },
     {
-      id: 'yhr-alumni-talk',
-      imageSrc: '/brand/YHR/Alumni%20talk.webp',
-      title: 'Alumni Talk 2025',
+      id: 'yhr-ttv-16',
+      imageSrc: '/brand/yhr/yhr-2025-10-ttv16-ket-nhip.webp',
+      title: 'Thế hệ 16:\nKết Nhịp',
       year: '10/2025',
+    },
+    {
+      id: 'yhr-kham-pha-25',
+      imageSrc: '/brand/yhr/yhr-2025-09-kham-pha-ban-than.webp',
+      title: 'Khám phá bản thân\nđịnh vị nghề nghiệp',
+      year: '9/2025',
+    },
+    {
+      id: 'yhr-jobfair-25',
+      imageSrc: '/brand/yhr/yhr-2025-05-job-fair-2025.webp',
+      title: 'USSH Job Fair 2025',
+      year: '5/2025',
+    },
+    {
+      id: 'yhr-hang-so-ao-25',
+      imageSrc: '/brand/yhr/yhr-2025-03-hang-so-ao.webp',
+      title: 'Talkshow\nHằng Số Ảo',
+      year: '3/2025',
+    },
+    {
+      id: 'yhr-nan-tron-24',
+      imageSrc: '/brand/yhr/yhr-2024-12-nan-tron-nan-det.webp',
+      title: 'Talkshow\nNắn Tròn Nắn Dẹt',
+      year: '12/2024',
     },
   ],
 };

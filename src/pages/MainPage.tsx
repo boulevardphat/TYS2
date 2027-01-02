@@ -20,7 +20,7 @@ const HERO_BG_VIDEO_SRC = '';
 // Replace with YouTube/Vimeo embed URL when ready (e.g. 'https://www.youtube.com/embed/VIDEO_ID')
 const HERO_VIDEO_EMBED_URL = 'https://www.youtube.com/embed/m35jlEdM9x4';
 
-// Dominant colors sampled from /brand/TYS1/Logo TYS1.webp ("làm cho" yellow, starburst blue, "RA TIẾNG" coral-red)
+// Dominant colors sampled from /brand/tys1/tys1-logo.webp ("làm cho" yellow, starburst blue, "RA TIẾNG" coral-red)
 const TYS1_STAT_GRADIENTS = [
   'from-[#fff7b2] via-[#ffe055] to-[#f4b41a]',
   'from-[#e6f1ff] via-[#7eb6ff] to-[#3478f6]',
@@ -70,8 +70,9 @@ export const MainPage: React.FC = () => {
     <div className="w-full overflow-x-clip">
       {/* Zone 1: Full-tab viewport opening zone with background video frame */}
       <section
+        id="gioi-thieu"
         ref={heroRef}
-        className="relative flex min-h-[calc(var(--locked-vh,100svh)-3.5rem)] w-full flex-col items-center justify-center overflow-hidden px-4 py-8 text-center sm:px-6 md:min-h-[calc(var(--locked-vh,100svh)-4rem)] lg:px-10"
+        className="relative flex min-h-[calc(var(--locked-vh,100svh)-3.5rem)] w-full scroll-mt-14 md:scroll-mt-16 flex-col items-center justify-center overflow-hidden px-4 py-8 text-center sm:px-6 md:min-h-[calc(var(--locked-vh,100svh)-4rem)] lg:px-10"
       >
         {/* Background video frame (desktop behind logo; mobile behind logo + intro video) */}
         <div
@@ -110,8 +111,18 @@ export const MainPage: React.FC = () => {
             />
           )}
 
-          <p className="mt-4 sm:mt-6 max-w-2xl text-sm sm:text-base leading-[1.68] text-[var(--text-secondary)]">
-            {ABOUT_CONTENT.heroSubtitle}
+          <p className="mt-4 sm:mt-6 max-w-4xl text-[13px] min-[390px]:text-sm sm:text-[15px] lg:text-base leading-[1.68] text-[var(--text-secondary)]">
+            {ABOUT_CONTENT.heroSubtitleSegments[0]}
+            <br className="sm:hidden" />{' '}
+            {ABOUT_CONTENT.heroSubtitleSegments[1]}
+            <br className="lg:hidden" />{' '}
+            {ABOUT_CONTENT.heroSubtitleSegments[2]}
+            <br className="hidden lg:inline" />{' '}
+            {ABOUT_CONTENT.heroSubtitleSegments[3]}
+            <br className="lg:hidden" />{' '}
+            {ABOUT_CONTENT.heroSubtitleSegments[4]}
+            <br className="sm:hidden" />{' '}
+            {ABOUT_CONTENT.heroSubtitleSegments[5]}
           </p>
 
           {/* Archived Hero CTA button */}
@@ -140,77 +151,104 @@ export const MainPage: React.FC = () => {
         <IntroVideoFrame />
       </section>
 
-      {/* Full-bleed edge-to-edge CSSE & YHR photo banner (sleek height slightly thicker than prior 120/180px) */}
-      <section aria-label="Giới thiệu CSSE và YHR" className="w-full">
+      {/* Full-bleed edge-to-edge CSSE & YHR photo banner (reusing TYS1 banner) */}
+      <section
+        id="don-vi-to-chuc"
+        aria-label="Giới thiệu CSSE và YHR"
+        className="w-full scroll-mt-14 md:scroll-mt-16"
+      >
         <div className="relative flex h-[148px] w-full items-center justify-center overflow-hidden rounded-none border-y border-[var(--border-strong)] bg-[#041026] text-center sm:h-[210px] lg:h-[235px]">
           <img
-            src={BRAND_ASSETS.csseYhrBannerSrc}
+            src={BRAND_ASSETS.tys1BannerSrc}
             alt={BRAND_ASSETS.csseYhrBannerAlt}
             loading="eager"
-            className="absolute inset-0 h-full w-full object-cover object-[50%_38%] select-none"
+            className="absolute inset-0 h-full w-full object-cover object-center select-none"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(4,16,38,0.42)_0%,rgba(4,16,38,0.52)_50%,rgba(4,16,38,0.46)_100%)]"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(4,16,38,0.52)_0%,rgba(4,16,38,0.62)_50%,rgba(4,16,38,0.56)_100%)]"
           />
           <h2 className="relative z-10 px-4 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-white drop-shadow-[0_6px_28px_rgba(4,16,38,0.85)]">
             CSSE &amp; YHR
           </h2>
         </div>
 
-        <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-10 lg:py-20">
-          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-16 md:grid-cols-2 md:gap-12 lg:gap-16">
-            {/* CSSE — left */}
-            <article className="flex flex-col items-center text-center">
-              <div className="flex h-14 sm:h-16 items-center justify-center">
-                <PartnerLogoSlot variant="csse" />
+        <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-14 lg:px-10 lg:py-16">
+          {/* Vertical stack: CSSE (top) -> YHR (bottom); horizontal left-to-right zones on desktop */}
+          <div className="flex flex-col">
+            {/* Zone 1 (Top): CSSE — logo, name, subtitle and introduction paragraphs */}
+            <article className="flex flex-col items-center pb-12 text-center md:grid md:grid-cols-[minmax(0,260px)_1fr] md:items-center md:gap-8 md:pb-14 md:text-left lg:grid-cols-[minmax(0,300px)_1fr] lg:gap-10 xl:grid-cols-[minmax(0,320px)_1fr] xl:gap-12">
+              <div className="flex flex-col items-center md:items-start">
+                <div className="flex h-14 sm:h-16 items-center justify-center md:justify-start">
+                  <PartnerLogoSlot variant="csse" />
+                </div>
+                <h3 className="mt-4 font-display text-xl sm:text-2xl font-extrabold uppercase leading-tight tracking-tight text-[var(--text-primary)]">
+                  {ABOUT_CONTENT.csse.titleLines.map((line, idx) => (
+                    <React.Fragment key={idx}>
+                      {idx > 0 && <br />}
+                      {line}
+                    </React.Fragment>
+                  ))}
+                </h3>
+                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {ABOUT_CONTENT.csse.subtitleLines.map((line, idx) => (
+                    <React.Fragment key={idx}>
+                      {idx > 0 && <br />}
+                      {line}
+                    </React.Fragment>
+                  ))}
+                </p>
               </div>
-              <h3 className="mt-4 max-w-sm font-display text-xl sm:text-2xl font-extrabold uppercase leading-tight tracking-tight text-[var(--text-primary)]">
-                {ABOUT_CONTENT.csse.title}
-              </h3>
-              <p className="mt-1.5 max-w-xs text-xs sm:text-sm text-[var(--text-secondary)]">
-                {ABOUT_CONTENT.csse.subtitle}
-              </p>
 
-              <div className="mt-10 flex w-full flex-col items-center gap-10 sm:mt-12 sm:gap-12">
-                {ABOUT_CONTENT.csse.pillars.map((item) => (
-                  <div key={item.value} className="flex max-w-xs flex-col items-center">
-                    <span className="font-display text-3xl sm:text-4xl font-extrabold uppercase leading-none tracking-[-0.02em] bg-gradient-to-b from-white via-[#d4f3f7] to-[#70f2f3] bg-clip-text text-transparent">
-                      {item.value}
-                    </span>
-                    <span className="mt-2 font-display text-sm sm:text-base font-extrabold uppercase tracking-[0.04em] text-[var(--text-primary)]">
-                      {item.label}
-                    </span>
-                    <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
-                      {item.caption}
-                    </p>
-                  </div>
+              <div className="mt-6 max-w-2xl space-y-2.5 md:mt-0 md:border-l md:border-[var(--border-hairline)] md:pl-8 lg:pl-10 xl:pl-12">
+                {ABOUT_CONTENT.csse.paragraphs.map((paragraph, idx) => (
+                  <p
+                    key={idx}
+                    className="text-sm sm:text-[15px] lg:text-base leading-[1.72] text-pretty text-[var(--text-secondary)]"
+                  >
+                    {paragraph}
+                  </p>
                 ))}
               </div>
             </article>
 
-            {/* YHR — right */}
-            <article className="flex flex-col items-center border-t border-[var(--border-hairline)] pt-14 text-center md:border-l md:border-t-0 md:pl-12 md:pt-0 lg:pl-16">
-              <div className="flex h-14 sm:h-16 items-center justify-center">
-                <PartnerLogoSlot variant="club" />
+            {/* Zone 2 (Bottom): YHR — logo & name left, horizontal 3-stat row right on desktop */}
+            <article className="flex flex-col items-center border-t border-[var(--border-hairline)] pt-12 text-center md:pt-14 lg:grid lg:grid-cols-[minmax(0,300px)_1fr] lg:items-center lg:gap-10 lg:text-left xl:grid-cols-[minmax(0,320px)_1fr] xl:gap-12">
+              <div className="flex flex-col items-center lg:items-start">
+                <div className="flex h-14 sm:h-16 items-center justify-center lg:justify-start">
+                  <PartnerLogoSlot variant="club" />
+                </div>
+                <h3 className="mt-4 font-display text-xl sm:text-2xl lg:text-[21px] xl:text-2xl font-extrabold uppercase leading-tight tracking-tight whitespace-nowrap text-[var(--text-primary)]">
+                  {ABOUT_CONTENT.yhr.title}
+                </h3>
+                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {ABOUT_CONTENT.yhr.subtitleLines.map((line, idx) => (
+                    <React.Fragment key={idx}>
+                      {idx > 0 && <br />}
+                      {line}
+                    </React.Fragment>
+                  ))}
+                </p>
               </div>
-              <h3 className="mt-4 max-w-sm font-display text-xl sm:text-2xl font-extrabold uppercase leading-tight tracking-tight text-[var(--text-primary)]">
-                {ABOUT_CONTENT.yhr.title}
-              </h3>
-              <p className="mt-1.5 max-w-xs text-xs sm:text-sm text-[var(--text-secondary)]">
-                {ABOUT_CONTENT.yhr.subtitle}
-              </p>
 
-              <div className="mt-10 flex w-full flex-col items-center gap-10 sm:mt-12 sm:gap-12">
+              <div className="mt-9 flex w-full flex-col items-center gap-9 md:mt-10 md:grid md:grid-cols-3 md:items-start md:gap-6 lg:mt-0 lg:border-l lg:border-[var(--border-hairline)] lg:pl-10 xl:gap-8 xl:pl-12">
                 {ABOUT_CONTENT.yhr.stats.map((item) => (
-                  <div key={item.label} className="flex max-w-xs flex-col items-center">
-                    <span className="font-display tabular-nums text-5xl sm:text-6xl font-extrabold leading-none tracking-[-0.03em] bg-gradient-to-b from-white via-[#d9f7e9] to-[#6fe7c9] bg-clip-text text-transparent">
+                  <div
+                    key={item.value}
+                    className="flex max-w-xs flex-col items-center md:max-w-none lg:items-start"
+                  >
+                    <span className="font-display tabular-nums text-5xl md:text-[46px] lg:text-[44px] xl:text-[54px] font-extrabold leading-none tracking-[-0.03em] bg-gradient-to-b from-white via-[#d9f7e9] to-[#6fe7c9] bg-clip-text text-transparent">
                       {item.value}
                     </span>
-                    <span className="mt-2 font-display text-sm sm:text-base font-extrabold uppercase tracking-[0.04em] text-[var(--text-primary)]">
-                      {item.label}
+                    <span className="mt-2.5 font-display text-sm lg:text-[13px] xl:text-sm font-extrabold uppercase leading-snug tracking-[0.04em] text-[var(--text-primary)]">
+                      {item.labelLines.map((line, idx) => (
+                        <React.Fragment key={idx}>
+                          {idx > 0 && <br />}
+                          {line}
+                        </React.Fragment>
+                      ))}
                     </span>
-                    <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+                    <p className="mt-1.5 text-xs sm:text-sm lg:text-xs xl:text-[13px] leading-relaxed text-pretty text-[var(--text-secondary)]">
                       {item.caption}
                     </p>
                   </div>
@@ -222,14 +260,15 @@ export const MainPage: React.FC = () => {
       </section>
 
       {/* YHR Activities showcase (mobile Swiper Coverflow, desktop infinite horizontal loop) */}
-      <YhrActivitiesShowcase />
+      <YhrActivitiesShowcase sectionId="hoat-dong" />
 
       {/* Full-bleed self-contained THE YNSIGHT #1 recap banner zone */}
       <section
+        id="tys1"
         ref={tys1Ref}
         data-inview={tys1InView ? 'true' : 'false'}
         aria-label={TYS1_RECAP_CONTENT.bannerHeading}
-        className="relative w-full overflow-hidden rounded-none border-y border-[var(--border-strong)] bg-[#041026]"
+        className="relative w-full scroll-mt-14 md:scroll-mt-16 overflow-hidden rounded-none border-y border-[var(--border-strong)] bg-[#041026]"
       >
         <img
           src={BRAND_ASSETS.tys1BannerSrc}
@@ -395,7 +434,11 @@ export const MainPage: React.FC = () => {
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
 
         {/* Diagonal Fishbone Luminous Timeline (scroll-triggered 1 -> 4 glow) */}
-        <section aria-label="Lộ trình THE YNSIGHT #2" className="py-10 sm:py-24">
+        <section
+          id="lo-trinh"
+          aria-label="Lộ trình THE YNSIGHT #2"
+          className="scroll-mt-14 md:scroll-mt-16 py-10 sm:py-24"
+        >
           <div className="mb-8 sm:mb-14 text-center">
             <h2 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-[var(--text-primary)]">
               LỘ TRÌNH THE YNSIGHT #2

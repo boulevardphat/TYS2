@@ -499,3 +499,18 @@
 
 
 
+
+## Lần 75 — Turn 75 (2027-01-02)
+- **Chuẩn hóa toàn bộ cấu trúc đặt tên ảnh trong `public/brand/` (`28` file):** đưa về 3 thư mục chữ thường (`tys1/`, `tys2/`, `yhr/`) theo quy chuẩn lowercase ASCII kebab-case không dấu, không khoảng trắng, không ký tự đặc biệt (`yhr-<yyyy>-<mm>-<slug>.<ext>` cho toàn bộ 18 poster YHR, sửa luôn lỗi gõ tên file `HẮNG` → `hang-so-ao`).
+- **Đồng bộ đường dẫn ảnh trong mã nguồn:** cập nhật `src/content/siteContent.ts` (`BRAND_ASSETS` & `YHR_ACTIVITIES`), `index.html` (preload links), và ghi chú tại `FlutedGlassBg.tsx`, `MainPage.tsx`. Kiểm tra chéo 28/28 file khớp hoàn toàn.
+- **Cập nhật danh sách `HOẠT ĐỘNG NỔI BẬT` của YHR (`18` chương trình):** bổ sung đủ 9 chương trình mới theo đúng tên & mốc thời gian từ 4 ảnh slide (`Talkshow Social không “So sầu”` 4/2023, `Sinh viên làm thêm trong ngành truyền thông: Dễ hay khó?` 9/2023, `Talkshow Xoay` 12/2023, `USSH Job Fair 2024` 5/2024, `Talkshow Envisioning Your Sound` 9/2024, `Việc làm trong ASEAN: Cơ hội và thách thức` 11/2024, `Talkshow Nắn Tròn Nắn Dẹt` 12/2024, `Talkshow Hằng Số Ảo` 3/2025, `Khám phá bản thân định vị nghề nghiệp` 9/2025), chuẩn hóa tên `USSH Job Fair 2023` & `Alumni Talk: Nghề truyền thông`, giữ quy tắc tháng 3–12 không số 0 đầu, sắp xếp giảm dần thời gian quanh `Campus to Career 2026` ở giữa (index `9`).
+- **Cân chỉnh tốc độ marquee desktop (`src/index.css`):** tăng chu kỳ `tys2-yhr-marquee` từ `42s` lên `84s` cho 18 thẻ và cập nhật `--yhr-center-idx: 9`.
+
+## Lần 76 — Turn 76 (2027-01-02)
+- **Sắp xếp lại khu vực giới thiệu CSSE & YHR (`src/pages/MainPage.tsx`, `src/content/siteContent.ts`):** xếp dọc **CSSE ở trên — YHR ở dưới**; trên desktop chuyển cả hai thành 2 vùng ngang trình bày từ trái sang phải có đường kẻ dọc thẳng hàng (CSSE bỏ phần số liệu placeholder, chỉ còn logo + tên + dòng giới thiệu bên phải; YHR giữ logo + tên bên trái và xếp 3 chỉ số `16+`, `200+`, `5.000+` theo hàng ngang bên phải). Thay toàn bộ chữ giữ chỗ của CSSE bằng mô tả ngắn gọn, đúng thực tế.
+- **Khóa vị trí xuống dòng cho đoạn giới thiệu đầu trang (`MainPage.tsx`, `siteContent.ts`):** chia `heroSubtitleSegments` theo cụm nghĩa hoàn chỉnh (6 dòng gọn trên mobile, 3 dòng cân đối trên tablet, 2 dòng đối xứng 101/100 ký tự trên desktop tại dấu phẩy sau `Management Trainee,`) để loại bỏ hiện tượng nhảy chữ hoặc chữ lẻ dòng.
+
+## Lần 77 — Turn 77 (2027-01-02)
+- **Cắt dòng chủ động cho toàn bộ văn bản dài (`src/content/siteContent.ts`, `src/pages/MainPage.tsx`, `src/components/ui/YhrActivitiesShowcase.tsx`):** chuẩn hóa vị trí ngắt dòng theo cụm nghĩa và chống chữ lẻ dòng (`\u00a0`, `text-pretty`, `text-balance`) cho tiêu đề/phụ đề/mô tả của **CSSE & YHR** (chia mô tả CSSE thành 2 đoạn ngắn), nhãn & chú thích 3 số liệu YHR, và toàn bộ tên dài trong 18 thẻ `HOẠT ĐỘNG NỔI BẬT` (ngắt tại dấu `:`, trước tên riêng/cụm trích dẫn).
+- **Đổi ảnh banner khu vực CSSE & YHR (`MainPage.tsx`, `preloadAssets.ts`):** thay sang dùng ảnh `tys1-banner.webp` (`BRAND_ASSETS.tys1BannerSrc`), bỏ tải trước ảnh `tys2-banner-csse-yhr.webp` không còn dùng.
+- **Cập nhật Header desktop & menu mobile sang điều hướng mục trang chính (`Header.tsx`, `Footer.tsx`, `MainPage.tsx`, `YhrActivitiesShowcase.tsx`):** đổi từ 4 vòng thi sang 6 mục (`Giới thiệu`, `CSSE & YHR`, `Hoạt động`, `Nhìn lại TYS1`, `Lộ trình`, `Liên hệ`). Bấm từ bất kỳ trang nào sẽ chuyển về trang chính và cuộn mượt đúng vị trí (hỗ trợ cả cuộn `#app-scroll-container` trên mobile và `window` trên desktop, có `scroll-mt` trừ chiều cao header và tự tô sáng mục đang xem).

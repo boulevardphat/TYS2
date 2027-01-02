@@ -1,10 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { LogOut, Menu, User, X } from 'lucide-react';
-import { ROUNDS_META } from '../../content/siteContent';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { ChevronRight, LogOut, Menu, User, X } from 'lucide-react';
+import { MAIN_NAV_SECTIONS, type MainSectionId } from '../../content/siteContent';
 import { useAppState } from '../../context/AppStateContext';
-import { formatVnDateShort } from '../../lib/validation';
 import { WordmarkSlot } from './BrandSlot';
-import { RoadmapTimeline } from '../ui/RoadmapTimeline';
 
 type HeaderLogoMode = 'hidden' | 'badge' | 'compact';
 
@@ -16,15 +14,16 @@ export const Header: React.FC = () => {
     user,
     signOut,
     setAuthModalOpen,
-    getPhaseForRoute,
   } = useAppState();
 
   const [menuMounted, setMenuMounted] = useState(false);
   const [menuVisible, setMenuVisible] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<MainSectionId>('gioi-thieu');
   const [logoMode, setLogoMode] = useState<HeaderLogoMode>(() =>
     route === '/' || route === '/main' ? 'hidden' : 'badge'
   );
+  const pendingSectionRef = useRef<MainSectionId | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const accountRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<number | null>(null);
@@ -71,9 +70,9 @@ export const Header: React.FC = () => {
     return () => document.removeEventListener('mousedown', onDocClick);
   }, []);
 
-  // Lock scroll and close on Escape when mobile drawer is open
+  // Lock scroll while drawer is visible and unlock immediately when closing starts so anchor scrolling never stalls
   useEffect(() => {
-    if (!menuMounted) return;
+    if (!menuVisible) return;
     const prev = document.body.style.overflow;
     const scrollEl = document.getElementById('app-scroll-container');
     const prevContainerOverflow = scrollEl?.style.overflowY ?? '';
@@ -92,7 +91,7 @@ export const Header: React.FC = () => {
       }
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [menuMounted]);
+  }, [menuVisible]);
 
   const isRoundRoute =
     route === '/cv-apt' ||
@@ -172,11 +171,119 @@ export const Header: React.FC = () => {
     };
   }, [isRoundRoute, route]);
 
+  const isMainRoute = route === '/' || route === '/main';
+
+  const scrollToMainSection = useCallback((sectionId: MainSectionId) => {
+    const el = document.getElementById(sectionId);
+    if (!el) return;
+    const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 64;
+    const scrollEl = document.getElementById('app-scroll-container');
+    const isContainerScrollable =
+      scrollEl && window.getComputedStyle(scrollEl).overflowY !== 'visible' &&
+      scrollEl.scrollHeight > scrollEl.clientHeight + 2;
+
+    if (isContainerScrollable && scrollEl) {
+      const top =
+        el.getBoundingClientRect().top -
+        scrollEl.getBoundingClientRect().top +
+        scrollEl.scrollTop -
+        headerHeight;
+      scrollEl.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    } else {
+      const top = el.getBoundingClientRect().top + window.scrollY - headerHeight;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+    setActiveSection(sectionId);
+  }, []);
+
+  // Fulfill pending section jump after navigating back to MainPage from another route
+  useEffect(() => {
+    if (!isMainRoute || !pendingSectionRef.current) return;
+    const targetId = pendingSectionRef.current;
+    pendingSectionRef.current = null;
+    const t = window.setTimeout(() => {
+      window.requestAnimationFrame(() => scrollToMainSection(targetId));
+    }, 60);
+    return () => window.clearTimeout(t);
+  }, [isMainRoute, scrollToMainSection]);
+
+  // Track active MainPage section while scrolling
+  useEffect(() => {
+    if (!isMainRoute) return;
+    let rafId: number | null = null;
+
+    const evaluateActiveSection = () => {
+      rafId = null;
+      const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 64;
+      const scrollEl = document.getElementById('app-scroll-container');
+      const isContainerScrollable =
+        scrollEl && window.getComputedStyle(scrollEl).overflowY !== 'visible' &&
+        scrollEl.scrollHeight > scrollEl.clientHeight + 2;
+
+      const atBottom = isContainerScrollable && scrollEl
+        ? scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 24
+        : window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
+
+      if (atBottom) {
+        setActiveSection('lien-he');
+        return;
+      }
+
+      const probeY = headerHeight + 80;
+      let current: MainSectionId = 'gioi-thieu';
+      for (const sec of MAIN_NAV_SECTIONS) {
+        const el = document.getElementById(sec.id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= probeY) {
+          current = sec.id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    const schedule = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(evaluateActiveSection);
+    };
+
+    evaluateActiveSection();
+    const scrollEl = document.getElementById('app-scroll-container');
+    window.addEventListener('scroll', schedule, { passive: true });
+    scrollEl?.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', schedule);
+      scrollEl?.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, [isMainRoute]);
+
   const handleNavClick = (target: typeof route) => {
     if (menuMounted) {
       closeMobileMenu();
     }
     navigate(target);
+  };
+
+  const handleSectionClick = (sectionId: MainSectionId) => {
+    const wasMenuOpen = menuMounted;
+    if (wasMenuOpen) {
+      closeMobileMenu();
+    }
+    if (isMainRoute) {
+      if (wasMenuOpen) {
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => scrollToMainSection(sectionId));
+        });
+      } else {
+        scrollToMainSection(sectionId);
+      }
+    } else {
+      pendingSectionRef.current = sectionId;
+      navigate('/');
+    }
   };
 
   return (
@@ -210,41 +317,26 @@ export const Header: React.FC = () => {
           {/* Right cluster: 4 round buttons aligned right + square avatar at far right (desktop only) */}
           <div className="flex items-center gap-2.5 md:gap-5 lg:gap-7 shrink-0">
             <nav
-              aria-label="Điều hướng các vòng thi"
-              className="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-7"
+              aria-label="Điều hướng các mục trên trang chính"
+              className="hidden md:flex items-center gap-3.5 lg:gap-6 xl:gap-7"
             >
-              {ROUNDS_META.map((round) => {
-                const phase = getPhaseForRoute(round.route);
-                const isLocked = phase?.state === 'locked';
-                const isActive = route === round.route;
-                const openDateLabel = formatVnDateShort(phase?.openDate ?? '');
+              {MAIN_NAV_SECTIONS.map((section) => {
+                const isActive = isMainRoute && activeSection === section.id;
 
                 return (
-                  <div key={round.id} className="group relative">
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick(round.route)}
-                      aria-disabled={isLocked}
-                      className={`relative py-2 text-xs lg:text-[13px] xl:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                        isLocked
-                          ? 'opacity-45 text-[var(--text-secondary)] hover:opacity-75'
-                          : isActive
-                          ? 'text-[var(--accent-mint)]'
-                          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                      }`}
-                    >
-                      <span>{round.navLabel}</span>
-                    </button>
-
-                    {isLocked && (
-                      <div
-                        role="tooltip"
-                        className="pointer-events-none invisible absolute left-1/2 top-full z-50 mt-2 -translate-x-1/2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[#041026]/95 px-3 py-1.5 text-xs font-mono-tabular text-[var(--text-primary)] opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 whitespace-nowrap"
-                      >
-                        Mở ngày {openDateLabel}
-                      </div>
-                    )}
-                  </div>
+                  <button
+                    key={section.id}
+                    type="button"
+                    onClick={() => handleSectionClick(section.id)}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`relative py-2 text-xs lg:text-[13px] xl:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                      isActive
+                        ? 'text-[var(--accent-mint)]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    <span>{section.label}</span>
+                  </button>
                 );
               })}
             </nav>
@@ -372,14 +464,51 @@ export const Header: React.FC = () => {
             </div>
 
             <nav
-              aria-label="Lộ trình và điều hướng di động"
-              className="flex flex-1 flex-col justify-center overflow-y-auto overflow-x-hidden px-4 py-6"
+              aria-label="Các mục trên trang chính"
+              className="flex flex-1 flex-col justify-center overflow-y-auto overflow-x-hidden px-5 py-6"
             >
-              <RoadmapTimeline
-                variant="menu"
-                active={menuVisible}
-                onSelectRound={handleNavClick}
-              />
+              <ul className="divide-y divide-[var(--border-hairline)]">
+                {MAIN_NAV_SECTIONS.map((section, idx) => {
+                  const isActive = isMainRoute && activeSection === section.id;
+                  return (
+                    <li
+                      key={section.id}
+                      className={`tys2-drawer-item ${
+                        menuVisible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
+                      }`}
+                      style={{ transitionDelay: menuVisible ? `${80 + idx * 35}ms` : '0ms' }}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => handleSectionClick(section.id)}
+                        aria-current={isActive ? 'location' : undefined}
+                        className={`group flex min-h-[58px] w-full items-center justify-between gap-3 py-3 text-left transition-colors cursor-pointer ${
+                          isActive
+                            ? 'text-[var(--accent-mint)]'
+                            : 'text-[var(--text-primary)] hover:text-[var(--accent-mint)]'
+                        }`}
+                      >
+                        <div className="flex items-baseline gap-3.5">
+                          <span className="font-mono-tabular text-xs font-semibold tracking-[0.08em] text-[var(--text-muted)]">
+                            {section.index}
+                          </span>
+                          <span className="font-display text-xl font-bold tracking-tight">
+                            {section.label}
+                          </span>
+                        </div>
+                        <ChevronRight
+                          size={18}
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                          className={`shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 ${
+                            isActive ? 'text-[var(--accent-mint)]' : 'text-[var(--text-muted)]'
+                          }`}
+                        />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
             </nav>
 
             {/* Bottom thumb-zone: single compact row combining avatar, profile info, and icon actions */}

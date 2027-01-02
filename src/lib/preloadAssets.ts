@@ -12,7 +12,6 @@ const SECONDARY_ASSETS = Array.from(
   new Set([
     BRAND_ASSETS.clubLogoSrc,
     BRAND_ASSETS.csseLogoSrc,
-    BRAND_ASSETS.csseYhrBannerSrc,
     BRAND_ASSETS.tys1BannerSrc,
     BRAND_ASSETS.tys1LogoSrc,
     BRAND_ASSETS.tys1PosterSrc,

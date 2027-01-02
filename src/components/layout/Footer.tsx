@@ -67,7 +67,7 @@ export const Footer: React.FC = () => {
       )}
 
       {/* Simplified Footer: Program logo + Contact links only (no internal separator line) */}
-      <footer className="border-t border-[var(--border-hairline)] bg-[#041026]/78 backdrop-blur-md">
+      <footer id="lien-he" className="scroll-mt-14 md:scroll-mt-16 border-t border-[var(--border-hairline)] bg-[#041026]/78 backdrop-blur-md">
         {/* Compact Mobile Footer (< md) */}
         <div className="flex flex-col gap-4 px-4 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:hidden">
           <div className="pb-1">
